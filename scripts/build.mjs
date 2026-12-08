@@ -1,6 +1,5 @@
 // Generates tokens.css and index.js from tokens.json (and handoff.json). Run: node scripts/build.mjs
-// tokens.json, bundle.css, handoff.json and fonts/ are copied unchanged from the Claude Design system, so
-// re-syncing is file-for-file: copy them over, run this, run `node --test`.
+// This repo is the master of the system; Claude Design mirrors it (README). After an edit: run this, then `node --test`.
 //
 // Things the design system keeps in prose rather than in tokens.json (its README) are written down here, once:
 // MOTION, which styles are set in capitals, the fluid size of `display`, the Google Fonts link for mail.
@@ -164,6 +163,14 @@ export function ty(name, extra = {}) {
     color: "var(--text)",
     ...extra,
   }
+}
+
+/**
+ * A paragraph of running text on the web: body, justified and hyphenated. Table values, buttons, messages and centred
+ * texts stay ty("body"). Not for mail: justified mail breaks badly on a phone.
+ */
+export function prose(extra = {}) {
+  return ty("body", { textAlign: "justify", hyphens: "auto", WebkitHyphens: "auto", ...extra })
 }
 
 /** An inline CSS declaration string for mail: style="\${emailTy("label")}". */

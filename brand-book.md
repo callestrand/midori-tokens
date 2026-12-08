@@ -2,7 +2,7 @@
 
 Designsystem för Studio Midori – bespoke herr- och damkläder, sydda på beställning i Bangkok och provade personligen i Stockholm. Det gäller hemsidan och de andra publika ytorna: nyhetsbrev, kundportal och tryck.
 
-Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, avstånd, rutnät och sektionsrytm kommer därifrån. Loggan är ny och läggs in senare. Namnet är Studio Midori och skrivs i versaler i alla sammanhang där typografin tillämpas.
+Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, avstånd, rutnät och sektionsrytm kommer därifrån. Namnet är Studio Midori och skrivs i versaler i alla sammanhang där typografin tillämpas. Logotypen ligger i tillgångsgruppen Logo.
 
 ## Principer
 
@@ -19,17 +19,18 @@ Typsnitt: **Martian Mono** (Google Fonts, OFL), variabel vikt 100–800. Filen l
 | Stil | Storlek / rad / spärrning | Används till |
 |---|---|---|
 | `display` | 128px / 1 / 0.02em (clamp 56–128px, `9vw`) | Stora tal, till exempel klockan i Stockholm och Bangkok |
-| `body` | 12px / 1.7 / 0.02em | Löptext i längre stycken: artiklar, FAQ, villkor, portal, nyhetsbrev. Gemener |
-| `label` | 12px / 1.2 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
-| `quote` | 12px / 2.1 / 0.16em | Citat och luftiga stycken, max 440px |
-| `index` | 10px / 1.2 / 0 | Siffror i tidslinjer och arkiv |
+| `body` | 12px / 1.8 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
+| `label` | 12px / 1.8 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
+| `quote` | 12px / 1.8 / 0.16em | Citat och luftiga stycken, max 440px |
+| `index` | 10px / 1.8 / 0 | Siffror i tidslinjer och arkiv |
 
 Regler som tokens inte kan uttrycka:
 
 - `label`, `quote` och `index` sätts i versaler (`text-transform: uppercase`). `body` sätts i vanlig text, utan versalomvandling.
-- `body` är ett förslag för längre texter. Hemsidan har ingen sådan stil, eftersom all text där är `label`.
+- All text har radavstånd 1.8 (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
+- All löptext är `body`. Stycken på webben är marginaljusterade med avstavning (`prose()`, `.sm-body`); värden, tabeller, knappar, meddelanden och centrerade texter är det inte. I mejl är texten vänsterställd.
 - Vikten är alltid 400.
-- Etikett (eyebrow): en 40px hårlinje (`border-strong`, 1px), 16px gap, sedan versal text. Exempel: `—— ABOUT`.
+- Rubrik (eyebrow): versal text, centrerad. Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
 - Markering (`::selection`): bakgrund `peacock-500`, text `linen-100`.
 
@@ -110,6 +111,10 @@ Bildernas färgbehandling styrs inte av systemet. Hemsidan använder porträtt i
 
 Systemet har en liten uppsättning linjeikoner för portalen: `close`, `menu`, `arrow-right` och `calendar`. De ligger i tillgångsgruppen Icons, i en ljus och en mörk färg. Hemsidan själv använder inga ikoner, bara textsymboler: `+`, `−`, `—` och numrering. Se guiden i gruppen för storlekar och användning.
 
+## Logotyp
+
+Logotypen är namnet i versaler (Martian Mono, 0.16em spärrning) på en rektangulär färgpanel. Den primära versionen är saffran med bläcktext. Det finns sju färgvarianter till, i tillgångsgruppen Logo, som SVG och som PNG. Se guiden i gruppen för färgparen, kontrasten och när varje variant används.
+
 ## Paletten
 
 Se färgrutnätet och `tokens.json`. Varje kulör har tre steg: 300 (ljus yta), 500 (identitet) och 700 (text, ikon, hover).
@@ -149,10 +154,6 @@ Nyhetsbreven skickas genom Vandelay. Google Fonts fungerar i mejl bara i kliente
 - Designa mallen så att den håller med reservtypsnittet. Courier New och Menlo är smalare än Martian Mono, så ge texten luft och låt inga rader bero på exakt bredd.
 - Tabellbaserad layout, 600px bredd och inbyggd CSS.
 - Rubriker som måste vara exakta (wordmark, stora tal) läggs som bild.
-
-## Öppna frågor
-
-1. **Logotyp.** Ny logotyp läggs in som tillgång när den är klar.
 
 ## Användning
 

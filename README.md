@@ -1,12 +1,12 @@
 # Studio Midori brand tokens
 
 The design system of every public Studio Midori surface (website, fabric book, and Vandelay's emails, newsletters,
-client portal and PDFs), generated from the system built in Claude Design.
+client portal and PDFs). It began in Claude Design, which mirrors this repo.
 
 | File | What | Edit? |
 |---|---|---|
-| `tokens.json`, `bundle.css`, `handoff.json`, `fonts/` | Copied unchanged from the Claude Design system | No: re-sync (below) |
-| `brand-book.md` | The system's README (the brand book, in Swedish) | No: re-sync |
+| `tokens.json`, `bundle.css`, `handoff.json`, `fonts/` | The values and component classes | Yes (below) |
+| `brand-book.md` | The brand book, in Swedish | Yes |
 | `base.css` | Page defaults (body, links, selection, focus) | Yes |
 | `scripts/build.mjs` | Generates `tokens.css` and `index.js`; also holds what the design keeps only in prose (motion, which styles are capitals, the fluid `display` size, the mail font link) | Yes |
 | `tokens.css`, `index.js` | Generated. Committed, so a submodule consumer needs no build step | No: run the script |
@@ -29,13 +29,21 @@ The **saffron one is primary**. It is a panel with the name set in ink, so it wo
 ship 3880 px). The files are copied into the repos that serve them (the website's `public/images`, Vandelay's `public/`): this folder
 is the master. The square mark (`FAVICON`, `logo/favicon/`: svg, ico, png sizes, apple-touch and app icons) is the same saffron panel with SM in ink.
 
-## Re-syncing from Claude Design
+## Changing the system, and keeping Claude Design in step
 
-1. Read the design system artifact (`project/tokens.json`, `project/components/bundle.css`, `project/README.md`,
-   `project/fonts/*`) and the concept's `project/handoff/colors.json`; copy them over `tokens.json`, `bundle.css`,
-   `brand-book.md`, `fonts/`, `handoff.json`.
-2. `node scripts/build.mjs`, then `node --test`.
-3. The tests fail if generated files are stale, if `bundle.css` uses a variable `tokens.css` lacks, or if it contains a raw hex.
+**This repo is the master** (the code reads it). The design system in Claude (https://claude.ai/artifact/V5RNjSMj7rkvcCh9jaGqju)
+is kept the same as this repo. Nothing does that by itself: it is part of every change.
+
+1. Edit `tokens.json`, `bundle.css`, `brand-book.md` or `scripts/build.mjs`.
+2. `node scripts/build.mjs`, then `node --test`. The tests fail if generated files are stale, if `bundle.css` uses a variable
+   `tokens.css` lacks, or if it contains a raw hex.
+3. Bump the submodule in the website and in Vandelay.
+4. Publish to Claude Design: `tokens.json` → `project/tokens.json`, `bundle.css` → `project/components/bundle.css`,
+   `brand-book.md` → `project/README.md`, and the component previews the change touches (`project/components/<name>/`).
+   Read the artifact first: **if something was changed there since the last sync, bring it into this repo before publishing**,
+   so neither side overwrites the other.
+
+Last synced: 2026-12-08, Claude Design version 1796748512-729b.
 
 ## History
 
