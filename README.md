@@ -43,7 +43,7 @@ is kept the same as this repo. Nothing does that by itself: it is part of every 
    Read the artifact first: **if something was changed there since the last sync, bring it into this repo before publishing**,
    so neither side overwrites the other.
 
-Last synced: 2026-12-08, Claude Design version 1796750183-d230.
+Last synced: 2026-12-08, Claude Design version 1796750813-2bd9.
 
 ## History
 

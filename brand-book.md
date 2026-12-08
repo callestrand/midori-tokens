@@ -28,7 +28,7 @@ Regler som tokens inte kan uttrycka:
 
 - `label`, `quote` och `index` sätts i versaler (`text-transform: uppercase`). `body` sätts i vanlig text, utan versalomvandling.
 - All text har radavstånd 1.8 (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
-- All löptext är `body`. Stycken på webben är marginaljusterade med avstavning (`prose()`, `.sm-body`); värden, tabeller, knappar, meddelanden och centrerade texter är det inte. I mejl är texten vänsterställd.
+- All löptext är `body`. Stycken på webben är marginaljusterade (`prose()`, `.sm-body`); text avstavas aldrig; värden, tabeller, knappar, meddelanden och centrerade texter är det inte. I mejl är texten vänsterställd.
 - Vikten är alltid 400.
 - Rubrik (eyebrow): versal text, centrerad. Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
