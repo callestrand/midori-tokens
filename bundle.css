@@ -78,11 +78,9 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 
 /* Sektion */
 .sm-section{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--space-14);padding:var(--section-top) var(--page-margin) var(--section-bottom);background:var(--bg);color:var(--text)}
-.sm-section--rose{background:var(--rose-300)}
 .sm-section--carriage{background:var(--carriage-500)}
 .sm-section--terracotta{background:var(--terracotta-300)}
 .sm-section--accent{background:var(--accent);color:var(--on-accent)}
-.sm-section--teak{background:var(--teak-300)}
 .sm-section--peacock{background:var(--peacock-500);color:var(--linen-100)}
 .sm-section--peacock-deep{background:var(--peacock-700);color:var(--linen-100)}
 .sm-section--ink{background:var(--ink-900);color:var(--linen-300)}

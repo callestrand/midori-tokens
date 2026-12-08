@@ -9,7 +9,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
 - **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
-- **Saffran leder.** `saffron-500` är märkets igenkänningsfärg. `carriage-500` och `peacock` är följeslagare. Terrakotta, rosa och teak används som egna sektionsfärger, aldrig flera i samma vy.
+- **Saffran leder.** `saffron-500` är märkets igenkänningsfärg. `carriage-500` och `peacock` är följeslagare. Terrakotta används som egen sektionsfärg. Aldrig flera färgfält i samma vy.
 - **Luft.** Sektioner har 120px över och 140px under. Sidmarginalen är 56px.
 
 ## Typografi
@@ -51,15 +51,16 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 | Sektion | Bakgrund | Textfärg |
 |---|---|---|
-| Quote | `rose-300` | `ink-900` |
+| Quote | `carriage-500` | `ink-900` |
 | Glossary | `carriage-500` | `ink-900` |
 | Timeline | `peacock-700` | `linen-100` |
 | Repairs | `terracotta-300` | `ink-900` |
 | Principles | `accent` (saffron-500) | `ink-900` |
-| Makers | `teak-300` | `ink-900` |
+| Makers | `terracotta-300` | `ink-900` |
 | Care | `peacock-500` | `linen-100` |
+| Our story | `peacock-700` | `linen-100` |
 
-Övriga sektioner: Hero, Statement, Collection (tre porträttkort i olika höjd), Feature, Lookbook (galleri utan sidmarginal), Story, Chapter (helbild), Anatomy, Process, Measurements, Cloth library, Price guide, Journal, Archive, Questions, Begin an order, Two cities (tider i `display`), Visit, Fitting CTA (helbild med text) och Letters (nyhetsbrev).
+Övriga sektioner: Hero, Statement, Collection (tre porträttkort i olika höjd), Feature, Lookbook (galleri utan sidmarginal), Story, Chapter (helbild), Anatomy, Measurements, Cloth library, Price guide, Journal, Archive, Questions, Begin an order, Two cities (tider i `display`), Visit, Fitting CTA (helbild med text) och Letters (nyhetsbrev).
 
 ## Mobil
 
@@ -113,7 +114,7 @@ Systemet har en liten uppsättning linjeikoner för portalen: `close`, `menu`, `
 
 ## Logotyp
 
-Logotypen är namnet i versaler (Martian Mono, 0.16em spärrning) på en rektangulär färgpanel. Den primära versionen är saffran med bläcktext. Det finns sju färgvarianter till, i tillgångsgruppen Logo, som SVG och som PNG. Se guiden i gruppen för färgparen, kontrasten och när varje variant används.
+Logotypen är namnet i versaler (Martian Mono, 0.16em spärrning) på en rektangulär färgpanel. Den primära versionen är saffran med bläcktext. Det finns fem färgvarianter till, i tillgångsgruppen Logo, som SVG och som PNG. Se guiden i gruppen för färgparen, kontrasten och när varje variant används.
 
 ## Paletten
 
@@ -126,14 +127,12 @@ Se färgrutnätet och `tokens.json`. Varje kulör har tre steg: 300 (ljus yta), 
 | carriage | Andra identitetsfärg | `carriage-500` #7fb0c6 |
 | peacock | Länkar, fokus, djupa fält | `peacock-500` #2c6e6c |
 | terracotta | Sektionsfärg, fel | `terracotta-500` #c0603f |
-| rose | Sektionsfärg | `rose-500` #d98a87 |
-| teak | Sektionsfärg, material | `teak-500` #9a6a3f |
 
 Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`, `border`, `border-strong`, `accent`, `on-accent`, `link`, `focus`, `danger`). 
 
 ### Kontrast
 
-- Text på saffran, kupéblått, rosa, terrakotta-300, teak-300 och alla 300-toner: alltid `ink-900`.
+- Text på saffran, kupéblått, terrakotta-300 och alla 300-toner: alltid `ink-900`.
 - Text på `peacock-500` och `peacock-700`: `linen-100`.
 - `terracotta-500` bär ljus text bara i 24px och större.
 - `saffron-500` används aldrig som textfärg på ljust papper.

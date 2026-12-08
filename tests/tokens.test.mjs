@@ -62,7 +62,7 @@ test("mail output: single-quoted stack, px line-height, capitals only where the 
 
 test("the logo: every variant exists as svg and png, and an svg carries no script", async () => {
   const { LOGO } = await import("../index.js")
-  assert.equal(LOGO.variants.length, 8)
+  assert.equal(LOGO.variants.length, 6) // rose and teak are hidden; their files stay in logo/
   for (const v of LOGO.variants) {
     const svg = read(LOGO.svg(v))
     assert.match(svg, /^<svg /)
