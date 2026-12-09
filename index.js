@@ -198,11 +198,11 @@ export const EMAIL = { width: 600 }
 
 /**
  * The logotype: a saffron panel with STUDIO MIDORI in ink (text turned into shapes). The files are in logo/ (svg for the web, png at
- * 3880 × 1000 for everything that cannot draw an svg: mail, pdf). `primary` is the saffron one; the others are the same panel in the
+ * 4210 × 1000 for everything that cannot draw an svg: mail, pdf). `primary` is the saffron one; the others are the same panel in the
  * other palette colours: linen and ink as grounds, carriage, peacock and terracotta as colour fields.
  */
 export const LOGO = {
-  width: 388.8, height: 100, aspect: 3.888,
+  width: 421, height: 100, aspect: 4.21,
   primary: "logo/svg/studio-midori-logo-primary.svg",
   primaryPng: "logo/png/studio-midori-logo-primary.png",
   variants: ["primary", "carriage", "peacock", "terracotta", "linen", "ink"],

@@ -23,11 +23,12 @@ client portal and PDFs). It began in Claude Design, which mirrors this repo.
 
 ## The logo
 
-`logo/` holds the logotype in eight colours (`svg/` and `png/`, 3880 × 1000), with `overview.png` and the designer's note (`README-sv.txt`).
+`logo/` holds the logotype in eight colours (`svg/` and `png/`, 421 × 100 and 4210 × 1000), with `overview.png` and the designer's note (`README-sv.txt`).
 The **saffron one is primary**. It is a panel with the name set in ink, so it works on any ground and in a mail's dark mode.
 `LOGO` in `index.js` names the files. Use the svg on the web and the png where svg cannot be drawn (mail, pdf: resize a copy, don't
-ship 3880 px). The files are copied into the repos that serve them (the website's `public/images`, Vandelay's `public/`): this folder
-is the master. The square mark (`FAVICON`, `logo/favicon/`: svg, ico, png sizes, apple-touch and app icons) is the same saffron panel with SM in ink.
+ship 4210 px). The files are copied into the repos that serve them (the website's `public/images`, Vandelay's `public/`): this folder
+is the master. Since 2026-12-09 the panel has 80.4 of empty space either side of the name (it was 64.3, the panel
+388.8 wide); the svg moves the name with one `translate`, its outlines are the designer's. The square mark (`FAVICON`, `logo/favicon/`: svg, ico, png sizes, apple-touch and app icons) is the same saffron panel with SM in ink.
 
 ## Changing the system, and keeping Claude Design in step
 
@@ -43,7 +44,7 @@ is kept the same as this repo. Nothing does that by itself: it is part of every 
    Read the artifact first: **if something was changed there since the last sync, bring it into this repo before publishing**,
    so neither side overwrites the other.
 
-Last synced: 2026-12-09, Claude Design version 1796815362-7e00.
+Last synced: 2026-12-09, Claude Design version 1796822913-0a15.
 
 ## History
 
