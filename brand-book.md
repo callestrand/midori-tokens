@@ -89,6 +89,7 @@ Regler som gäller alla komponenter:
 - Hörn är 0 eller `radius-sm`. Inga skuggor, inga övertoningar.
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element.
 - Hover: bakgrundsbyte på `.25s`.
+- Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (saffran, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
 
 ## Rörelse
 
