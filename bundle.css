@@ -7,7 +7,7 @@
 .sm-display{font-size:clamp(56px,9vw,128px);line-height:1;letter-spacing:.02em}
 :where(.sm-btn,.sm-chip,.sm-link,.sm-input,.sm-select,.sm-textarea,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
-a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:var(--hairline);transition:color .25s}
+a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:underline;text-underline-offset:1px;text-decoration-thickness:var(--hairline);transition:color .25s}
 .sm-body a:hover,.sm-accordion p a:hover{color:var(--link)}
 
 /* Knappar */
