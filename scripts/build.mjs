@@ -121,21 +121,21 @@ export const EMAIL_FONTS_HREF = ${JSON.stringify(EMAIL_FONTS_HREF)}
 export const EMAIL = { width: 600 }
 
 /**
- * The logotype: a saffron panel with STUDIO MIDORI in ink (text turned into shapes). The files are in logo/ (svg for the web, png at
- * 4210 × 1000 for everything that cannot draw an svg: mail, pdf). \`primary\` is the saffron one; the others are the same panel in the
- * other palette colours: linen and ink as grounds, carriage, peacock, terracotta, rose and teak as colour fields.
+ * The logotype: a sun-yellow panel with STUDIO MIDORI in ink (text turned into shapes). The files are in logo/ (svg for the web, png at
+ * 4210 × 1000 for everything that cannot draw an svg: mail, pdf). \`primary\` is the sun one (sun-300); the others are the same panel in the
+ * other palette colours: linen and ink as grounds, carriage, peacock and terracotta as colour fields.
  */
 export const LOGO = {
   width: 421, height: 100, aspect: 4.21,
   primary: "logo/svg/studio-midori-logo-primary.svg",
   primaryPng: "logo/png/studio-midori-logo-primary.png",
-  variants: ["primary", "carriage", "peacock", "terracotta", "rose", "teak", "linen", "ink"],
+  variants: ["primary", "carriage", "peacock", "terracotta", "linen", "ink"],
   svg: (variant = "primary") => "logo/svg/studio-midori-logo-" + variant + ".svg",
   png: (variant = "primary") => "logo/png/studio-midori-logo-" + variant + ".png",
 }
 
 /**
- * The square mark: a saffron panel with SM in ink (favicon, app icon). Files in logo/favicon/: favicon.svg (any size), favicon.ico
+ * The square mark: a sun-yellow panel with SM in ink (favicon, app icon). Files in logo/favicon/: favicon.svg (any size), favicon.ico
  * (16, 32 and 48), favicon-16/32/48.png, apple-touch-icon.png (180), icon-192.png and icon-512.png (the 512 also serves as a maskable
  * icon: the letters sit well inside the safe zone). head.html is the designer's snippet for a page's <head>.
  */

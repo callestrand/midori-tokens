@@ -14,35 +14,45 @@
     "ink": {
       "900": "#2a1f1a"
     },
-    "saffron": {
-      "300": "#f0c46e",
-      "500": "#e0a030",
-      "700": "#a8711a"
+    "sun": {
+      "200": "#fbe3a3",
+      "300": "#ffcb40",
+      "400": "#f2b100",
+      "500": "#de9d16",
+      "600": "#bb8017",
+      "700": "#875806",
+      "800": "#633f01",
+      "900": "#472c04"
     },
     "carriage": {
-      "300": "#b7d6e2",
-      "500": "#7fb0c6",
-      "700": "#3f7690"
+      "200": "#d5e8f4",
+      "300": "#b6d8ee",
+      "400": "#97c5e2",
+      "500": "#7db2d5",
+      "600": "#6294b5",
+      "700": "#3d6986",
+      "800": "#284c63",
+      "900": "#1a3648"
     },
     "peacock": {
-      "300": "#6fa3a0",
-      "500": "#2c6e6c",
-      "700": "#17484a"
+      "200": "#d0ebea",
+      "300": "#aedddb",
+      "400": "#89ccca",
+      "500": "#6abbb9",
+      "600": "#4e9d9b",
+      "700": "#2c6e6c",
+      "800": "#135251",
+      "900": "#093b3a"
     },
     "terracotta": {
-      "300": "#e29a7e",
-      "500": "#c0603f",
-      "700": "#8a3b25"
-    },
-    "rose": {
-      "300": "#f0c3bd",
-      "500": "#d98a87",
-      "700": "#a3524f"
-    },
-    "teak": {
-      "300": "#c9a27a",
-      "500": "#9a6a3f",
-      "700": "#5e3e22"
+      "200": "#ffdcce",
+      "300": "#ffc3ac",
+      "400": "#fba586",
+      "500": "#f08d6a",
+      "600": "#ce7053",
+      "700": "#9a472f",
+      "800": "#73301f",
+      "900": "#542113"
     }
   },
   "roles": {
@@ -53,42 +63,62 @@
     "text-muted": "stone-700",
     "border": "linen-300",
     "border-strong": "stone-500",
-    "accent": "saffron-500",
+    "accent": "sun-300",
     "on-accent": "ink-900",
-    "link": "peacock-500",
-    "focus": "peacock-500",
+    "link": "peacock-700",
+    "focus": "peacock-700",
     "danger": "terracotta-700"
   },
   "rules": [
     "Det mesta av ytan är linnepapper (--bg) med bläcktext. Färg används som stora, platta fält: hela sektioner och bildramar, utan övertoningar eller skuggor.",
-    "Saffran är huvudfärgen. Kupéblått och påfågel följer med den. Terrakotta, rosa och teak används sparsamt, högst en per vy.",
+    "Solgul (sun-300) är huvudfärgen. Kupéblått och påfågel följer med den. Terrakotta är sektionsfärg och felfärg. Högst ett färgfält per vy.",
     "Max tre kulörer samtidigt utöver papper och bläck.",
-    "På saffran, kupéblått, rosa och alla 300-toner är texten alltid --ink-900. På påfågel är texten --linen-100.",
-    "Använd aldrig saffran som textfärg på ljust papper."
+    "Alla fyra familjer har samma ljushet per steg. 200–600 bär --ink-900 som text, 700–900 bär --linen-100.",
+    "Använd aldrig sun-200–600 som textfärg, linje eller ikon på ljust papper. Gul text och gula ikoner på linne är sun-700."
   ],
   "rulesAdded": [
-    "Mörka toner – ink-900, stone-700, peacock-700, terracotta-700, rose-700 och teak-700: texten är alltid --linen-100.",
-    "På carriage-700 är texten --linen-50 (linen-100 ger för låg kontrast).",
-    "Mellantoner – stone-500, saffron-700, terracotta-500 och teak-500: ingen textfärg når 4.5:1. Använd dem som platta fält utan brödtext, eller bara med stor rubriktext (--ink-900, på teak-500 --linen-50)."
+    "Fält som möts direkt ska skilja sig i ljushet (minst två steg) eller i temperatur. Två mellantoner i samma steg, till exempel carriage-500 och peacock-500, blir grumliga.",
+    "Mellantonen stone-500 bär ingen brödtext: använd den för ramar, eller med stor rubriktext i --ink-900."
   ],
   "textOn": {
     "linen-100": "ink-900",
     "linen-50": "ink-900",
-    "all-300": "ink-900",
-    "saffron-500": "ink-900",
+    "linen-200": "ink-900",
+    "linen-300": "ink-900",
+    "sun-200": "ink-900",
+    "sun-300": "ink-900",
+    "sun-400": "ink-900",
+    "sun-500": "ink-900",
+    "sun-600": "ink-900",
+    "sun-700": "linen-100",
+    "sun-800": "linen-100",
+    "sun-900": "linen-100",
+    "carriage-200": "ink-900",
+    "carriage-300": "ink-900",
+    "carriage-400": "ink-900",
     "carriage-500": "ink-900",
-    "rose-500": "ink-900",
-    "peacock-500": "linen-100",
+    "carriage-600": "ink-900",
+    "carriage-700": "linen-100",
+    "carriage-800": "linen-100",
+    "carriage-900": "linen-100",
+    "peacock-200": "ink-900",
+    "peacock-300": "ink-900",
+    "peacock-400": "ink-900",
+    "peacock-500": "ink-900",
+    "peacock-600": "ink-900",
     "peacock-700": "linen-100",
+    "peacock-800": "linen-100",
+    "peacock-900": "linen-100",
+    "terracotta-200": "ink-900",
+    "terracotta-300": "ink-900",
+    "terracotta-400": "ink-900",
+    "terracotta-500": "ink-900",
+    "terracotta-600": "ink-900",
+    "terracotta-700": "linen-100",
+    "terracotta-800": "linen-100",
+    "terracotta-900": "linen-100",
     "ink-900": "linen-100",
     "stone-700": "linen-100",
-    "terracotta-700": "linen-100",
-    "rose-700": "linen-100",
-    "teak-700": "linen-100",
-    "carriage-700": "linen-50",
-    "stone-500": "no body text (large: ink-900)",
-    "saffron-700": "no body text (large: ink-900)",
-    "terracotta-500": "no body text (large: ink-900)",
-    "teak-500": "no body text (large: linen-50)"
+    "stone-500": "no body text (large: ink-900)"
   }
 }

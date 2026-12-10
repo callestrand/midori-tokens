@@ -9,7 +9,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
 - **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
-- **Saffran leder.** `saffron-500` är märkets igenkänningsfärg. `carriage-500` och `peacock` är följeslagare. Terrakotta, rosa och teak används som egna sektionsfärger. Aldrig flera färgfält i samma vy.
+- **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
 - **Luft.** Sektioner har 120px över och 140px under. Sidmarginalen är 56px.
 
 ## Typografi
@@ -32,7 +32,7 @@ Regler som tokens inte kan uttrycka:
 - Vikten är alltid 400.
 - Rubrik (eyebrow): versal text, centrerad. Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
-- Markering (`::selection`): bakgrund `peacock-500`, text `linen-100`.
+- Markering (`::selection`): bakgrund `link` (`peacock-700`), text `linen-100`.
 
 ## Layout och rytm
 
@@ -43,7 +43,7 @@ Alla sektioner bygger på ett 12-kolumnsrutnät med 24px gutter och 56px sidmarg
 - **Textbredd:** 360, 440 eller 520px (`measure-s/m/l`).
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
 - **Meny:** fast, 80px hög, wordmark till vänster, länkar med 34px gap.
-- **Hero:** helbild på 100vh med en saffransfärgad informationsrad (`accent`) över bilden: namn, slogan, e-post och telefon.
+- **Hero:** helbild på 100vh med en solgul informationsrad (`accent`) över bilden: namn, slogan, e-post och telefon.
 
 ### Sektionskatalog (från hemsidan)
 
@@ -53,12 +53,12 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 |---|---|---|
 | Quote | `carriage-500` | `ink-900` |
 | Glossary | `carriage-500` | `ink-900` |
-| Timeline | `peacock-700` | `linen-100` |
-| Repairs | `terracotta-300` | `ink-900` |
-| Principles | `accent` (saffron-500) | `ink-900` |
-| Makers | `terracotta-300` | `ink-900` |
-| Care | `peacock-500` | `linen-100` |
-| Our story | `peacock-700` | `linen-100` |
+| Timeline | `peacock-800` | `linen-100` |
+| Repairs | `terracotta-600` | `ink-900` |
+| Principles | `accent` (sun-300) | `ink-900` |
+| Makers | `terracotta-600` | `ink-900` |
+| Care | `peacock-700` | `linen-100` |
+| Our story | `peacock-800` | `linen-100` |
 
 Övriga sektioner: Hero, Statement, Collection (tre porträttkort i olika höjd), Feature, Lookbook (galleri utan sidmarginal), Story, Chapter (helbild), Anatomy, Measurements, Cloth library, Price guide, Journal, Archive, Questions, Begin an order, Two cities (tider i `display`), Visit, Fitting CTA (helbild med text) och Letters (nyhetsbrev).
 
@@ -90,7 +90,7 @@ Regler som gäller alla komponenter:
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element.
 - Hover: bakgrundsbyte på `.25s`.
 - Understrykningar ligger tätt under texten (`text-underline-offset` 1px; en egen linje under en länk har högst 1px mellanrum), som om en skrivmaskin hade skrivit dem.
-- Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (saffran, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
+- Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (solgul, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
 
 ## Rörelse
 
@@ -116,30 +116,30 @@ Systemet har en liten uppsättning linjeikoner för portalen: `close`, `menu`, `
 
 ## Logotyp
 
-Logotypen är namnet i versaler (Martian Mono, 0.16em spärrning) på en rektangulär färgpanel. Den primära versionen är saffran med bläcktext. Det finns sju färgvarianter till, i tillgångsgruppen Logo, som SVG och som PNG. Se guiden i gruppen för färgparen, kontrasten och när varje variant används.
+Logotypen är namnet i versaler (Martian Mono, 0.16em spärrning) på en rektangulär färgpanel. Den primära versionen är solgul (`sun-300`) med bläcktext. Det finns fem färgvarianter till, i tillgångsgruppen Logo, som SVG och som PNG. Se guiden i gruppen för färgparen, kontrasten och när varje variant används.
 
 ## Paletten
 
-Se färgrutnätet och `tokens.json`. Varje kulör har tre steg: 300 (ljus yta), 500 (identitet) och 700 (text, ikon, hover).
+Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200–900), på **samma ljushetsstege**: ett steg har samma ljushet i alla familjer (OKLCH 200 .92 · 300 .865 · 400 .80 · 500 .74 · 600 .645 · 700 .50 · 800 .40 · 900 .32). Därför betyder ett stegnummer samma sak överallt.
 
 | Familj | Roll | Nyckelton |
 |---|---|---|
 | linen / stone / ink | Papper, linjer, bläck | `linen-100` #f4ecdc · `ink-900` #2a1f1a |
-| saffron | Huvudfärg | `saffron-500` #e0a030 |
-| carriage | Andra identitetsfärg | `carriage-500` #7fb0c6 |
-| peacock | Länkar, fokus, djupa fält | `peacock-500` #2c6e6c |
-| terracotta | Sektionsfärg, fel | `terracotta-500` #c0603f |
-| rose | Sektionsfärg | `rose-500` #d98a87 |
-| teak | Sektionsfärg, material | `teak-500` #9a6a3f |
+| sun (solgul) | Huvudfärg | `sun-300` #ffcb40 |
+| carriage | Andra identitetsfärg, ljusa fält | `carriage-500` #7db2d5 |
+| peacock | Länkar, fokus, mörka fält | `peacock-700` #2c6e6c · `peacock-800` #135251 |
+| terracotta | Sektionsfärg, fel | `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
+
+Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
 
 Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`, `border`, `border-strong`, `accent`, `on-accent`, `link`, `focus`, `danger`). 
 
 ### Kontrast
 
-- Text på saffran, kupéblått, rosa, terrakotta-300, teak-300 och alla 300-toner: alltid `ink-900`.
-- Text på `peacock-500` och `peacock-700`: `linen-100`.
-- `terracotta-500` bär ljus text bara i 24px och större.
-- `saffron-500` används aldrig som textfärg på ljust papper.
+- **200–600 bär `ink-900`, 700–900 bär `linen-100`.** Det gäller i alla fyra familjer, minst 4.5:1.
+- `sun-300` (accent) är aldrig textfärg, linje eller ikon på linne (1.3:1). Gul text och gula ikoner på linne är `sun-700`.
+- Solgult skiljer sig från linnet främst i mättnad, inte ljushet. Ett solgult fält mot linne behöver ingen ram, men ska inte bära små detaljer som bara syns i kanten.
+- Fält som möts direkt ska skilja sig i ljushet (minst två steg) eller i temperatur. `carriage-500` mot `peacock-500` blir grumligt.
 - `stone-500` är för ramar, inte text.
 
 ### Statusfärger (portal)
@@ -147,7 +147,7 @@ Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`
 Systemet har fyra statusar: `status-neutral` (Beställd), `status-progress` (I produktion), `status-success` (Klar) och `status-danger` (Försenad). Varje status har en `-bg` och en `-fg`.
 
 - Skriv alltid ut statusen som ett ord. Färgen ensam bär aldrig betydelsen.
-- Success är ljus och blåaktig (`carriage-300`) och danger är mörk (`terracotta-700`). De skiljer sig i ljushet (5:1), så att de går att särskilja även utan att se röd och grön. Ett klassiskt grönt och rött par har valts bort av det skälet.
+- Progress är blek solgul (`sun-200`). Success är ljus och blåaktig (`carriage-300`) och danger är mörk (`terracotta-700`). Success och danger skiljer sig i ljushet (4.2:1), så att de går att särskilja även utan att se röd och grön. Ett klassiskt grönt och rött par har valts bort av det skälet.
 
 ## Nyhetsbrev
 
