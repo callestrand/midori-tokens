@@ -78,9 +78,11 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 
 /* Sektion */
 .sm-section{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--space-14);padding:var(--section-top) var(--page-margin) var(--section-bottom);background:var(--bg);color:var(--text)}
+.sm-section--rose{background:var(--rose-300)}
 .sm-section--carriage{background:var(--carriage-500)}
 .sm-section--terracotta{background:var(--terracotta-300)}
 .sm-section--accent{background:var(--accent);color:var(--on-accent)}
+.sm-section--teak{background:var(--teak-300)}
 .sm-section--peacock{background:var(--peacock-500);color:var(--linen-100)}
 .sm-section--peacock-deep{background:var(--peacock-700);color:var(--linen-100)}
 .sm-section--ink{background:var(--ink-900);color:var(--linen-300)}
@@ -100,7 +102,7 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-input,.sm-select,.sm-textarea{font:400 12px/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);background:var(--surface);border:var(--hairline) solid var(--border-strong);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);width:100%;box-sizing:border-box}
 .sm-input::placeholder{color:var(--text-muted)}
 /* A field has no frame where the ground differs enough from it: on every coloured section. On the linen page it keeps its frame. (Error keeps its red one, below.) */
-:where(.sm-section--accent,.sm-section--carriage,.sm-section--terracotta,.sm-section--peacock,.sm-section--peacock-deep,.sm-section--ink) :is(.sm-input,.sm-select,.sm-textarea){border-color:transparent}
+:where(.sm-section--accent,.sm-section--rose,.sm-section--carriage,.sm-section--terracotta,.sm-section--teak,.sm-section--peacock,.sm-section--peacock-deep,.sm-section--ink) :is(.sm-input,.sm-select,.sm-textarea){border-color:transparent}
 .sm-textarea{line-height:1.8;min-height:120px}
 .sm-field--error .sm-input{border-color:var(--danger)}
 .sm-field__hint{font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}

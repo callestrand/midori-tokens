@@ -24,6 +24,12 @@ export const COLOR = {
   "terracotta-300": "#e29a7e",
   "terracotta-500": "#c0603f",
   "terracotta-700": "#8a3b25",
+  "rose-300": "#f0c3bd",
+  "rose-500": "#d98a87",
+  "rose-700": "#a3524f",
+  "teak-300": "#c9a27a",
+  "teak-500": "#9a6a3f",
+  "teak-700": "#5e3e22",
   "bg": "#f4ecdc",
   "surface": "#fbf6ec",
   "surface-muted": "#e9dcc3",
@@ -66,6 +72,12 @@ export const C = {
   "terracotta300": "#e29a7e",
   "terracotta500": "#c0603f",
   "terracotta700": "#8a3b25",
+  "rose300": "#f0c3bd",
+  "rose500": "#d98a87",
+  "rose700": "#a3524f",
+  "teak300": "#c9a27a",
+  "teak500": "#9a6a3f",
+  "teak700": "#5e3e22",
   "bg": "#f4ecdc",
   "surface": "#fbf6ec",
   "surfaceMuted": "#e9dcc3",
@@ -199,13 +211,13 @@ export const EMAIL = { width: 600 }
 /**
  * The logotype: a saffron panel with STUDIO MIDORI in ink (text turned into shapes). The files are in logo/ (svg for the web, png at
  * 4210 × 1000 for everything that cannot draw an svg: mail, pdf). `primary` is the saffron one; the others are the same panel in the
- * other palette colours: linen and ink as grounds, carriage, peacock and terracotta as colour fields.
+ * other palette colours: linen and ink as grounds, carriage, peacock, terracotta, rose and teak as colour fields.
  */
 export const LOGO = {
   width: 421, height: 100, aspect: 4.21,
   primary: "logo/svg/studio-midori-logo-primary.svg",
   primaryPng: "logo/png/studio-midori-logo-primary.png",
-  variants: ["primary", "carriage", "peacock", "terracotta", "linen", "ink"],
+  variants: ["primary", "carriage", "peacock", "terracotta", "rose", "teak", "linen", "ink"],
   svg: (variant = "primary") => "logo/svg/studio-midori-logo-" + variant + ".svg",
   png: (variant = "primary") => "logo/png/studio-midori-logo-" + variant + ".png",
 }
@@ -330,4 +342,4 @@ export function emailTy(name, color = COLOR.text) {
 }
 
 /** The :root block of tokens.css, for a page that injects variables itself (no @font-face: load the font from Google Fonts). */
-export const cssVariables = ":root{\n  --linen-50:#fbf6ec;\n  --linen-100:#f4ecdc;\n  --linen-200:#e9dcc3;\n  --linen-300:#d6c4a5;\n  --stone-500:#8a7864;\n  --stone-700:#6b5a4c;\n  --ink-900:#2a1f1a;\n  --saffron-300:#f0c46e;\n  --saffron-500:#e0a030;\n  --saffron-700:#a8711a;\n  --carriage-300:#b7d6e2;\n  --carriage-500:#7fb0c6;\n  --carriage-700:#3f7690;\n  --peacock-300:#6fa3a0;\n  --peacock-500:#2c6e6c;\n  --peacock-700:#17484a;\n  --terracotta-300:#e29a7e;\n  --terracotta-500:#c0603f;\n  --terracotta-700:#8a3b25;\n  --bg:var(--linen-100);\n  --surface:var(--linen-50);\n  --surface-muted:var(--linen-200);\n  --text:var(--ink-900);\n  --text-muted:var(--stone-700);\n  --border:var(--linen-300);\n  --border-strong:var(--stone-500);\n  --accent:var(--saffron-500);\n  --on-accent:var(--ink-900);\n  --link:var(--peacock-500);\n  --focus:var(--peacock-500);\n  --danger:var(--terracotta-700);\n  --status-neutral-bg:var(--linen-200);\n  --status-neutral-fg:var(--stone-700);\n  --status-progress-bg:var(--saffron-300);\n  --status-progress-fg:var(--ink-900);\n  --status-success-bg:var(--carriage-300);\n  --status-success-fg:var(--ink-900);\n  --status-danger-bg:var(--terracotta-700);\n  --status-danger-fg:var(--linen-100);\n  --space-2:8px;\n  --space-3:12px;\n  --space-3\\.5:14px;\n  --space-4:16px;\n  --space-4\\.5:18px;\n  --space-5:20px;\n  --space-6:24px;\n  --space-8:32px;\n  --space-10:40px;\n  --space-12:48px;\n  --space-14:56px;\n  --space-18:72px;\n  --space-24:96px;\n  --space-30:120px;\n  --space-35:140px;\n  --radius-none:0;\n  --radius-sm:2px;\n  --columns:12;\n  --gutter:24px;\n  --page-margin:56px;\n  --section-top:120px;\n  --section-bottom:140px;\n  --nav-height:80px;\n  --hairline:1px;\n  --measure-s:360px;\n  --measure-m:440px;\n  --measure-l:520px;\n  --breakpoint:768px;\n  --columns-mobile:4;\n  --gutter-mobile:16px;\n  --page-margin-mobile:24px;\n  --section-top-mobile:72px;\n  --section-bottom-mobile:88px;\n  --nav-height-mobile:64px;\n  --ratio-portrait:3 / 4;\n  --ratio-tall:4 / 5;\n  --ratio-square:1 / 1;\n  --ratio-landscape:4 / 3;\n  --ratio-wide:3 / 2;\n  --font-mono:\"Martian Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;\n  --font-mono-email:\"Martian Mono\", \"SF Mono\", Menlo, Consolas, \"Courier New\", Courier, monospace;\n  --fs-display:clamp(56px, 9vw, 128px);\n  --lh-display:1;\n  --ls-display:0.02em;\n  --fw-display:400;\n  --fs-body:12px;\n  --lh-body:1.8;\n  --ls-body:0.02em;\n  --fw-body:400;\n  --fs-label:12px;\n  --lh-label:1.8;\n  --ls-label:0.16em;\n  --fw-label:400;\n  --fs-quote:12px;\n  --lh-quote:1.8;\n  --ls-quote:0.16em;\n  --fw-quote:400;\n  --fs-index:10px;\n  --lh-index:1.8;\n  --ls-index:0;\n  --fw-index:400;\n  --motion-ease:cubic-bezier(.2,.7,.2,1);\n  --motion-hover:.25s;\n  --motion-image:.6s;\n  --motion-overlay:.45s;\n  --motion-slow:.9s;\n}"
+export const cssVariables = ":root{\n  --linen-50:#fbf6ec;\n  --linen-100:#f4ecdc;\n  --linen-200:#e9dcc3;\n  --linen-300:#d6c4a5;\n  --stone-500:#8a7864;\n  --stone-700:#6b5a4c;\n  --ink-900:#2a1f1a;\n  --saffron-300:#f0c46e;\n  --saffron-500:#e0a030;\n  --saffron-700:#a8711a;\n  --carriage-300:#b7d6e2;\n  --carriage-500:#7fb0c6;\n  --carriage-700:#3f7690;\n  --peacock-300:#6fa3a0;\n  --peacock-500:#2c6e6c;\n  --peacock-700:#17484a;\n  --terracotta-300:#e29a7e;\n  --terracotta-500:#c0603f;\n  --terracotta-700:#8a3b25;\n  --rose-300:#f0c3bd;\n  --rose-500:#d98a87;\n  --rose-700:#a3524f;\n  --teak-300:#c9a27a;\n  --teak-500:#9a6a3f;\n  --teak-700:#5e3e22;\n  --bg:var(--linen-100);\n  --surface:var(--linen-50);\n  --surface-muted:var(--linen-200);\n  --text:var(--ink-900);\n  --text-muted:var(--stone-700);\n  --border:var(--linen-300);\n  --border-strong:var(--stone-500);\n  --accent:var(--saffron-500);\n  --on-accent:var(--ink-900);\n  --link:var(--peacock-500);\n  --focus:var(--peacock-500);\n  --danger:var(--terracotta-700);\n  --status-neutral-bg:var(--linen-200);\n  --status-neutral-fg:var(--stone-700);\n  --status-progress-bg:var(--saffron-300);\n  --status-progress-fg:var(--ink-900);\n  --status-success-bg:var(--carriage-300);\n  --status-success-fg:var(--ink-900);\n  --status-danger-bg:var(--terracotta-700);\n  --status-danger-fg:var(--linen-100);\n  --space-2:8px;\n  --space-3:12px;\n  --space-3\\.5:14px;\n  --space-4:16px;\n  --space-4\\.5:18px;\n  --space-5:20px;\n  --space-6:24px;\n  --space-8:32px;\n  --space-10:40px;\n  --space-12:48px;\n  --space-14:56px;\n  --space-18:72px;\n  --space-24:96px;\n  --space-30:120px;\n  --space-35:140px;\n  --radius-none:0;\n  --radius-sm:2px;\n  --columns:12;\n  --gutter:24px;\n  --page-margin:56px;\n  --section-top:120px;\n  --section-bottom:140px;\n  --nav-height:80px;\n  --hairline:1px;\n  --measure-s:360px;\n  --measure-m:440px;\n  --measure-l:520px;\n  --breakpoint:768px;\n  --columns-mobile:4;\n  --gutter-mobile:16px;\n  --page-margin-mobile:24px;\n  --section-top-mobile:72px;\n  --section-bottom-mobile:88px;\n  --nav-height-mobile:64px;\n  --ratio-portrait:3 / 4;\n  --ratio-tall:4 / 5;\n  --ratio-square:1 / 1;\n  --ratio-landscape:4 / 3;\n  --ratio-wide:3 / 2;\n  --font-mono:\"Martian Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;\n  --font-mono-email:\"Martian Mono\", \"SF Mono\", Menlo, Consolas, \"Courier New\", Courier, monospace;\n  --fs-display:clamp(56px, 9vw, 128px);\n  --lh-display:1;\n  --ls-display:0.02em;\n  --fw-display:400;\n  --fs-body:12px;\n  --lh-body:1.8;\n  --ls-body:0.02em;\n  --fw-body:400;\n  --fs-label:12px;\n  --lh-label:1.8;\n  --ls-label:0.16em;\n  --fw-label:400;\n  --fs-quote:12px;\n  --lh-quote:1.8;\n  --ls-quote:0.16em;\n  --fw-quote:400;\n  --fs-index:10px;\n  --lh-index:1.8;\n  --ls-index:0;\n  --fw-index:400;\n  --motion-ease:cubic-bezier(.2,.7,.2,1);\n  --motion-hover:.25s;\n  --motion-image:.6s;\n  --motion-overlay:.45s;\n  --motion-slow:.9s;\n}"
