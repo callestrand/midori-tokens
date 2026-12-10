@@ -57,9 +57,9 @@ Code that names a palette token must be checked, because **some old names now ho
 
 | Old token | Old value | Use now | New value | Note |
 |---|---|---|---|---|
-| `saffron-300` | #f0c46e | `sun-200` | #fbe3a3 | alias kept for now |
-| `saffron-500` | #e0a030 | `sun-300` (`accent`) | #ffcb40 | alias kept; the brand colour |
-| `saffron-700` | #a8711a | `sun-700` | #875806 | alias kept; yellow text and icons on linen |
+| `saffron-300` | #f0c46e | `sun-200` | #fbe3a3 | alias removed |
+| `saffron-500` | #e0a030 | `sun-300` (`accent`) | #ffcb40 | alias removed; the brand colour |
+| `saffron-700` | #a8711a | `sun-700` | #875806 | alias removed; yellow text and icons on linen |
 | `carriage-300` | #b7d6e2 | `carriage-300` | #b6d8ee | same name |
 | `carriage-500` | #7fb0c6 | `carriage-500` | #7db2d5 | same name |
 | `carriage-700` | #3f7690 | `carriage-700` | #3d6986 | same name; now takes `linen-100` text |
