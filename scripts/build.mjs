@@ -166,11 +166,11 @@ export function ty(name, extra = {}) {
 }
 
 /**
- * A paragraph of running text on the web: body, justified, never hyphenated. Table values, buttons, messages and centred
- * texts stay ty("body"). Not for mail: justified mail breaks badly on a phone.
+ * A paragraph of running text on the web: body, left-aligned (never justified, since 2026-12-10), never hyphenated. Table
+ * values, buttons, messages and centred texts stay ty("body").
  */
 export function prose(extra = {}) {
-  return ty("body", { textAlign: "justify", ...extra })
+  return ty("body", { textAlign: "left", ...extra })
 }
 
 /** An inline CSS declaration string for mail: style="\${emailTy("label")}". */
