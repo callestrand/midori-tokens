@@ -23,12 +23,12 @@ client portal and PDFs). It began in Claude Design, which mirrors this repo.
 
 ## The logo
 
-`logo/` holds the logotype in eight colours (`svg/` and `png/`, 421 × 100 and 4210 × 1000), with `overview.png` and the designer's note (`README-sv.txt`).
-The **saffron one is primary**. It is a panel with the name set in ink, so it works on any ground and in a mail's dark mode.
+`logo/` holds the logotype in six colours (`svg/` and `png/`, 421 × 100 and 4210 × 1000), with `overview.png` and the designer's note (`README-sv.txt`).
+The **sun-yellow one (`sun-300`) is primary**. It is a panel with the name set in ink, so it works on any ground and in a mail's dark mode.
 `LOGO` in `index.js` names the files. Use the svg on the web and the png where svg cannot be drawn (mail, pdf: resize a copy, don't
 ship 4210 px). The files are copied into the repos that serve them (the website's `public/images`, Vandelay's `public/`): this folder
 is the master. Since 2026-12-09 the panel has 80.4 of empty space either side of the name (it was 64.3, the panel
-388.8 wide); the svg moves the name with one `translate`, its outlines are the designer's. The square mark (`FAVICON`, `logo/favicon/`: svg, ico, png sizes, apple-touch and app icons) is the same saffron panel with SM in ink.
+388.8 wide); the svg moves the name with one `translate`, its outlines are the designer's. The square mark (`FAVICON`, `logo/favicon/`: svg, ico, png sizes, apple-touch and app icons) is the same sun-yellow panel with SM in ink.
 
 ## Changing the system, and keeping Claude Design in step
 
@@ -44,7 +44,37 @@ is kept the same as this repo. Nothing does that by itself: it is part of every 
    Read the artifact first: **if something was changed there since the last sync, bring it into this repo before publishing**,
    so neither side overwrites the other.
 
-Last synced: 2026-12-10, Claude Design version 1796893376-afbb.
+Last synced: 2026-12-10, Claude Design version 1796898257-4ba1.
+
+## Palette v3 (2026-12-10): moving a consumer
+
+The palette went from seven families with three steps (300/500/700) to four families with eight (200–900), all on one
+lightness ladder: the same step has the same lightness in every family. **200–600 carry `ink-900` text, 700–900 carry
+`linen-100`.** Saffron became `sun` (solgul, brighter), citrus was never shipped, and rose and teak are gone (logos too).
+
+The roles (`accent`, `link`, `focus`, `danger`, `status-*`) moved with it, so code that reads only roles needs nothing.
+Code that names a palette token must be checked, because **some old names now hold a different colour**:
+
+| Old token | Old value | Use now | New value | Note |
+|---|---|---|---|---|
+| `saffron-300` | #f0c46e | `sun-200` | #fbe3a3 | alias kept for now |
+| `saffron-500` | #e0a030 | `sun-300` (`accent`) | #ffcb40 | alias kept; the brand colour |
+| `saffron-700` | #a8711a | `sun-700` | #875806 | alias kept; yellow text and icons on linen |
+| `carriage-300` | #b7d6e2 | `carriage-300` | #b6d8ee | same name |
+| `carriage-500` | #7fb0c6 | `carriage-500` | #7db2d5 | same name |
+| `carriage-700` | #3f7690 | `carriage-700` | #3d6986 | same name; now takes `linen-100` text |
+| `peacock-300` | #6fa3a0 | `peacock-600` | #4e9d9b | **`peacock-300` is now a pale tint** |
+| `peacock-500` | #2c6e6c | `peacock-700` (`link`) | #2c6e6c | **`peacock-500` is now a light mint** |
+| `peacock-700` | #17484a | `peacock-800` | #135251 | **`peacock-700` is now the link green** |
+| `terracotta-300` | #e29a7e | `terracotta-600` (fields) | #ce7053 | or `terracotta-500` #f08d6a for a lighter field |
+| `terracotta-500` | #c0603f | `terracotta-600` | #ce7053 | **`terracotta-500` is now coral** |
+| `terracotta-700` | #8a3b25 | `terracotta-700` (`danger`) | #9a472f | same name |
+| `rose-*`, `teak-*` | | removed | | pick from the four families |
+
+`.sm-section--rose` and `.sm-section--teak` are gone; `.sm-section--terracotta` is now `terracotta-600` (ink text),
+`.sm-section--peacock` `peacock-700` and `.sm-section--peacock-deep` `peacock-800`. `TEXT_ON` lists every token by name
+(the `all-300` key is gone). `--accent` is never a text, line or icon colour on linen (1.3:1): use `sun-700`.
+Logo variants: `primary` (sun), `carriage`, `peacock`, `terracotta` (now `terracotta-700`), `linen`, `ink`.
 
 ## History
 
