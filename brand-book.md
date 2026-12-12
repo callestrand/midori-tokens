@@ -63,7 +63,9 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
    | Rubrik till höger, bred | 7–11 | 2–5 |
 
    Varje variant kan ha det smala blocket sticky, 40px under menyn, medan det andra rullar förbi. Hemsidan: Opening soon, Our story (sticky), Become a client, Letters och integritetssidan.
-3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan och Off Season-sidans öppning.
+3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan.
+
+   **Centrerad spalt, bred:** likadan, men bilden i kolumn 2–11. Off Season-sidans öppning (fotot av alla fem).
 4. **Text i två spalter:** kolumn 3–6 och 7–10, med gutter emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
 5. **Bilder två i bredd:** kolumn 3–6 och 7–10. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
 6. **Fotorutnät:** fyra kolumner över hela rutnätet, celler i 3/4. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
