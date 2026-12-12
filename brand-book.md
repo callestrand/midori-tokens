@@ -97,7 +97,7 @@ Hemsidan saknar mobilversion, så dessa regler är ett förslag. Det finns en en
 - Sidmarginal 24px, 4 kolumner med 16px gap.
 - Sektionspadding 72px över och 88px under.
 - Alla sektionsbarn tar full bredd i en kolumn. Förskjutningar i höjd (marginal över kort) nollas.
-- Menyn är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader.
+- Menyn är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i 12px som all annan text. En samling står under ordet Collections med ett streck före, `- Off Season`, utan nummer.
 - Infobar, nyhetsfält och listrader staplas. Sidfotens kolumner staplas.
 - Typografin ändras inte, utom att `display` skalar ner via `clamp` till 56px.
 
