@@ -30,6 +30,7 @@ Regler som tokens inte kan uttrycka:
 - All text har radavstånd 1.8 (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
 - All löptext är `body`. Stycken är vänsterställda, aldrig marginaljusterade (`prose()`, `.sm-body`), på webben och i mejl; text avstavas aldrig.
 - Vikten är alltid 400.
+- Ingen blek text: text har alltid full färg (`text` eller sektionens textfärg), aldrig nedtonad med opacitet eller `text-muted`. Det gäller även samtyckestexter, platshållare i fält och en knapp som väntar. Hemsidan sedan 2026-12-12; Vandelays publika delar och tygboken följer ännu inte (där är platshållare och fälttips `text-muted`). Undantag: länkar som tonas vid hovring.
 - Rubrik (eyebrow): versal text, centrerad (i sitt block när den står bredvid något annat). Undantag: en rubrik utan text under sig i standardsektionens rubrikblock är vänsterställd på datorn (på mobilen centrerad). Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
 - Markering (`::selection`): bakgrund `link` (`peacock-700`), text `linen-100`.
