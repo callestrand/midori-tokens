@@ -21,16 +21,16 @@ Typsnitt: **Martian Mono** (Google Fonts, OFL), variabel vikt 100–800. Filen l
 | `display` | 128px / 1 / 0.02em (clamp 56–128px, `9vw`) | Stora tal, till exempel klockan i Stockholm och Bangkok |
 | `body` | 12px / 1.8 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
 | `label` | 12px / 1.8 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
-| `quote` | 12px / 1.8 / 0.16em | Citat och luftiga stycken, max 440px |
+| `quote` | 12px / 1.8 / 0.16em | Citat och luftiga stycken |
 | `index` | 10px / 1.8 / 0 | Siffror i tidslinjer och arkiv |
 
 Regler som tokens inte kan uttrycka:
 
 - `label`, `quote` och `index` sätts i versaler (`text-transform: uppercase`). `body` sätts i vanlig text, utan versalomvandling.
 - All text har radavstånd 1.8 (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
-- All löptext är `body`. Stycken är vänsterställda, aldrig marginaljusterade (`prose()`, `.sm-body`), på webben och i mejl; text avstavas aldrig.
+- All löptext är `body`. Stycken är vänsterställda, aldrig marginaljusterade (`prose()`, `.sm-body`), på webben och i mejl; text avstavas aldrig. Undantag: text under en rubrik i standardsektionens rubrikblock är centrerad, som rubriken (se Sektionstyper).
 - Vikten är alltid 400.
-- Rubrik (eyebrow): versal text, centrerad. Inget streck före. Exempel: `ABOUT`.
+- Rubrik (eyebrow): versal text, alltid centrerad (i sitt block när den står bredvid något annat). Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
 - Markering (`::selection`): bakgrund `link` (`peacock-700`), text `linen-100`.
 
@@ -38,12 +38,36 @@ Regler som tokens inte kan uttrycka:
 
 Alla sektioner bygger på ett 12-kolumnsrutnät med 24px gutter och 56px sidmarginal, på en 1440px bred sida. Läs värdena i `layout` och `spacing` i tokens.
 
+Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skärm växer sidmarginalen, så rutnätet är högst 1328px brett och står i mitten. Helbilder och färgfält går fortfarande kant till kant.
+
 - **Sektion:** `padding: 120px 56px 140px`. Tyngre avslut kan ha 150–180px nedtill.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
-- **Textbredd:** 360, 440 eller 520px (`measure-s/m/l`).
+- **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
+- **Två spalter:** text i två spalter har rutnätets gutter (24px) emellan.
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
-- **Meny:** fast, 80px hög, wordmark till vänster, länkar med 34px gap.
-- **Hero:** helbild på 100vh med en solgul informationsrad (`accent`) över bilden: namn, slogan, e-post och telefon.
+- **Meny:** fast, 64px hög, wordmark till vänster, länkar med 34px gap.
+- **Hero:** helbild på 100vh med en solgul remsa (`accent`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
+
+### Sektionstyper
+
+Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–12). Ingen av dem har maxbredd på texten. Rubriker är alltid centrerade, och en linje som avdelar följer kolumnerna under den. På mobil tar alla block full bredd, ett under ett annat i den ordning de står.
+
+1. **Helbild:** en bild kant till kant. Hero, bilder som bryter sidan och personernas hero på Off Season.
+2. **Standardsektion:** ett rubrikblock (rubriken och eventuell text under den, båda centrerade) bredvid innehållet (text, bild eller formulär). Fyra varianter:
+
+   | Variant | Rubrikblock | Innehåll |
+   |---|---|---|
+   | Rubrik till vänster, smal (standard) | 2–5 | 7–11 |
+   | Rubrik till vänster, bred | 2–6 | 8–11 |
+   | Rubrik till höger, smal | 8–11 | 2–6 |
+   | Rubrik till höger, bred | 7–11 | 2–5 |
+
+   Varje variant kan ha det smala blocket sticky, 40px under menyn, medan det andra rullar förbi. Hemsidan: Opening soon, Our story (sticky), Become a client, Letters och integritetssidan. Off Season: de fem (rubrik till höger, smal, med listan som det smala blocket).
+3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan och Off Season-sidans öppning.
+4. **Text i två spalter:** kolumn 3–6 och 7–10, med gutter emellan. Personernas intro och mertext på Off Season, Order.
+5. **Bilder två i bredd:** kolumn 3–6 och 7–10. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
+6. **Fotorutnät:** fyra kolumner över hela rutnätet, celler i 3/4. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
+7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
 
 ### Sektionskatalog (från hemsidan)
 
@@ -58,7 +82,6 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 | Principles | `accent` (sun-300) | `ink-900` |
 | Makers | `terracotta-600` | `ink-900` |
 | Care | `peacock-700` | `linen-100` |
-| Our story | `peacock-800` | `linen-100` |
 
 Övriga sektioner: Hero, Statement, Collection (tre porträttkort i olika höjd), Feature, Lookbook (galleri utan sidmarginal), Story, Chapter (helbild), Anatomy, Measurements, Cloth library, Price guide, Journal, Archive, Questions, Begin an order, Two cities (tider i `display`), Visit, Fitting CTA (helbild med text) och Letters (nyhetsbrev).
 

@@ -82,11 +82,8 @@
   --page-margin:56px;
   --section-top:120px;
   --section-bottom:140px;
-  --nav-height:80px;
+  --nav-height:64px;
   --hairline:1px;
-  --measure-s:360px;
-  --measure-m:440px;
-  --measure-l:520px;
   --breakpoint:768px;
   --columns-mobile:4;
   --gutter-mobile:16px;
