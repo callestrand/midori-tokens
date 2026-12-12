@@ -28,7 +28,7 @@ Regler som tokens inte kan uttrycka:
 
 - `label`, `quote` och `index` sätts i versaler (`text-transform: uppercase`). `body` sätts i vanlig text, utan versalomvandling.
 - All text har radavstånd 1.8 (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
-- All löptext är `body`. Stycken är vänsterställda, aldrig marginaljusterade (`prose()`, `.sm-body`), på webben och i mejl; text avstavas aldrig. Undantag: text under en rubrik i standardsektionens rubrikblock är centrerad, som rubriken (se Sektionstyper).
+- All löptext är `body`. Stycken är vänsterställda, aldrig marginaljusterade (`prose()`, `.sm-body`), på webben och i mejl; text avstavas aldrig.
 - Vikten är alltid 400.
 - Rubrik (eyebrow): versal text, alltid centrerad (i sitt block när den står bredvid något annat). Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
@@ -53,7 +53,7 @@ Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skär
 Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–12). Ingen av dem har maxbredd på texten. Rubriker är alltid centrerade, och en linje som avdelar följer kolumnerna under den. På mobil tar alla block full bredd, ett under ett annat i den ordning de står.
 
 1. **Helbild:** en bild kant till kant. Hero, bilder som bryter sidan och personernas hero på Off Season.
-2. **Standardsektion:** ett rubrikblock (rubriken och eventuell text under den, båda centrerade) bredvid innehållet (text, bild eller formulär). Fyra varianter:
+2. **Standardsektion:** ett rubrikblock (rubriken centrerad, eventuell brödtext under den vänsterställd) bredvid innehållet (text, bild eller formulär). Fyra varianter:
 
    | Variant | Rubrikblock | Innehåll |
    |---|---|---|
