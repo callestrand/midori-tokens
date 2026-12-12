@@ -30,7 +30,7 @@ Regler som tokens inte kan uttrycka:
 - All text har radavstånd 1.8 (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
 - All löptext är `body`. Stycken är vänsterställda, aldrig marginaljusterade (`prose()`, `.sm-body`), på webben och i mejl; text avstavas aldrig.
 - Vikten är alltid 400.
-- Rubrik (eyebrow): versal text, alltid centrerad (i sitt block när den står bredvid något annat). Inget streck före. Exempel: `ABOUT`.
+- Rubrik (eyebrow): versal text, centrerad (i sitt block när den står bredvid något annat). Undantag: en rubrik utan text under sig i standardsektionens rubrikblock är vänsterställd. Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
 - Markering (`::selection`): bakgrund `link` (`peacock-700`), text `linen-100`.
 
@@ -53,7 +53,7 @@ Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skär
 Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–12). Ingen av dem har maxbredd på texten. Rubriker är alltid centrerade, och en linje som avdelar följer kolumnerna under den. På mobil tar alla block full bredd, ett under ett annat i den ordning de står.
 
 1. **Helbild:** en bild kant till kant. Hero, bilder som bryter sidan och personernas hero på Off Season.
-2. **Standardsektion:** ett rubrikblock (rubriken centrerad, eventuell brödtext under den vänsterställd) bredvid innehållet (text, bild eller formulär). Fyra varianter:
+2. **Standardsektion:** ett rubrikblock (rubriken centrerad och eventuell brödtext under den vänsterställd; står rubriken ensam är den också vänsterställd) bredvid innehållet (text, bild eller formulär). Fyra varianter:
 
    | Variant | Rubrikblock | Innehåll |
    |---|---|---|
@@ -62,9 +62,9 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
    | Rubrik till höger, smal | 8–11 | 2–6 |
    | Rubrik till höger, bred | 7–11 | 2–5 |
 
-   Varje variant kan ha det smala blocket sticky, 40px under menyn, medan det andra rullar förbi. Hemsidan: Opening soon, Our story (sticky), Become a client, Letters och integritetssidan. Off Season: de fem (rubrik till höger, smal, med listan som det smala blocket).
+   Varje variant kan ha det smala blocket sticky, 40px under menyn, medan det andra rullar förbi. Hemsidan: Opening soon, Our story (sticky), Become a client, Letters och integritetssidan.
 3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan och Off Season-sidans öppning.
-4. **Text i två spalter:** kolumn 3–6 och 7–10, med gutter emellan. Personernas intro och mertext på Off Season, Order.
+4. **Text i två spalter:** kolumn 3–6 och 7–10, med gutter emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
 5. **Bilder två i bredd:** kolumn 3–6 och 7–10. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
 6. **Fotorutnät:** fyra kolumner över hela rutnätet, celler i 3/4. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
 7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
