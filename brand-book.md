@@ -62,7 +62,7 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
    | Rubrik till höger, smal | 8–11 | 2–6 |
    | Rubrik till höger, bred | 7–11 | 2–5 |
 
-   Varje variant kan ha det smala blocket sticky, 40px under menyn, medan det andra rullar förbi. Hemsidan: Opening soon, Our story (sticky), Become a client, Letters och integritetssidan.
+   Varje variant kan ha det smala blocket sticky, 40px under menyn, medan det andra rullar förbi. Hemsidan: Opening soon, Our story, Become a client, Letters och integritetssidan.
 3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan.
 
    **Centrerad spalt, bred:** likadan, men bilden i kolumn 2–11. Off Season-sidans öppning (fotot av alla fem).
