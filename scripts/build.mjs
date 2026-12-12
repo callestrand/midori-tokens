@@ -65,10 +65,13 @@ export function generate() {
   }
   for (const [k, v] of Object.entries(MOTION)) add("motion-" + k, v)
   const rootBlock = `:root{\n${vars.join("\n")}\n}`
+  // On a phone (the breakpoint, 768px) the text styles that have a fontSizeMobile take it (2026-12-12: all text 11px there).
+  const mobile = Object.values(style).filter(s => s.fontSizeMobile).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeMobile};`)
+  const mobileBlock = mobile.length ? `@media (max-width:${tk.layout.tokens.find(t => t.name === "breakpoint").value}){:root{\n${mobile.join("\n")}\n}}` : ""
 
   const font = tk.type.fonts[0]
   const fontFace = `@font-face{font-family:${JSON.stringify(font.family)};src:url("./${font.file}") format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap}`
-  const tokensCss = `/* ${tk.name} — generated from tokens.json by scripts/build.mjs. Do not edit. */\n${fontFace}\n${rootBlock}\n`
+  const tokensCss = `/* ${tk.name} — generated from tokens.json by scripts/build.mjs. Do not edit. */\n${fontFace}\n${rootBlock}\n${mobileBlock}\n`
 
   const cColors = Object.fromEntries(Object.entries(colors).map(([k, v]) => [camel(k), v]))
   const spaceByStep = Object.fromEntries(tk.spacing.tokens.map(t => [t.name.replace(/^space-/, ""), t.value]))
@@ -79,7 +82,7 @@ export function generate() {
   const typeEmail = {}
   for (const [name, s] of Object.entries(style)) {
     const base = { fontSize: s.fontSize, lineHeight: s.lineHeight, fontWeight: s.fontWeight, letterSpacing: s.letterSpacing || "0", uppercase: UPPERCASE.has(name) }
-    type[name] = { ...base, fontSize: FLUID[name] || s.fontSize }
+    type[name] = { ...base, fontSize: FLUID[name] || s.fontSize, ...(s.fontSizeMobile && { fontSizeMobile: s.fontSizeMobile }) }
     // Mail clients want fixed px sizes and a px line-height.
     typeEmail[name] = { ...base, lineHeight: `${Math.round(px(s.fontSize) * Number(s.lineHeight))}px` }
   }
@@ -149,13 +152,13 @@ export const TYPE = ${j(type)}
 /** The same styles with fixed px values, for mail. */
 export const EMAIL_TYPE = ${j(typeEmail)}
 
-/** A React style object for a text style: ty("label", { color: "var(--accent)" }). */
+/** A React style object for a text style: ty("label", { color: "var(--accent)" }). The size is var(--fs-…), so it follows the phone size in tokens.css. */
 export function ty(name, extra = {}) {
   const s = TYPE[name]
   if (!s) throw new Error("Unknown type style: " + name)
   return {
     fontFamily: FONT.mono,
-    fontSize: s.fontSize,
+    fontSize: "var(--fs-" + name + ", " + s.fontSize + ")", // the variable, so a phone gets its own size (tokens.css); the px if tokens.css is not loaded
     lineHeight: s.lineHeight,
     fontWeight: s.fontWeight,
     letterSpacing: s.letterSpacing,
@@ -182,7 +185,7 @@ export function emailTy(name, color = COLOR.text) {
 }
 
 /** The :root block of tokens.css, for a page that injects variables itself (no @font-face: load the font from Google Fonts). */
-export const cssVariables = ${JSON.stringify(rootBlock)}
+export const cssVariables = ${JSON.stringify(rootBlock + (mobileBlock ? "\n" + mobileBlock : ""))}
 `
   return { tokensCss, indexJs }
 }

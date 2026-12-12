@@ -1,9 +1,9 @@
 /* Studio Midori – komponentklasser. Värden kommer från tokens.css. */
 .sm-label,.sm-body,.sm-quote,.sm-index,.sm-display{font-family:var(--font-mono);font-weight:400;color:var(--text);margin:0}
-.sm-label{font-size:12px;line-height:1.8;letter-spacing:.16em;text-transform:uppercase}
-.sm-body{text-transform:none;font-size:12px;line-height:1.8;letter-spacing:.02em;text-align:left}
-.sm-quote{font-size:12px;line-height:1.8;letter-spacing:.16em;text-transform:uppercase;text-wrap:pretty}
-.sm-index{font-size:10px;line-height:1.8;letter-spacing:0;text-transform:uppercase}
+.sm-label{font-size:var(--fs-label);line-height:var(--lh-label);letter-spacing:.16em;text-transform:uppercase}
+.sm-body{text-transform:none;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:.02em;text-align:left}
+.sm-quote{font-size:var(--fs-quote);line-height:var(--lh-quote);letter-spacing:.16em;text-transform:uppercase;text-wrap:pretty}
+.sm-index{font-size:var(--fs-index);line-height:var(--lh-index);letter-spacing:0;text-transform:uppercase}
 .sm-display{font-size:clamp(56px,9vw,128px);line-height:1;letter-spacing:.02em}
 :where(.sm-btn,.sm-chip,.sm-link,.sm-input,.sm-select,.sm-textarea,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
@@ -11,7 +11,7 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-body a:hover,.sm-accordion p a:hover{color:var(--link)}
 
 /* Knappar */
-.sm-btn,.sm-chip{font:400 12px/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:var(--radius-sm);transition:background .25s,color .25s;text-decoration:none;display:inline-block;color:var(--text)}
+.sm-btn,.sm-chip{font:400 var(--fs-label)/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:var(--radius-sm);transition:background .25s,color .25s;text-decoration:none;display:inline-block;color:var(--text)}
 .sm-btn--primary{background:var(--accent);color:var(--on-accent);border:0;padding:var(--space-4\.5) var(--space-6)}
 .sm-btn--primary:hover{background:var(--peacock-800);color:var(--linen-100)}
 .sm-btn--outline{background:transparent;border:var(--hairline) solid var(--text);padding:var(--space-3\.5) var(--space-4\.5)}
@@ -23,11 +23,11 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-chip--accent[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 
 /* Länk */
-.sm-link{font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .25s}
+.sm-link{font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .25s}
 .sm-link:hover{color:var(--link)}
 
 /* Etikett med hårlinje */
-.sm-eyebrow{display:flex;align-items:center;justify-content:center;text-align:center;font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.sm-eyebrow{display:flex;align-items:center;justify-content:center;text-align:center;font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
 
 /* Meny */
 .sm-nav{display:flex;align-items:center;justify-content:space-between;height:var(--nav-height);padding:0 var(--page-margin);background:var(--bg)}
@@ -35,7 +35,7 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-nav__menu{display:none}
 
 /* Infobar */
-.sm-infobar{display:flex;justify-content:space-between;gap:var(--space-6);background:var(--accent);color:var(--on-accent);padding:var(--space-4\.5) var(--space-6);border-radius:0;font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+.sm-infobar{display:flex;justify-content:space-between;gap:var(--space-6);background:var(--accent);color:var(--on-accent);padding:var(--space-4\.5) var(--space-6);border-radius:0;font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
 
 /* Kort */
 .sm-card__image{width:100%;border-radius:var(--radius-sm);background:var(--surface-muted);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -45,31 +45,31 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 /* Accordion */
 .sm-accordion{display:flex;flex-direction:column;border-bottom:var(--hairline) solid var(--border)}
 .sm-accordion details{border-top:var(--hairline) solid var(--border)}
-.sm-accordion summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:var(--space-6);padding:26px 0;font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.sm-accordion summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:var(--space-6);padding:26px 0;font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
 .sm-accordion summary::-webkit-details-marker{display:none}
 .sm-accordion summary::after{content:"+"}
 .sm-accordion details[open] summary::after{content:"\2212"}
-.sm-accordion p{text-transform:none;margin:0;padding:0 0 30px;font:400 12px/1.8 var(--font-mono);letter-spacing:.02em;text-align:left;color:var(--text)}
+.sm-accordion p{text-transform:none;margin:0;padding:0 0 30px;font:400 var(--fs-body)/var(--lh-body) var(--font-mono);letter-spacing:.02em;text-align:left;color:var(--text)}
 
 /* Rad i prislista / tabell */
 .sm-list{display:flex;flex-direction:column;border-bottom:var(--hairline) solid var(--border)}
-.sm-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:baseline;padding:26px 0;border-top:var(--hairline) solid var(--border);font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.sm-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:baseline;padding:26px 0;border-top:var(--hairline) solid var(--border);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
 .sm-row>:nth-child(1){grid-column:1 / span 4}
 .sm-row>:nth-child(2){grid-column:5 / span 5}
 .sm-row>:nth-child(3){grid-column:10 / span 3;justify-self:end;white-space:nowrap}
 
 /* Nyhetsbrevsfält */
 .sm-newsletter{display:flex;align-items:center;gap:var(--space-4);background:var(--accent);padding:10px 10px 10px var(--space-6);border-radius:0}
-.sm-newsletter input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:var(--space-2) 0;font:400 12px/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.sm-newsletter input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:var(--space-2) 0;font:400 var(--fs-label)/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
 .sm-newsletter input::placeholder{color:var(--on-accent);opacity:.7}
 .sm-newsletter:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 
 /* Orderpanel */
-.sm-summary{background:var(--accent);color:var(--on-accent);padding:28px;display:flex;flex-direction:column;gap:var(--space-5);font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+.sm-summary{background:var(--accent);color:var(--on-accent);padding:28px;display:flex;flex-direction:column;gap:var(--space-5);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
 .sm-summary hr{border:0;height:var(--hairline);background:var(--on-accent);margin:0}
 
 /* Sidfot */
-.sm-footer{background:var(--ink-900);padding:110px var(--page-margin) 64px;color:var(--linen-300);font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+.sm-footer{background:var(--ink-900);padding:110px var(--page-margin) 64px;color:var(--linen-300);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
 .sm-footer a{color:var(--linen-300);text-decoration:none}
 .sm-footer a:hover{color:var(--linen-100)}
 .sm-footer__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);border-top:var(--hairline) solid color-mix(in srgb,var(--linen-100) 15%,transparent);padding-top:80px}
@@ -91,23 +91,23 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-menu[hidden]{display:none}
 .sm-menu__bar{display:flex;align-items:center;justify-content:space-between;height:var(--nav-height-mobile);flex:none}
 .sm-menu__links{display:flex;flex-direction:column;margin-top:var(--space-12);border-bottom:var(--hairline) solid var(--border)}
-.sm-menu__links a{display:block;padding:26px 0;border-top:var(--hairline) solid var(--border);font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.sm-menu__links a{display:block;padding:26px 0;border-top:var(--hairline) solid var(--border);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);text-decoration:none}
 .sm-menu__links a:hover{color:var(--link)}
-.sm-menu__foot{margin-top:auto;display:flex;flex-direction:column;gap:var(--space-3);font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.sm-menu__foot{margin-top:auto;display:flex;flex-direction:column;gap:var(--space-3);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
 
 /* Fält (portal) */
-.sm-field{display:flex;flex-direction:column;gap:var(--space-2);font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
-.sm-input,.sm-select,.sm-textarea{font:400 12px/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);background:var(--surface);border:var(--hairline) solid var(--border-strong);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);width:100%;box-sizing:border-box}
+.sm-field{display:flex;flex-direction:column;gap:var(--space-2);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.sm-input,.sm-select,.sm-textarea{font:400 var(--fs-label)/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);background:var(--surface);border:var(--hairline) solid var(--border-strong);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);width:100%;box-sizing:border-box}
 .sm-input::placeholder{color:var(--text-muted)}
 /* A field has no frame where the ground differs enough from it: on every coloured section. On the linen page it keeps its frame. (Error keeps its red one, below.) */
 :where(.sm-section--accent,.sm-section--carriage,.sm-section--terracotta,.sm-section--peacock,.sm-section--peacock-deep,.sm-section--ink) :is(.sm-input,.sm-select,.sm-textarea){border-color:transparent}
-.sm-textarea{line-height:1.8;min-height:120px}
+.sm-textarea{line-height:var(--lh-label);min-height:120px}
 .sm-field--error .sm-input{border-color:var(--danger)}
-.sm-field__hint{font:400 12px/1.8 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.sm-field__hint{font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
 .sm-field--error .sm-field__hint{color:var(--danger)}
 
 /* Statusmärke (portal) */
-.sm-badge{display:inline-block;font:400 12px/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm)}
+.sm-badge{display:inline-block;font:400 var(--fs-label)/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm)}
 .sm-badge--neutral{background:var(--status-neutral-bg);color:var(--status-neutral-fg)}
 .sm-badge--progress{background:var(--status-progress-bg);color:var(--status-progress-fg)}
 .sm-badge--success{background:var(--status-success-bg);color:var(--status-success-fg)}

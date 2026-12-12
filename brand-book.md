@@ -7,7 +7,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 ## Principer
 
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
-- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
+- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. På mobil (768px och smalare) är all text 11px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
 - **Luft.** Sektioner har 120px över och 140px under. Sidmarginalen är 56px.
@@ -19,15 +19,15 @@ Typsnitt: **Martian Mono** (Google Fonts, OFL), variabel vikt 100–800. Filen l
 | Stil | Storlek / rad / spärrning | Används till |
 |---|---|---|
 | `display` | 128px / 1 / 0.02em (clamp 56–128px, `9vw`) | Stora tal, till exempel klockan i Stockholm och Bangkok |
-| `body` | 12px / 1.8 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
-| `label` | 12px / 1.8 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
-| `quote` | 12px / 1.8 / 0.16em | Citat och luftiga stycken |
-| `index` | 10px / 1.8 / 0 | Siffror i tidslinjer och arkiv |
+| `body` | 12px (mobil 11px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
+| `label` | 12px (mobil 11px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
+| `quote` | 12px (mobil 11px) / 1.75 / 0.16em | Citat och luftiga stycken |
+| `index` | 10px / 1.75 / 0 | Siffror i tidslinjer och arkiv |
 
 Regler som tokens inte kan uttrycka:
 
 - `label`, `quote` och `index` sätts i versaler (`text-transform: uppercase`). `body` sätts i vanlig text, utan versalomvandling.
-- All text har radavstånd 1.8 (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
+- All text har radavstånd 1.75, som en skrivmaskins 1,5 radsteg: Martian Mono är 0.7em bred, så en rad på 1.75em är 2,5 teckenbredder, precis som 1/4 tum mot 1/10 tum (pica). Använd `var(--lh-…)` och `var(--fs-…)`, aldrig siffrorna, så att mobilstorleken följer med (undantag: de stora talen i `display`, och knappar, fält och märken som är en rad).
 - All löptext är `body`. Stycken är vänsterställda, aldrig marginaljusterade (`prose()`, `.sm-body`), på webben och i mejl; text avstavas aldrig.
 - Vikten är alltid 400.
 - Ingen blek text: text har alltid full färg (`text` eller sektionens textfärg), aldrig nedtonad med opacitet eller `text-muted`. Det gäller även samtyckestexter, platshållare i fält och en knapp som väntar. Hemsidan sedan 2026-12-12; Vandelays publika delar och tygboken följer ännu inte (där är platshållare och fälttips `text-muted`). Undantag: länkar som tonas vid hovring.
@@ -97,7 +97,7 @@ Hemsidan saknar mobilversion, så dessa regler är ett förslag. Det finns en en
 - Sidmarginal 24px, 4 kolumner med 16px gap.
 - Sektionspadding 72px över och 88px under.
 - Alla sektionsbarn tar full bredd i en kolumn. Förskjutningar i höjd (marginal över kort) nollas.
-- Menyn är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i 12px som all annan text. En samling står under ordet Collections med ett streck på båda sidor, `- Off Season -`, utan nummer.
+- Menyn är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections med ett streck på båda sidor, `- Off Season -`, utan nummer.
 - Infobar, nyhetsfält och listrader staplas. Sidfotens kolumner staplas.
 - Typografin ändras inte, utom att `display` skalar ner via `clamp` till 56px.
 
