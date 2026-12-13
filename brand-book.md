@@ -42,7 +42,7 @@ Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarg
 Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skärm växer sidmarginalen, så rutnätet är högst 1360px brett och står i mitten. Helbilder och färgfält går fortfarande kant till kant.
 
 - **Sektion:** `padding: 140px 40px 160px`.
-- **Efter ett foto:** slutar en sektion med ett foto har den ingen nedre padding, så nästa rubrik står sektionens övre padding under fotot (Gotland, Our story).
+- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story, Our story → Commissions och den sista personen → Order your own.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
 - **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).
