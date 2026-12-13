@@ -44,7 +44,7 @@ Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skär
 - **Sektion:** `padding: 120px 40px 140px`. Tyngre avslut kan ha 150–180px nedtill.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
-- **Två spalter:** text i två spalter har rutnätets gutter (16px) emellan.
+- **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
 - **Meny:** fast, 64px hög, wordmark till vänster, länkar med 34px gap.
 - **Hero:** helbild på 100vh med en solgul remsa (`accent`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
@@ -67,9 +67,9 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan.
 
    **Centrerad spalt, bred:** likadan, men bilden i kolumn 2–11. Off Season-sidans öppning (fotot av alla fem).
-4. **Text i två spalter:** kolumn 3–6 och 7–10, med gutter emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
+4. **Text i två spalter:** kolumn 3–6 och 7–10, med 36px emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
 5. **Bilder två i bredd:** kolumn 3–6 och 7–10. På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står kvar på sidmarginalen. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
-6. **Fotorutnät:** fyra kolumner över hela rutnätet, celler i 3/4. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
+6. **Fotorutnät:** fyra kolumner från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; texterna i det står kvar på sidmarginalen. På mobil två i bredd, också kant i kant. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
 7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
 8. **Nyhetsbrevet, tre linjer:** en egen sektion på `carriage-200`. Rubriken och texten centrerade i kolumn 4–9. Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer utan ruta (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten är dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt i en spalt. Hemsidan och integritetssidan.
 
