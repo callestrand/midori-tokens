@@ -68,7 +68,7 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 
    **Centrerad spalt, bred:** likadan, men bilden i kolumn 2–11. Off Season-sidans öppning (fotot av alla fem).
 4. **Text i två spalter:** kolumn 3–6 och 7–10, med gutter emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
-5. **Bilder två i bredd:** kolumn 3–6 och 7–10, med 12px mellan bilderna på mobil. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
+5. **Bilder två i bredd:** kolumn 3–6 och 7–10. På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står kvar på sidmarginalen. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
 6. **Fotorutnät:** fyra kolumner över hela rutnätet, celler i 3/4. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
 7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
 8. **Nyhetsbrevet, tre linjer:** en egen sektion på `carriage-200`. Rubriken och texten centrerade i kolumn 4–9. Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer utan ruta (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten är dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt i en spalt. Hemsidan och integritetssidan.
