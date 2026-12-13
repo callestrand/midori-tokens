@@ -10,7 +10,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 - **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. På mobil (768px och smalare) är all text 11px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
-- **Luft.** Sektioner har 120px över och 140px under. Sidmarginalen är 56px.
+- **Luft.** Sektioner har 120px över och 140px under. Sidmarginalen är 40px (16px på mobil).
 
 ## Typografi
 
@@ -37,14 +37,14 @@ Regler som tokens inte kan uttrycka:
 
 ## Layout och rytm
 
-Alla sektioner bygger på ett 12-kolumnsrutnät med 24px gutter och 56px sidmarginal, på en 1440px bred sida. Läs värdena i `layout` och `spacing` i tokens.
+Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarginal, på en 1440px bred sida. På mobil: 4 kolumner, 12px gutter och 16px sidmarginal (2026-12-13; tidigare 24/56 och 16/24). Läs värdena i `layout` och `spacing` i tokens.
 
-Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skärm växer sidmarginalen, så rutnätet är högst 1328px brett och står i mitten. Helbilder och färgfält går fortfarande kant till kant.
+Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skärm växer sidmarginalen, så rutnätet är högst 1360px brett och står i mitten. Helbilder och färgfält går fortfarande kant till kant.
 
-- **Sektion:** `padding: 120px 56px 140px`. Tyngre avslut kan ha 150–180px nedtill.
+- **Sektion:** `padding: 120px 40px 140px`. Tyngre avslut kan ha 150–180px nedtill.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
-- **Två spalter:** text i två spalter har rutnätets gutter (24px) emellan.
+- **Två spalter:** text i två spalter har rutnätets gutter (16px) emellan.
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
 - **Meny:** fast, 64px hög, wordmark till vänster, länkar med 34px gap.
 - **Hero:** helbild på 100vh med en solgul remsa (`accent`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
@@ -68,7 +68,7 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 
    **Centrerad spalt, bred:** likadan, men bilden i kolumn 2–11. Off Season-sidans öppning (fotot av alla fem).
 4. **Text i två spalter:** kolumn 3–6 och 7–10, med gutter emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
-5. **Bilder två i bredd:** kolumn 3–6 och 7–10. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
+5. **Bilder två i bredd:** kolumn 3–6 och 7–10, med 12px mellan bilderna på mobil. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
 6. **Fotorutnät:** fyra kolumner över hela rutnätet, celler i 3/4. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
 7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
 8. **Nyhetsbrevet, tre linjer:** en egen sektion på `carriage-200`. Rubriken och texten centrerade i kolumn 4–9. Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer utan ruta (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten är dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt i en spalt. Hemsidan och integritetssidan.
@@ -94,7 +94,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 Hemsidan saknar mobilversion, så dessa regler är ett förslag. Det finns en enda brytpunkt, `breakpoint` (768px), som gäller mobil och surfplatta.
 
-- Sidmarginal 24px, 4 kolumner med 16px gap.
+- Sidmarginal 16px, 4 kolumner med 12px gap.
 - Sektionspadding 72px över och 88px under.
 - Alla sektionsbarn tar full bredd i en kolumn. Förskjutningar i höjd (marginal över kort) nollas.
 - Menyn är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections med ett streck på båda sidor, `- Off Season -`, utan nummer.
