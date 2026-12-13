@@ -78,6 +78,8 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 
 /* Sektion */
 .sm-section{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--space-14);padding:var(--section-top) var(--page-margin) var(--section-bottom);background:var(--bg);color:var(--text)}
+/* Same colour as the section above: a section's bottom between them, not a bottom and a top (2026-12-13). The upper one ends at its content. */
+.sm-section--joins{--section-top:var(--section-bottom);--section-top-mobile:var(--section-bottom-mobile)}
 .sm-section--carriage{background:var(--carriage-500)}
 .sm-section--terracotta{background:var(--terracotta-600)}
 .sm-section--accent{background:var(--accent);color:var(--on-accent)}
