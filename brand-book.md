@@ -47,7 +47,7 @@ Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skär
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
 - **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
-- **Meny:** fast, 64px hög, wordmark till vänster, länkar med 34px gap.
+- **Meny:** fast, 48px hög på datorn (2026-12-13; 64px tidigare, mobilen behåller 64px), wordmark till vänster, länkar med 34px gap.
 - **Hero:** helbild på 100vh med en solgul remsa (`accent`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
 
 ### Sektionstyper
