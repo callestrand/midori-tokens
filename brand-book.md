@@ -93,14 +93,19 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 ## Mobil
 
-Hemsidan saknar mobilversion, så dessa regler är ett förslag. Det finns en enda brytpunkt, `breakpoint` (768px), som gäller mobil och surfplatta.
+Det finns en enda brytpunkt, `breakpoint` (768px), som gäller mobil och surfplatta. Reglerna gäller sedan 2026-12-13.
 
-- Sidmarginal 40px för text, 12px för bildtexter och foton med marginal; 4 kolumner med 12px gap.
-- Sektionspadding 92px över och 108px under.
-- Alla sektionsbarn tar full bredd i en kolumn. Förskjutningar i höjd (marginal över kort) nollas.
-- Menyn är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections med ett streck på båda sidor, `- Off Season -`, utan nummer.
+- **Text:** all text är 11px (`fontSizeMobile` i `body`, `label` och `quote`), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
+- **Två marginaler:**
+  - 40px (`page-margin-mobile`) för all text utom bildtexter: stycken, rubriker, formulärfält och Subscribe, listor (de fem, Questions), menyn och sidfoten.
+  - 12px (`edge-mobile`) för bildtexter och för foton som har marginal (gruppfotot på Off Season, Gotland-fotot på startsidan).
+  - Inga andra marginaler. Ett foto har antingen 12px eller går kant i kant.
+- **Foton:** två i bredd står i 2:3, går ut till skärmens kanter och har 12px mellan sig. Bildtexten står 12px in, den vänstra från skärmkanten och den högra från sin bild. Ett foto ensamt i en sektion går kant i kant (Our story, 4:5).
+- **Rutnät:** 4 kolumner med 12px gap. Alla sektionsbarn tar full bredd i en kolumn, ett under ett annat i den ordning de står. Förskjutningar i höjd (marginal över kort) nollas.
+- **Sektionspadding:** 92px över och 108px under.
+- **Rubriker** står centrerade som på datorn. Texten under dem är vänsterställd (nyhetsbrevet, Off Season-introt).
+- **Menyn** är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections med ett streck på båda sidor, `- Off Season -`, utan nummer.
 - Infobar, nyhetsfält och listrader staplas. Sidfotens kolumner staplas.
-- Typografin ändras inte, utom att `display` skalar ner via `clamp` till 56px.
 
 Reglerna ligger i `components/bundle.css`. Media queries kan inte läsa variabler, så 768px skrivs ut där.
 
