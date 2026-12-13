@@ -65,8 +65,8 @@
     "border-strong": "stone-500",
     "accent": "sun-300",
     "on-accent": "ink-900",
-    "link": "peacock-700",
-    "focus": "peacock-700",
+    "link": "carriage-700",
+    "focus": "carriage-700",
     "danger": "terracotta-700"
   },
   "rules": [

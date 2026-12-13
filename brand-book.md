@@ -33,7 +33,7 @@ Regler som tokens inte kan uttrycka:
 - Ingen blek text: text har alltid full färg (`text` eller sektionens textfärg), aldrig nedtonad med opacitet eller `text-muted`. Det gäller även samtyckestexter, platshållare i fält och en knapp som väntar. Hemsidan sedan 2026-12-12; Vandelays publika delar och tygboken följer ännu inte (där är platshållare och fälttips `text-muted`). Undantag: länkar som tonas vid hovring.
 - Rubrik (eyebrow): versal text, centrerad (i sitt block när den står bredvid något annat). Undantag: en rubrik utan text under sig i standardsektionens rubrikblock är vänsterställd på datorn (på mobilen centrerad). Inget streck före. Exempel: `ABOUT`.
 - Bildtext till kollektionskort: `NO. 01 — LINEN SUITING · STOCKHOLM 2026`.
-- Markering (`::selection`): bakgrund `link` (`peacock-700`), text `linen-100`.
+- Markering (`::selection`): bakgrund `link` (`carriage-700`), text `linen-100`.
 
 ## Layout och rytm
 
@@ -160,8 +160,8 @@ Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200
 |---|---|---|
 | linen / stone / ink | Papper, linjer, bläck | `linen-100` #f4ecdc · `ink-900` #2a1f1a |
 | sun (solgul) | Huvudfärg | `sun-300` #ffcb40 |
-| carriage | Andra identitetsfärg, ljusa fält | `carriage-500` #7db2d5 |
-| peacock | Länkar, fokus, mörka fält | `peacock-700` #2c6e6c · `peacock-800` #135251 |
+| carriage | Andra identitetsfärg: länkar, fokus, hover, ljusa och mörka fält | `carriage-500` #7db2d5 · `carriage-700` #3d6986 · `carriage-800` #284c63 |
+| peacock | Mörka fält, sparsamt (2026-12-13: länkar och fokus gick till carriage) | `peacock-700` #2c6e6c · `peacock-800` #135251 |
 | terracotta | Sektionsfärg, fel | `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
 
 Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
