@@ -7,10 +7,10 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 ## Principer
 
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
-- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
+- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. På mobil (768px och smalare) är all text 11px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
-- **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px (24px på mobil).
+- **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px, också på mobil, där bildtexter och foton med marginal har en yttre marginal på 12px.
 
 ## Typografi
 
@@ -19,9 +19,9 @@ Typsnitt: **Martian Mono** (Google Fonts, OFL), variabel vikt 100–800. Filen l
 | Stil | Storlek / rad / spärrning | Används till |
 |---|---|---|
 | `display` | 128px / 1 / 0.02em (clamp 56–128px, `9vw`) | Stora tal, till exempel klockan i Stockholm och Bangkok |
-| `body` | 12px / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
-| `label` | 12px / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
-| `quote` | 12px / 1.75 / 0.16em | Citat och luftiga stycken |
+| `body` | 12px (mobil 11px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
+| `label` | 12px (mobil 11px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
+| `quote` | 12px (mobil 11px) / 1.75 / 0.16em | Citat och luftiga stycken |
 | `index` | 10px / 1.75 / 0 | Siffror i tidslinjer och arkiv |
 
 Regler som tokens inte kan uttrycka:
@@ -37,7 +37,7 @@ Regler som tokens inte kan uttrycka:
 
 ## Layout och rytm
 
-Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarginal, på en 1440px bred sida. På mobil: 4 kolumner, 12px gutter och 24px sidmarginal (2026-12-13; tidigare 24/56 och 16/24 på desktop och mobil). Läs värdena i `layout` och `spacing` i tokens.
+Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarginal, på en 1440px bred sida. På mobil: 4 kolumner, 12px gutter och två marginaler (2026-12-13): 40px för all text utom bildtexter (`page-margin-mobile`) och 12px för bildtexter och foton som inte går kant i kant (`edge-mobile`). Läs värdena i `layout` och `spacing` i tokens.
 
 Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skärm växer sidmarginalen, så rutnätet är högst 1360px brett och står i mitten. Helbilder och färgfält går fortfarande kant till kant.
 
@@ -69,7 +69,7 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 
    **Centrerad spalt, bred:** likadan, men bilden i kolumn 2–11. Off Season-sidans öppning (fotot av alla fem).
 4. **Text i två spalter:** kolumn 3–6 och 7–10, med 36px emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
-5. **Bilder två i bredd:** kolumn 3–6 och 7–10, stående i 2:3 (alla foton två i bredd står så, 2026-12-13). På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna följer sidans linjer: den vänstra på sidmarginalen, den högra där dess bild börjar. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
+5. **Bilder två i bredd:** kolumn 3–6 och 7–10, stående i 2:3 (alla foton två i bredd står så, 2026-12-13). På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står 12px in, den vänstra från skärmkanten och den högra från sin bild. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
 6. **Fotorutnät:** fyra kolumner från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; texterna i det står kvar på sidmarginalen. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season.
 7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
 8. **Nyhetsbrevet, tre linjer:** en egen sektion på `carriage-200`. Rubriken och texten centrerade i kolumn 4–9. Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer utan ruta (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten är dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt i en spalt och texten är vänsterställd; rubriken står centrerad som alla rubriker (2026-12-13). Hemsidan och integritetssidan.
@@ -95,7 +95,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 Hemsidan saknar mobilversion, så dessa regler är ett förslag. Det finns en enda brytpunkt, `breakpoint` (768px), som gäller mobil och surfplatta.
 
-- Sidmarginal 24px, 4 kolumner med 12px gap.
+- Sidmarginal 40px för text, 12px för bildtexter och foton med marginal; 4 kolumner med 12px gap.
 - Sektionspadding 92px över och 108px under.
 - Alla sektionsbarn tar full bredd i en kolumn. Förskjutningar i höjd (marginal över kort) nollas.
 - Menyn är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections med ett streck på båda sidor, `- Off Season -`, utan nummer.
