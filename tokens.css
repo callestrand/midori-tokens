@@ -87,7 +87,7 @@
   --breakpoint:768px;
   --columns-mobile:4;
   --gutter-mobile:12px;
-  --page-margin-mobile:16px;
+  --page-margin-mobile:24px;
   --section-top-mobile:72px;
   --section-bottom-mobile:88px;
   --nav-height-mobile:64px;
@@ -124,8 +124,4 @@
   --motion-overlay:.45s;
   --motion-slow:.9s;
 }
-@media (max-width:768px){:root{
-  --fs-body:11px;
-  --fs-label:11px;
-  --fs-quote:11px;
-}}
+
