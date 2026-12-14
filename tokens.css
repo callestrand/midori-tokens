@@ -84,7 +84,11 @@
   --section-bottom:160px;
   --nav-height:48px;
   --hairline:1px;
-  --breakpoint:768px;
+  --breakpoint:1024px;
+  --breakpoint-large:1920px;
+  --gutter-large:24px;
+  --page-margin-large:64px;
+  --nav-height-large:56px;
   --columns-mobile:4;
   --gutter-mobile:12px;
   --page-margin-mobile:40px;
@@ -125,8 +129,18 @@
   --motion-overlay:.45s;
   --motion-slow:.9s;
 }
-@media (max-width:768px){:root{
+@media (max-width:1023px){:root{
   --fs-body:11px;
   --fs-label:11px;
   --fs-quote:11px;
+}}
+@media (min-width:1920px){:root{
+  --gutter:24px;
+  --page-margin:64px;
+  --nav-height:56px;
+  --fs-display:clamp(56px, 9vw, 150px);
+  --fs-body:14px;
+  --fs-label:14px;
+  --fs-quote:14px;
+  --fs-index:12px;
 }}

@@ -7,7 +7,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 ## Principer
 
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
-- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. På mobil (768px och smalare) är all text 11px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
+- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. På mobil och surfplatta (under 1024px) är all text 11px, på stora skärmar (från 1920px) 14px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
 - **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px, också på mobil, där bildtexter och foton med marginal har en yttre marginal på 12px.
@@ -95,7 +95,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 ## Mobil
 
-Det finns en enda brytpunkt, `breakpoint` (768px), som gäller mobil och surfplatta. Reglerna gäller sedan 2026-12-13.
+Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under den gäller mobilreglerna, för mobil och surfplatta (en stående iPad får mobilläget, en liggande datorläget). Reglerna gäller sedan 2026-12-13.
 
 - **Text:** all text är 11px (`fontSizeMobile` i `body`, `label` och `quote`), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
 - **Två marginaler:**
@@ -109,7 +109,17 @@ Det finns en enda brytpunkt, `breakpoint` (768px), som gäller mobil och surfpla
 - **Menyn** är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i linne (`MobileMenu`) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections med ett streck på båda sidor, `- Off Season -`, utan nummer.
 - Infobar, nyhetsfält och listrader staplas. Sidfotens kolumner staplas.
 
-Reglerna ligger i `components/bundle.css`. Media queries kan inte läsa variabler, så 768px skrivs ut där.
+Reglerna ligger i `components/bundle.css`. Media queries kan inte läsa variabler, så de skrivs ut där: `(max-width:1023px)` för mobil, `(min-width:1024px)` för dator.
+
+## Stora skärmar
+
+Från 1920px (`breakpoint-large`, sedan 2026-12-14) blir sidan en större kopia av sig själv, så att raderna blir ungefär lika långa som på en 1440px skärm i stället för glesare:
+
+- **Text:** 14px (`fontSizeLarge` i `body`, `label` och `quote`), `index` 12px, `display` upp till 150px.
+- **Sidmarginal** 64px (`page-margin-large`), **kolumngap** 24px (`gutter-large`), **menyhöjd** 56px (`nav-height-large`).
+- Inget annat ändras: samma rutnät, samma sektioner. Det finns ingen maxbredd.
+
+`tokens.css` sätter värdena i ett `@media (min-width:1920px)`-block, så allt som läser variablerna följer med av sig självt.
 
 ## Komponenter
 

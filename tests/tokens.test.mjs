@@ -39,7 +39,9 @@ test("the exports every consumer relies on", async () => {
   assert.equal(t.COLOR.bg, "#f4ecdc")
   assert.equal(t.C.onAccent, "#2a1f1a")
   assert.equal(t.SPACE["4.5"], "18px")
-  assert.equal(t.BP.mobile, 768)
+  assert.equal(t.BP.mobile, 1023)
+  assert.equal(t.BP.desktop, 1024)
+  assert.equal(t.BP.large, 1920)
   assert.equal(t.LAYOUT.columns, 12)
 })
 

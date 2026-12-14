@@ -20,6 +20,8 @@ const MOTION = {
 }
 const UPPERCASE = new Set(["label", "quote", "index"])
 const FLUID = { display: "clamp(56px, 9vw, 128px)" }
+// The same from 1920px (breakpoint-large), where display may reach its fontSizeLarge.
+const FLUID_LARGE = { display: "clamp(56px, 9vw, 150px)" }
 const EMAIL_FONTS_HREF = "https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&display=swap"
 
 const camel = n => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())
@@ -65,13 +67,21 @@ export function generate() {
   }
   for (const [k, v] of Object.entries(MOTION)) add("motion-" + k, v)
   const rootBlock = `:root{\n${vars.join("\n")}\n}`
-  // On a phone (the breakpoint, 768px) the text styles that have a fontSizeMobile take it (2026-12-12: all text 11px there).
+  // Under the breakpoint (1024px since 2026-12-14: phones and tablets) the text styles that have a fontSizeMobile take it (all text 11px there).
+  const layoutPx = (name) => px(tk.layout.tokens.find(t => t.name === name).value)
+  const BREAKPOINT = layoutPx("breakpoint"), LARGE = layoutPx("breakpoint-large")
   const mobile = Object.values(style).filter(s => s.fontSizeMobile).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeMobile};`)
-  const mobileBlock = mobile.length ? `@media (max-width:${tk.layout.tokens.find(t => t.name === "breakpoint").value}){:root{\n${mobile.join("\n")}\n}}` : ""
+  const mobileBlock = mobile.length ? `@media (max-width:${BREAKPOINT - 1}px){:root{\n${mobile.join("\n")}\n}}` : ""
+  // Large screens (from breakpoint-large, 1920px, 2026-12-14): every layout token with a "-large" twin takes it (gutter, page margin,
+  // menu height), and every text style its fontSizeLarge, so lines stay about as long as at 1440px and the page reads as a larger copy.
+  const largeLayout = tk.layout.tokens.filter(t => t.name.endsWith("-large") && t.name !== "breakpoint-large")
+    .map(t => `  ${cssName(t.name.replace(/-large$/, ""))}:${t.value};`)
+  const largeType = Object.values(style).filter(s => s.fontSizeLarge).map(s => `  ${cssName("fs-" + s.name)}:${FLUID_LARGE[s.name] || s.fontSizeLarge};`)
+  const largeBlock = `@media (min-width:${LARGE}px){:root{\n${[...largeLayout, ...largeType].join("\n")}\n}}`
 
   const font = tk.type.fonts[0]
   const fontFace = `@font-face{font-family:${JSON.stringify(font.family)};src:url("./${font.file}") format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap}`
-  const tokensCss = `/* ${tk.name} — generated from tokens.json by scripts/build.mjs. Do not edit. */\n${fontFace}\n${rootBlock}\n${mobileBlock}\n`
+  const tokensCss = `/* ${tk.name} — generated from tokens.json by scripts/build.mjs. Do not edit. */\n${fontFace}\n${rootBlock}\n${mobileBlock}\n${largeBlock}\n`
 
   const cColors = Object.fromEntries(Object.entries(colors).map(([k, v]) => [camel(k), v]))
   const spaceByStep = Object.fromEntries(tk.spacing.tokens.map(t => [t.name.replace(/^space-/, ""), t.value]))
@@ -82,7 +92,7 @@ export function generate() {
   const typeEmail = {}
   for (const [name, s] of Object.entries(style)) {
     const base = { fontSize: s.fontSize, lineHeight: s.lineHeight, fontWeight: s.fontWeight, letterSpacing: s.letterSpacing || "0", uppercase: UPPERCASE.has(name) }
-    type[name] = { ...base, fontSize: FLUID[name] || s.fontSize, ...(s.fontSizeMobile && { fontSizeMobile: s.fontSizeMobile }) }
+    type[name] = { ...base, fontSize: FLUID[name] || s.fontSize, ...(s.fontSizeMobile && { fontSizeMobile: s.fontSizeMobile }), ...(s.fontSizeLarge && { fontSizeLarge: s.fontSizeLarge }) }
     // Mail clients want fixed px sizes and a px line-height.
     typeEmail[name] = { ...base, lineHeight: `${Math.round(px(s.fontSize) * Number(s.lineHeight))}px` }
   }
@@ -105,7 +115,8 @@ export const RADIUS = ${j(radius)}
 /** Grid and page measures (desktop, then the *Mobile ones). Numbers where the value is a plain number. */
 export const LAYOUT = ${j(layout)}
 export const RATIO = ${j(ratio)}
-export const BP = { mobile: ${px(tk.layout.tokens.find(t => t.name === "breakpoint").value)} }
+/** mobile: the widest phone/tablet width, for (max-width: BP.mobile px); desktop: from this width the computer rules; large: big screens. */
+export const BP = { mobile: ${BREAKPOINT - 1}, desktop: ${BREAKPOINT}, large: ${LARGE} }
 export const MOTION = ${j(MOTION)}
 /** Status pairs for the portal. Always write the status out as a word; colour alone never carries it. */
 export const STATUS = ${j(status)}

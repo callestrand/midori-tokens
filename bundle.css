@@ -116,7 +116,7 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-badge--danger{background:var(--status-danger-bg);color:var(--status-danger-fg)}
 
 /* Mobil */
-@media (max-width:768px){
+@media (max-width:1023px){
  .sm-section{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter-mobile);padding:var(--section-top-mobile) var(--page-margin-mobile) var(--section-bottom-mobile)}
  .sm-section>*{grid-column:1 / -1 !important;margin-top:0 !important}
  .sm-nav{height:var(--nav-height-mobile);padding:0 var(--page-margin-mobile)}
