@@ -47,7 +47,7 @@ Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd,
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
 - **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
-- **Meny:** fast, 48px hög på datorn (2026-12-13; 64px tidigare, mobilen behåller 64px). Den växlar efter det som ligger under den (2026-12-14): mörk (`ink-900` med text och fokusring i `linen-100`) över ett foto eller en mörk sektion (sidfoten, `carriage`), ljus (`linen-100` med text och fokusring i `ink-900`) över en ljus (linne, terrakotta). Bara länkarna, i mitten med 34px gap (Home, Off Season 2026, Our story, Questions); ingen logotyp och ingen Contact us (2026-12-14; logotypen står i sidfoten). Bara sidan man är på är understruken, inte sektionen man har rullat till.
+- **Meny:** fast, 48px hög på datorn (2026-12-13; 64px tidigare, mobilen behåller 64px). Den växlar efter det som ligger under den (2026-12-14): mörk (`ink-900` med text och fokusring i `linen-100`) över ett foto eller en mörk sektion (sidfoten, `carriage`), ljus (`linen-100` med text och fokusring i `ink-900`) över en ljus (linne, terrakotta). Bara länkarna, i mitten med 34px gap (Home, Off Season 2026, Our story, Questions); ingen logotyp och ingen Contact us (2026-12-14; logotypen står i sidfoten). Bara sidan man är på är understruken, inte sektionen man har rullat till. Över heron, foton som bryter sidan och Off Season-öppningen göms den tills man rullar uppåt eller pekar mot toppen; annars syns den alltid, också över Opening soon (2026-12-14).
 - **Hero:** helbild på 100vh med en solgul remsa (`accent`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
 
 ### Sektionstyper
@@ -146,7 +146,7 @@ Regler som gäller alla komponenter:
 - Använd klasserna och rollerna. Skriv inga råa hex-värden, utom i mejl där `var()` inte fungerar.
 - Hörn är 0 eller `radius-sm`. Inga skuggor, inga övertoningar.
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element.
-- Hover: på webben blir varje länk och uppmaning `terracotta-400` under pekaren, understruken som förut (2026-12-14; den tonade till 60 % tidigare). Knappar och rader byter bakgrund på `.25s`.
+- Hover: på webben blir varje länk och uppmaning `terracotta-400` under pekaren (2026-12-14; den tonade till 60 % tidigare). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`.
 - Understrykningar ligger tätt under texten (`text-underline-offset` 1px; en egen linje under en länk har högst 1px mellanrum), som om en skrivmaskin hade skrivit dem.
 - Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (solgul, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
 
