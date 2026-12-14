@@ -75,15 +75,16 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 6. **Fotorutnät:** fyra kolumner från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; texterna i det står kvar på sidmarginalen. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
 7. **Två spalter över hela rutnätet:** två lika breda halvor (kolumn 1–6 och 7–12), 64px emellan; en spalt på mobil. Questions.
 
-   **Smal variant:** den vänstra spalten bara i kolumn 1–4, kolumn 5 och 6 tomma; den högra som i grundvarianten. Sidfoten (2026-12-14), på `ink-900` med text i `linen-100`. På datorn står den primära logotypen (51px hög) ensam i den första raden. I den andra, 48px (`heading-gap`) under: till vänster om-texten och 48px under den e-post och telefon (etikett och värde på samma rad, ingen rubrik); till höger nyhetsbrevet, med överkanten i linje med om-texten. Nyhetsbrevet: "Sign up to our newsletter and we will be in touch when we have something worth sharing." och samtyckestexten i samma stycke; under, 24px, fälten två och två med 12px mellanrum: förnamn och efternamn, sedan e-posten (lika bred som förnamnet) med SUBSCRIBE bredvid, under efternamnet. Fälten är rutor i `linen-100` med text i `ink-900`, fyrkantiga, fältnamnet i versaler som platshållare. På mobil: överst ett solgult band (`accent`) kant i kant med logotypen centrerad, sedan om-texten 48px under, nyhetsbrevet (fälten under varandra, SUBSCRIBE under dem, samtyckestexten som eget stycke under SUBSCRIBE) och sist kontakten.
-8. **Nyhetsbrevet:** sedan 2026-12-14 i sidfoten (se punkt 7, smal variant), på varje sida som har sidfoten; länkar till `#newsletter` (länken i öppningsbrevet) går dit. Ingen egen sektion och ingen lightbox längre (den lightbox i `carriage-800` som fanns en kort tid 2026-12-14 är borttagen).
+   **Smal variant:** den vänstra spalten bara i kolumn 1–5, kolumn 6 tom (2026-12-14; 1–4 en kort tid); den högra som i grundvarianten. Sidfoten (2026-12-14), på `ink-900` med text i `linen-100`. På datorn står den primära logotypen (51px hög) ensam i den första raden. I den andra, 48px (`heading-gap`) under: till vänster om-texten och 48px under den e-post och telefon (etikett och värde på samma rad, ingen rubrik); till höger nyhetsbrevet, med överkanten i linje med om-texten. Nyhetsbrevet: "Sign up to our newsletter and we will be in touch when we have something worth sharing." och samtyckestexten i samma stycke; under, 36px (2026-12-14; 24px tidigare), fälten två och två med 12px mellanrum: förnamn och efternamn, sedan e-posten (lika bred som förnamnet) med SUBSCRIBE bredvid, under efternamnet. Fälten är rutor i `linen-100` med text i `ink-900`, fyrkantiga, fältnamnet i versaler som platshållare. På mobil: överst ett solgult band (`accent`) kant i kant med logotypen centrerad, sedan om-texten 48px under, nyhetsbrevet (fälten under varandra, SUBSCRIBE under dem, samtyckestexten som eget stycke under SUBSCRIBE) och sist kontakten.
+8. **Nyhetsbrevet, tre linjer:** en egen sektion på startsidan över Questions, i `carriage-800` med text, linjer och Subscribe i `linen-100` (tillbaka 2026-12-14, efter en kort tid som lightbox). Rubriken och texten centrerade i kolumn 4–9, texten 48px (`heading-gap`) under rubriken. Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad. Länken i öppningsbrevet (`#newsletter`) går hit. Sidfoten har också formuläret (punkt 7, smal variant).
+   **Gotland-öppningen** (startsidan och Off Season, 2026-12-14): från underrubriken "The Gotland Capsule Collection 2026" till texten under 120px på datorn, lika på båda sidorna.
 
 **Lightbox** (2026-12-14): sajtens enda lightbox, för alla foton som öppnas stort.
 - Hela fönstret i `ink-900`, utan transparens, med text i `linen-100`, som menyerna och sidfoten (2026-12-14; en slöja av `linen-100` till 90 % en kort tid före det).
 - Fotot så stort som fönstret tillåter. Bildtexten står till höger om fotot (högst 320px bred), och dess sista rad slutar i höjd med fotots underkant. Räknaren (`3/6`) och de skrivna vinklarna `<` `>` står två rader under bildtexten.
 - Ett skrivet X (inte understruket) uppe till höger på sidmarginalen stänger den. Escape och ett klick utanför fotot stänger den också; piltangenterna och, på pekskärm, ett svep i sidled bläddrar.
 - På mobil går fotot kant i kant, och bildtexten och sedan räknaren står under det på sidmarginalen.
-- Nyhetsbrevet har ingen lightbox; det står i sidfoten.
+- Nyhetsbrevet har ingen lightbox; det är en sektion på startsidan och står i sidfoten.
 
 **Skärmhöga sektioner** (2026-12-14): ett foto som delar sidan (i full bredd, ligger stilla medan sidan rullar, rubriken centrerad under) och en sektion som fyller skärmen (Orders) är lika höga som skärmen, men högst 1000px på dator (768px tidigare). På mobil fyller de hela skärmen. Hemsidans hero och Off Seasons personfoton fyller skärmen utan tak. Off Seasons öppning fyller den första skärmen med ink utom de nedersta 120px, där toppen av fotot med alla fem syns.
 
@@ -93,7 +94,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 | Sektion | Bakgrund | Textfärg |
 |---|---|---|
-| Become a client | `terracotta-300` | `ink-900` |
+| Newsletter | `carriage-800` | `linen-100` |
 | Quote | `carriage-500` | `ink-900` |
 | Glossary | `carriage-500` | `ink-900` |
 | Timeline | `peacock-800` | `linen-100` |
@@ -145,7 +146,7 @@ Regler som gäller alla komponenter:
 - Använd klasserna och rollerna. Skriv inga råa hex-värden, utom i mejl där `var()` inte fungerar.
 - Hörn är 0 eller `radius-sm`. Inga skuggor, inga övertoningar.
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element.
-- Hover: bakgrundsbyte på `.25s`.
+- Hover: på webben blir varje länk och uppmaning `terracotta-400` under pekaren, understruken som förut (2026-12-14; den tonade till 60 % tidigare). Knappar och rader byter bakgrund på `.25s`.
 - Understrykningar ligger tätt under texten (`text-underline-offset` 1px; en egen linje under en länk har högst 1px mellanrum), som om en skrivmaskin hade skrivit dem.
 - Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (solgul, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
 
@@ -186,7 +187,7 @@ Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200
 | sun (solgul) | Huvudfärg | `sun-300` #ffcb40 |
 | carriage | Andra identitetsfärg: länkar, fokus, hover, ljusa och mörka fält | `carriage-500` #7db2d5 · `carriage-700` #3d6986 · `carriage-800` #284c63 |
 | peacock | Mörka fält, sparsamt (2026-12-13: länkar och fokus gick till carriage) | `peacock-700` #2c6e6c · `peacock-800` #135251 |
-| terracotta | Sektionsfärg, fel | `terracotta-300` #ffc3ac (Become a client) · `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
+| terracotta | Sektionsfärg, fel | `terracotta-300` #ffc3ac · `terracotta-400` #fba586 (hover) · `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
 
 Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
 
