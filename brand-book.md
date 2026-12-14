@@ -117,7 +117,7 @@ Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under de
 - **Rutnät:** 4 kolumner med 12px gap. Alla sektionsbarn tar full bredd i en kolumn, ett under ett annat i den ordning de står. Förskjutningar i höjd (marginal över kort) nollas.
 - **Sektionspadding:** 92px över och 108px under.
 - **Rubriker** står centrerade som på datorn. Texten under dem är vänsterställd (nyhetsbrevet, Off Season-introt).
-- **Menyn** är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i `ink-900` med text i `linen-100`, som menyraden och sidfoten (`MobileMenu`, 2026-12-14; linne tidigare) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections, utan streck och utan nummer: `Off Season` (2026-12-14; `- Off Season -` tidigare). Längst ned den primära logotypen, med bokstäverna lika höga som menyns versaler (46px hög), 24px över e-post och telefon.
+- **Menyn** är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i `linen-100` med text i `ink-900` (`MobileMenu`; mörk, `ink-900`, en kort tid 2026-12-14) med länkarna som rader, i samma storlek som all annan text. En samling står under ordet Collections, utan streck och utan nummer: `Off Season` (2026-12-14; `- Off Season -` tidigare). Längst ned den primära logotypen, med bokstäverna lika höga som menyns versaler (46px hög), 24px över e-post och telefon.
 - Infobar, nyhetsfält och listrader staplas. Sidfotens kolumner staplas.
 
 Reglerna ligger i `components/bundle.css`. Media queries kan inte läsa variabler, så de skrivs ut där: `(max-width:1023px)` för mobil, `(min-width:1024px)` för dator.
