@@ -147,7 +147,7 @@ Regler som gäller alla komponenter:
 - Använd klasserna och rollerna. Skriv inga råa hex-värden, utom i mejl där `var()` inte fungerar.
 - Hörn är 0 eller `radius-sm`. Inga skuggor, inga övertoningar.
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element, utom nyhetsbrevets fält på webben: där visar bara textmarkören var man skriver, ingen ring (2026-12-14).
-- Hover: på webben blir varje länk och uppmaning `terracotta-400` under pekaren (2026-12-14; den tonade till 60 % tidigare). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`.
+- Hover: på webben blir varje länk och uppmaning solgul, `sun-300` som logotypen, under pekaren (2026-12-14; `terracotta-400` en kort tid samma dag, och dessförinnan tonade den till 60 %). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`.
 - Understrykningar ligger tätt under texten (`text-underline-offset` 1px; en egen linje under en länk har högst 1px mellanrum), som om en skrivmaskin hade skrivit dem.
 - Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (solgul, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
 
@@ -185,10 +185,10 @@ Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200
 | Familj | Roll | Nyckelton |
 |---|---|---|
 | linen / stone / ink | Papper, linjer, bläck | `linen-100` #f4ecdc · `ink-900` #2a1f1a |
-| sun (solgul) | Huvudfärg | `sun-300` #ffcb40 |
+| sun (solgul) | Huvudfärg, hover på webben | `sun-300` #ffcb40 |
 | carriage | Andra identitetsfärg: länkar, fokus, hover, ljusa och mörka fält | `carriage-500` #7db2d5 · `carriage-700` #3d6986 · `carriage-800` #284c63 |
 | peacock | Mörka fält, sparsamt (2026-12-13: länkar och fokus gick till carriage) | `peacock-700` #2c6e6c · `peacock-800` #135251 |
-| terracotta | Sektionsfärg, fel | `terracotta-300` #ffc3ac · `terracotta-400` #fba586 (hover) · `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
+| terracotta | Sektionsfärg, fel | `terracotta-300` #ffc3ac · `terracotta-400` #fba586 · `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
 
 Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
 
