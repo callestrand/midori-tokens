@@ -74,6 +74,8 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
 8. **Nyhetsbrevet, tre linjer:** en egen sektion på `carriage-800` med text, linjer och Subscribe i `linen-100` (2026-12-13; `carriage-200` med `ink-900` tidigare). Rubriken och texten centrerade i kolumn 4–9, texten 48px (`heading-gap`) under rubriken som i alla sektioner (2026-12-13; 24px tidigare). Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer utan ruta (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten är dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt i en spalt och texten är vänsterställd; rubriken står centrerad som alla rubriker (2026-12-13). Hemsidan och integritetssidan.
 
+**Skärmhöga sektioner** (2026-12-14): ett foto som delar sidan (i full bredd, ligger stilla medan sidan rullar, rubriken centrerad under) och en sektion som fyller skärmen (Orders) är lika höga som skärmen, men högst 1000px på dator (768px tidigare). På mobil fyller de hela skärmen. Hemsidans hero och Off Seasons personfoton fyller skärmen utan tak. Off Seasons öppning fyller den första skärmen med ink utom de nedersta 120px, där toppen av fotot med alla fem syns.
+
 ### Sektionskatalog (från hemsidan)
 
 Sektioner utan färg ligger på `bg`. Färgsektioner:
