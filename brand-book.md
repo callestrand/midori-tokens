@@ -10,7 +10,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 - **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. På mobil och surfplatta (under 1024px) är all text 11px, på stora skärmar (från 1920px) 14px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
-- **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px, också på mobil, där bildtexter och foton med marginal har en yttre marginal på 12px.
+- **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px, också på mobil, där bildtexter har en yttre marginal på 12px.
 
 ## Typografi
 
@@ -37,7 +37,7 @@ Regler som tokens inte kan uttrycka:
 
 ## Layout och rytm
 
-Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarginal, på en 1440px bred sida. På mobil: 4 kolumner, 12px gutter och två marginaler (2026-12-13): 40px för all text utom bildtexter (`page-margin-mobile`) och 12px för bildtexter och foton som inte går kant i kant (`edge-mobile`). Läs värdena i `layout` och `spacing` i tokens.
+Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarginal, på en 1440px bred sida. På mobil: 4 kolumner, 12px gutter och två marginaler (2026-12-13): 40px för all text utom bildtexter och för foton som inte går kant i kant (`page-margin-mobile`), och 12px för bildtexter (`edge-mobile`). Läs värdena i `layout` och `spacing` i tokens.
 
 Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd, och foton behåller sina proportioner när sidan ändrar storlek.
 
@@ -112,9 +112,9 @@ Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under de
 
 - **Text:** all text är 11px (`fontSizeMobile` i `body`, `label` och `quote`), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
 - **Två marginaler:**
-  - 40px (`page-margin-mobile`) för all text utom bildtexter: stycken, rubriker, formulärfält och Subscribe, listor (de fem, Questions), menyn och sidfoten.
-  - 12px (`edge-mobile`) för bildtexter och för foton som har marginal (gruppfotot på Off Season, Gotland-fotot på startsidan).
-  - Inga andra marginaler. Ett foto har antingen 12px eller går kant i kant.
+  - 40px (`page-margin-mobile`) för all text utom bildtexter: stycken, rubriker, formulärfält och Subscribe, listor (de fem, Questions), menyn och sidfoten; och för foton som har marginal (gruppfotot på Off Season, Gotland-fotot på startsidan).
+  - 12px (`edge-mobile`) för bildtexter.
+  - **Fotoregeln på mobil** (2026-12-14, som på datorn): ett foto går antingen kant i kant eller håller textens bredd (40px marginal), aldrig något däremellan. Tidigare hade foton med marginal 12px.
 - **Foton:** två i bredd står i 2:3, går ut till skärmens kanter och har 12px mellan sig. Bildtexten står 12px in, den vänstra från skärmkanten och den högra från sin bild. Ett foto ensamt i en sektion går kant i kant (Our story, 4:5).
 - **Rutnät:** 4 kolumner med 12px gap. Alla sektionsbarn tar full bredd i en kolumn, ett under ett annat i den ordning de står. Förskjutningar i höjd (marginal över kort) nollas.
 - **Sektionspadding:** 92px över och 108px under.
