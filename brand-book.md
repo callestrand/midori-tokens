@@ -82,6 +82,7 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 **Lightbox** (2026-12-14): sajtens enda lightbox, för alla foton som öppnas stort.
 - Hela fönstret i `ink-900`, utan transparens, med text i `linen-100`, som menyerna och sidfoten (2026-12-14; en slöja av `linen-100` till 90 % en kort tid före det).
 - Fotot så stort som fönstret tillåter. Bildtexten står till höger om fotot (högst 320px bred), och dess sista rad slutar i höjd med fotots underkant. Räknaren (`3/6`) och de skrivna vinklarna `<` `>` står två rader under bildtexten.
+- Ett klick på fotot öppnar själva bildfilen i en ny flik (2026-12-14).
 - Ett skrivet X (inte understruket) uppe till höger på sidmarginalen stänger den. Escape och ett klick utanför fotot stänger den också; piltangenterna och, på pekskärm, ett svep i sidled bläddrar.
 - På mobil går fotot kant i kant, och bildtexten och sedan räknaren står under det på sidmarginalen.
 - Nyhetsbrevet har ingen lightbox; det är en sektion på startsidan och står i sidfoten.
