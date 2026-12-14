@@ -39,15 +39,15 @@ Regler som tokens inte kan uttrycka:
 
 Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarginal, på en 1440px bred sida. På mobil: 4 kolumner, 12px gutter och två marginaler (2026-12-13): 40px för all text utom bildtexter (`page-margin-mobile`) och 12px för bildtexter och foton som inte går kant i kant (`edge-mobile`). Läs värdena i `layout` och `spacing` i tokens.
 
-Innehållet blir aldrig bredare än den 1440px breda sidan: på en större skärm växer sidmarginalen, så rutnätet är högst 1360px brett och står i mitten. Helbilder och färgfält går fortfarande kant till kant.
+Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd, och foton behåller sina proportioner när sidan ändrar storlek.
 
 - **Sektion:** `padding: 140px 40px 160px`.
-- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story, Our story → Commissions och den sista personen → Order your own. Klassen `sm-section--joins` på den undre sektionen.
+- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story och Our story → Commissions. Klassen `sm-section--joins` på den undre sektionen.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
 - **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
-- **Meny:** fast, 48px hög på datorn (2026-12-13; 64px tidigare, mobilen behåller 64px), wordmark till vänster, länkar med 34px gap.
+- **Meny:** fast, 48px hög på datorn (2026-12-13; 64px tidigare, mobilen behåller 64px). Logotypen (den solgula panelen) dikt an fönstrets vänsterkant och lika hög som menyn; länkarna i mitten med 34px gap (Home, Off Season 2026, Our story, Questions); Contact us på sidmarginalen till höger (2026-12-14). Bara sidan man är på är understruken, inte sektionen man har rullat till.
 - **Hero:** helbild på 100vh med en solgul remsa (`accent`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
 
 ### Sektionstyper
@@ -65,14 +65,18 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
    | Rubrik till höger, bred | 7–11 | 2–5 |
 
    Varje variant kan ha det smala blocket sticky, 40px under menyn, medan det andra rullar förbi. Hemsidan: Opening soon, Our story, Become a client och integritetssidan.
-3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan.
 
-   **Centrerad spalt, bred:** likadan, men bilden i kolumn 2–11. Off Season-sidans öppning (fotot av alla fem).
+   **Foton i standardsektionen** (2026-12-14): ett foto går ut till fönstrets kant på sin sida (ett vänsterblock till vänsterkanten, ett högerblock till högerkanten); på mobil kant i kant. Texter, formulär och länkar håller kolumnerna. En bild som inte är ett foto (en signatur, en logotyp) behåller sin egen storlek; på hemsidan märks den `.v2-std__graphic`.
+3. **Centrerad spalt:** texten i kolumn 4–9, bilden i 3–10. Off Season på hemsidan och Off Season-sidans öppning (fotot av alla fem).
+
+**Fotoregeln** (2026-12-14, alla sektionstyper): ett foto börjar aldrig i kolumn 2 och slutar aldrig i kolumn 11. Antingen går det ut till fönstrets kant, eller så tar det som mest kolumn 3–10 (eller halvorna 3–6 och 7–10). Berättelsernas omslag går ut till kanten.
 4. **Text i två spalter:** kolumn 3–6 och 7–10, med 36px emellan. Personernas intro och mertext på Off Season, de fem (texten till vänster, listan till höger) och Order.
 5. **Bilder två i bredd:** kolumn 3–6 och 7–10, stående i 2:3 (alla foton två i bredd står så, 2026-12-13). På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står 12px in, den vänstra från skärmkanten och den högra från sin bild. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
 6. **Fotorutnät:** fyra kolumner från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; texterna i det står kvar på sidmarginalen. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
-7. **Två spalter över hela rutnätet:** kolumn 1–6 och 7–12, 64px emellan. Questions.
-8. **Nyhetsbrevet, tre linjer:** en egen sektion på `carriage-800` med text, linjer och Subscribe i `linen-100` (2026-12-13; `carriage-200` med `ink-900` tidigare). Rubriken och texten centrerade i kolumn 4–9, texten 48px (`heading-gap`) under rubriken som i alla sektioner (2026-12-13; 24px tidigare). Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer utan ruta (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten är dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt i en spalt och texten är vänsterställd; rubriken står centrerad som alla rubriker (2026-12-13). Hemsidan och integritetssidan.
+7. **Två spalter över hela rutnätet:** två lika breda halvor (kolumn 1–6 och 7–12), 64px emellan; en spalt på mobil. Questions.
+
+   **Smal variant:** den vänstra spalten bara i kolumn 1–4, kolumn 5 och 6 tomma; den högra som i grundvarianten. Sidfoten (2026-12-14): till vänster om-texten, en tom rad, nyhetsbrevets rad ("Sign up to our newsletter and we will be in touch when we have something worth sharing.") och SUBSCRIBE på raden under; till höger kontakten. Ingen logotyp i sidfoten.
+8. **Nyhetsbrevet, tre linjer:** sedan 2026-12-14 ingen sektion på sidan utan en lightbox som täcker hela fönstret i `carriage-800`. Den öppnas av varje länk till `#newsletter` (SUBSCRIBE i sidfoten, länken i öppningsbrevet, en adress som slutar på #newsletter) och stängs med Escape, ett skrivet X uppe till höger på sidmarginalen eller ett klick utanför formuläret. Innehållet med text, linjer och Subscribe i `linen-100` (2026-12-13; `carriage-200` med `ink-900` tidigare). Rubriken och texten centrerade i kolumn 4–9, texten 48px (`heading-gap`) under rubriken som i alla sektioner (2026-12-13; 24px tidigare). Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer utan ruta (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten är dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt i en spalt och texten är vänsterställd; rubriken står centrerad som alla rubriker (2026-12-13). Finns på varje sida som har sidfoten.
 
 **Skärmhöga sektioner** (2026-12-14): ett foto som delar sidan (i full bredd, ligger stilla medan sidan rullar, rubriken centrerad under) och en sektion som fyller skärmen (Orders) är lika höga som skärmen, men högst 1000px på dator (768px tidigare). På mobil fyller de hela skärmen. Hemsidans hero och Off Seasons personfoton fyller skärmen utan tak. Off Seasons öppning fyller den första skärmen med ink utom de nedersta 120px, där toppen av fotot med alla fem syns.
 
@@ -82,7 +86,9 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 | Sektion | Bakgrund | Textfärg |
 |---|---|---|
-| Newsletter | `carriage-800` | `linen-100` |
+| Newsletter (lightbox) | `carriage-800` | `linen-100` |
+| Questions (bara hemsidan) | `terracotta-400` | `ink-900` |
+| Order your own (Off Season) | `terracotta-400` | `ink-900` |
 | Quote | `carriage-500` | `ink-900` |
 | Glossary | `carriage-500` | `ink-900` |
 | Timeline | `peacock-800` | `linen-100` |
@@ -155,6 +161,7 @@ Bildernas färgbehandling styrs inte av systemet. Hemsidan använder porträtt i
 - Hörn `radius-sm` (2px) på kort och 0 på helbilder. Ingen ram, ingen skugga.
 - Bildtext i `label` 20px under bilden, med formen `No. 01 — Namn · Stockholm 2026`.
 - Tills riktiga bilder finns visas en `surface-muted`-yta med namnet i `label`.
+- **Fokuspunkt** (2026-12-14): när ett foto beskärs (`object-fit: cover`) ligger fokuspunkten alltid vid personernas ögon, om inget annat anges för just det fotot. Ange den med `object-position`, så att ögonen syns i alla bredder.
 
 ## Ikoner
 
@@ -174,7 +181,7 @@ Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200
 | sun (solgul) | Huvudfärg | `sun-300` #ffcb40 |
 | carriage | Andra identitetsfärg: länkar, fokus, hover, ljusa och mörka fält | `carriage-500` #7db2d5 · `carriage-700` #3d6986 · `carriage-800` #284c63 |
 | peacock | Mörka fält, sparsamt (2026-12-13: länkar och fokus gick till carriage) | `peacock-700` #2c6e6c · `peacock-800` #135251 |
-| terracotta | Sektionsfärg, fel | `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
+| terracotta | Sektionsfärg, fel | `terracotta-400` #fba586 (Questions, Order your own) · `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
 
 Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
 
