@@ -42,7 +42,7 @@ Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarg
 Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd, och foton behåller sina proportioner när sidan ändrar storlek.
 
 - **Sektion:** `padding: 140px 40px 160px`.
-- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story och Our story → Commissions. Klassen `sm-section--joins` på den undre sektionen.
+- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story, Our story → Commissions och den sista personen → Order your own. Klassen `sm-section--joins` på den undre sektionen.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
 - **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).
@@ -94,8 +94,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 | Sektion | Bakgrund | Textfärg |
 |---|---|---|
 | Newsletter (lightbox) | `carriage-800` | `linen-100` |
-| Questions (bara hemsidan) | `terracotta-400` | `ink-900` |
-| Order your own (Off Season) | `terracotta-400` | `ink-900` |
+| Become a client | `terracotta-300` | `ink-900` |
 | Quote | `carriage-500` | `ink-900` |
 | Glossary | `carriage-500` | `ink-900` |
 | Timeline | `peacock-800` | `linen-100` |
@@ -188,7 +187,7 @@ Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200
 | sun (solgul) | Huvudfärg | `sun-300` #ffcb40 |
 | carriage | Andra identitetsfärg: länkar, fokus, hover, ljusa och mörka fält | `carriage-500` #7db2d5 · `carriage-700` #3d6986 · `carriage-800` #284c63 |
 | peacock | Mörka fält, sparsamt (2026-12-13: länkar och fokus gick till carriage) | `peacock-700` #2c6e6c · `peacock-800` #135251 |
-| terracotta | Sektionsfärg, fel | `terracotta-400` #fba586 (Questions, Order your own) · `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
+| terracotta | Sektionsfärg, fel | `terracotta-300` #ffc3ac (Become a client) · `terracotta-600` #ce7053 · `terracotta-700` #9a472f |
 
 Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
 
