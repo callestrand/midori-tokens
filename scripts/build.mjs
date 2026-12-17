@@ -67,7 +67,7 @@ export function generate() {
   }
   for (const [k, v] of Object.entries(MOTION)) add("motion-" + k, v)
   const rootBlock = `:root{\n${vars.join("\n")}\n}`
-  // Under the breakpoint (1024px since 2026-12-14: phones and tablets) the text styles that have a fontSizeMobile take it (all text 11px there).
+  // Under the breakpoint (1024px since 2026-12-14: phones and tablets) the text styles that have a fontSizeMobile take it (none since 2026-12-17: text is 11px there and on a computer alike).
   const layoutPx = (name) => px(tk.layout.tokens.find(t => t.name === name).value)
   const BREAKPOINT = layoutPx("breakpoint"), LARGE = layoutPx("breakpoint-large")
   const mobile = Object.values(style).filter(s => s.fontSizeMobile).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeMobile};`)
@@ -96,6 +96,15 @@ export function generate() {
     // Mail clients want fixed px sizes and a px line-height.
     typeEmail[name] = { ...base, lineHeight: `${Math.round(px(s.fontSize) * Number(s.lineHeight))}px` }
   }
+  // Mail from breakpoint-large (1920px): the same step up as the web. Mail clients keep only inline styles, so the rule finds a text
+  // style by its inline size (and its px line-height, which only that style has) and lifts both; a client that drops <style> or
+  // attribute selectors (Gmail) keeps the base size, which is the size under 1920px anyway.
+  const emailLarge = Object.entries(style).filter(([name, s]) => s.fontSizeLarge && !FLUID[name]).flatMap(([name, s]) => {
+    const lh = Number(s.lineHeight), at = `[style*="font-size:${s.fontSize}"]`
+    return [`${at}{font-size:${s.fontSizeLarge}!important}`,
+      `${at}[style*="line-height:${typeEmail[name].lineHeight}"]{line-height:${Math.round(px(s.fontSizeLarge) * lh)}px!important}`]
+  })
+  const emailLargeCss = `@media only screen and (min-width:${LARGE}px){${[...new Set(emailLarge)].join("")}}`
   const status = {}
   for (const k of ["neutral", "progress", "success", "danger"]) status[k] = { bg: colors[`status-${k}-bg`], fg: colors[`status-${k}-fg`] }
   const emailStack = tk.type.families["mono-email"].replace(/"/g, "'")
@@ -162,6 +171,8 @@ export const FAVICON = {
 export const TYPE = ${j(type)}
 /** The same styles with fixed px values, for mail. */
 export const EMAIL_TYPE = ${j(typeEmail)}
+/** Put in a mail's <style>: from 1920px every text style takes its large size, as tokens.css does on the web. */
+export const EMAIL_LARGE_CSS = ${JSON.stringify(emailLargeCss)}
 
 /** A React style object for a text style: ty("label", { color: "var(--accent)" }). The size is var(--fs-…), so it follows the phone size in tokens.css. */
 export function ty(name, extra = {}) {

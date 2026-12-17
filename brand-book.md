@@ -7,7 +7,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 ## Principer
 
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
-- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. På mobil och surfplatta (under 1024px) är all text 11px, på stora skärmar (från 1920px) 14px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
+- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 11px VERSALER med 0.16em spärrning, och längre löptext är 11px med normala gemener. All text är 11px under 1920px, på mobil som på dator, och 13px på stora skärmar (från 1920px; 2026-12-17). Mejl och nyhetsbrev följer samma storlekar. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
 - **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px, också på mobil, där bildtexter har en yttre marginal på 12px.
@@ -19,10 +19,10 @@ Typsnitt: **Martian Mono** (Google Fonts, OFL), variabel vikt 100–800. Filen l
 | Stil | Storlek / rad / spärrning | Används till |
 |---|---|---|
 | `display` | 128px / 1 / 0.02em (clamp 56–128px, `9vw`) | Stora tal, till exempel klockan i Stockholm och Bangkok |
-| `body` | 12px (mobil 11px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
-| `label` | 12px (mobil 11px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
-| `quote` | 12px (mobil 11px) / 1.75 / 0.16em | Citat och luftiga stycken |
-| `index` | 10px / 1.75 / 0 | Siffror i tidslinjer och arkiv |
+| `body` | 11px (från 1920px 13px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
+| `label` | 11px (från 1920px 13px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
+| `quote` | 11px (från 1920px 13px) / 1.75 / 0.16em | Citat och luftiga stycken |
+| `index` | 10px (från 1920px 12px) / 1.75 / 0 | Siffror i tidslinjer och arkiv |
 
 Regler som tokens inte kan uttrycka:
 
@@ -110,7 +110,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under den gäller mobilreglerna, för mobil och surfplatta (en stående iPad får mobilläget, en liggande datorläget). Reglerna gäller sedan 2026-12-13.
 
-- **Text:** all text är 11px (`fontSizeMobile` i `body`, `label` och `quote`), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
+- **Text:** all text är 11px, samma storlek som på datorn (sedan 2026-12-17), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
 - **Två marginaler:**
   - 40px (`page-margin-mobile`) för all text utom bildtexter: stycken, rubriker, formulärfält och Subscribe, listor (de fem, Questions), menyn och sidfoten; och för foton som har marginal (gruppfotot på Off Season, Gotland-fotot på startsidan).
   - 12px (`edge-mobile`) för bildtexter.
@@ -128,7 +128,7 @@ Reglerna ligger i `components/bundle.css`. Media queries kan inte läsa variable
 
 Från 1920px (`breakpoint-large`, sedan 2026-12-14) blir sidan en större kopia av sig själv, så att raderna blir ungefär lika långa som på en 1440px skärm i stället för glesare:
 
-- **Text:** 14px (`fontSizeLarge` i `body`, `label` och `quote`), `index` 12px, `display` upp till 150px.
+- **Text:** 13px (`fontSizeLarge` i `body`, `label` och `quote`; 14px före 2026-12-17), `index` 12px, `display` upp till 150px. Mejl tar samma steg genom `EMAIL_LARGE_CSS` i mejlets `<style>` (en mejlklient som stryker den, till exempel Gmail, visar 11px).
 - **Sidmarginal** 64px (`page-margin-large`), **kolumngap** 24px (`gutter-large`), **menyhöjd** 56px (`nav-height-large`).
 - Inget annat ändras: samma rutnät, samma sektioner. Det finns ingen maxbredd.
 

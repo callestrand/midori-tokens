@@ -114,15 +114,15 @@
   --lh-display:1;
   --ls-display:0.02em;
   --fw-display:400;
-  --fs-body:12px;
+  --fs-body:11px;
   --lh-body:1.75;
   --ls-body:0.02em;
   --fw-body:400;
-  --fs-label:12px;
+  --fs-label:11px;
   --lh-label:1.75;
   --ls-label:0.16em;
   --fw-label:400;
-  --fs-quote:12px;
+  --fs-quote:11px;
   --lh-quote:1.75;
   --ls-quote:0.16em;
   --fw-quote:400;
@@ -136,18 +136,14 @@
   --motion-overlay:.45s;
   --motion-slow:.9s;
 }
-@media (max-width:1023px){:root{
-  --fs-body:11px;
-  --fs-label:11px;
-  --fs-quote:11px;
-}}
+
 @media (min-width:1920px){:root{
   --gutter:24px;
   --page-margin:64px;
   --nav-height:56px;
   --fs-display:clamp(56px, 9vw, 150px);
-  --fs-body:14px;
-  --fs-label:14px;
-  --fs-quote:14px;
+  --fs-body:13px;
+  --fs-label:13px;
+  --fs-quote:13px;
   --fs-index:12px;
 }}

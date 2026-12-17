@@ -62,9 +62,9 @@ test("mail output: single-quoted stack, px line-height, capitals only where the 
   const { emailTy, FONT } = await import("../index.js")
   assert.ok(!FONT.email.includes('"'))
   const label = emailTy("label")
-  assert.match(label, /font-size:12px/)
+  assert.match(label, /font-size:11px/)
   assert.match(label, /text-transform:uppercase/)
-  assert.match(emailTy("body"), /line-height:21px/)
+  assert.match(emailTy("body"), /line-height:19px/)
   assert.doesNotMatch(emailTy("body"), /text-transform/)
   assert.throws(() => emailTy("nope"))
 })
@@ -85,4 +85,20 @@ test("the favicon set exists and the svg carries no script", async () => {
   const { FAVICON } = await import("../index.js")
   assert.doesNotMatch(read(FAVICON.svg), /<script|onload=|href="http/i)
   for (const f of [FAVICON.ico, FAVICON.appleTouch, ...Object.values(FAVICON.png)]) assert.ok(read(f).length > 100, f)
+})
+
+test("text is 11px under 1920px, phone and computer alike, and 13px from 1920px; mail takes the same step", async () => {
+  const { TYPE, EMAIL_LARGE_CSS, emailTy } = await import("../index.js")
+  const css = (await import("node:fs")).readFileSync(new URL("../tokens.css", import.meta.url), "utf8")
+  for (const n of ["body", "label", "quote"]) {
+    assert.equal(TYPE[n].fontSize, "11px", n)
+    assert.equal(TYPE[n].fontSizeLarge, "13px", n)
+    assert.equal(TYPE[n].fontSizeMobile, undefined, n)
+  }
+  assert.match(css, /@media \(min-width:1920px\)\{:root\{[^}]*--fs-body:13px;/)
+  assert.doesNotMatch(css, /max-width:1023px/)
+  assert.match(EMAIL_LARGE_CSS, /^@media only screen and \(min-width:1920px\)/)
+  assert.ok(emailTy("body").includes("font-size:11px") && emailTy("body").includes("line-height:19px"))
+  assert.ok(EMAIL_LARGE_CSS.includes('[style*="font-size:11px"]{font-size:13px!important}'))
+  assert.ok(EMAIL_LARGE_CSS.includes('[style*="line-height:19px"]{line-height:23px!important}'))
 })
