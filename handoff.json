@@ -65,10 +65,10 @@
     "border-strong": "stone-500",
     "brand": "sun-300",
     "on-brand": "ink-900",
-    "accent": "peacock-800",
+    "accent": "ink-900",
     "on-accent": "linen-100",
-    "accent-hover": "peacock-600",
-    "on-accent-hover": "ink-900",
+    "accent-hover": "carriage-800",
+    "on-accent-hover": "linen-100",
     "link": "carriage-700",
     "focus": "carriage-700",
     "danger": "terracotta-700"

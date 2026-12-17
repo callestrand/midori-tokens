@@ -49,10 +49,10 @@
   --border-strong:var(--stone-500);
   --brand:var(--sun-300);
   --on-brand:var(--ink-900);
-  --accent:var(--peacock-800);
+  --accent:var(--ink-900);
   --on-accent:var(--linen-100);
-  --accent-hover:var(--peacock-600);
-  --on-accent-hover:var(--ink-900);
+  --accent-hover:var(--carriage-800);
+  --on-accent-hover:var(--linen-100);
   --link:var(--carriage-700);
   --focus:var(--carriage-700);
   --danger:var(--terracotta-700);
