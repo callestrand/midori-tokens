@@ -11,7 +11,8 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-body a:hover,.sm-accordion p a:hover{color:var(--link)}
 
 /* Knappar */
-.sm-btn,.sm-chip{font:400 var(--fs-label)/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:var(--radius-sm);transition:background .25s,color .25s,border-color .25s;text-decoration:none;display:inline-block;color:var(--text)}
+.sm-btn,.sm-chip{font:400 var(--fs-label)/1.2 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:var(--radius-sm);transition:background .25s,color .25s,border-color .25s;text-decoration:none;display:inline-block;text-align:center;color:var(--text)}
+.sm-btn:disabled,.sm-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none}
 .sm-btn--primary{background:var(--accent);color:var(--on-accent);border:0;padding:var(--space-4\.5) var(--space-6)}
 .sm-btn--primary:hover{background:var(--accent-hover);color:var(--on-accent-hover)}
 .sm-btn--outline{background:transparent;color:var(--outline);border:var(--hairline) solid var(--outline);padding:var(--space-3\.5) var(--space-4\.5)}
