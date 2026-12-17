@@ -48,7 +48,7 @@ Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd,
 - **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
 - **Meny:** fast, 48px hög på datorn (2026-12-13; 64px tidigare, mobilen behåller 64px). Den tar färgen från det som ligger precis under den (2026-12-14): över en enfärgad sektion samma färg som sektionen (`carriage-700` över `carriage-700`, `ink-900` över ink, linne över linne), över ett foto den primära, `linen-100`. Text och fokusring är `ink-900` på en ljus färg och `linen-100` på en mörk. Bara länkarna, i mitten med 34px gap (Home, Off Season 2026, Our story, Questions); ingen logotyp och ingen Contact us (2026-12-14; logotypen står i sidfoten). Bara sidan man är på är understruken, inte sektionen man har rullat till. Över heron, foton som bryter sidan och Off Season-öppningen göms den tills man rullar uppåt eller pekar mot toppen; annars syns den alltid, också över Opening soon (2026-12-14).
-- **Hero:** helbild på 100vh med en solgul remsa (`accent`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
+- **Hero:** helbild på 100vh med en solgul remsa (`brand`) över bilden, i sidans bredd (sidmarginal på båda sidor) och en tredjedel upp från bildens nederkant: namnet till vänster och sloganen till höger.
 
 ### Sektionstyper
 
@@ -100,7 +100,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 | Glossary | `carriage-500` | `ink-900` |
 | Timeline | `peacock-800` | `linen-100` |
 | Repairs | `terracotta-600` | `ink-900` |
-| Principles | `accent` (sun-300) | `ink-900` |
+| Principles | `brand` (sun-300) | `ink-900` |
 | Makers | `terracotta-600` | `ink-900` |
 | Care | `peacock-700` | `linen-100` |
 
@@ -147,7 +147,7 @@ Regler som gäller alla komponenter:
 - Använd klasserna och rollerna. Skriv inga råa hex-värden, utom i mejl där `var()` inte fungerar.
 - Hörn är 0 eller `radius-sm`. Inga skuggor, inga övertoningar.
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element, utom nyhetsbrevets fält på webben: där visar bara textmarkören var man skriver, ingen ring (2026-12-14).
-- Hover: på webben blir varje länk och uppmaning solgul, `sun-300` som logotypen, under pekaren (2026-12-14; `terracotta-400` en kort tid samma dag, och dessförinnan tonade den till 60 %). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`.
+- Hover: på webben blir varje länk och uppmaning solgul, `sun-300` som logotypen, under pekaren (2026-12-14; `terracotta-400` en kort tid samma dag, och dessförinnan tonade den till 60 %). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`; primärknappen går till `accent-hover` (`peacock-600`), inte till solgult.
 - Understrykningar ligger tätt under texten (`text-underline-offset` 1px; en egen linje under en länk har högst 1px mellanrum), som om en skrivmaskin hade skrivit dem.
 - Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (solgul, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
 
@@ -192,12 +192,14 @@ Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200
 
 Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
 
-Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`, `border`, `border-strong`, `accent`, `on-accent`, `link`, `focus`, `danger`). 
+Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`, `border`, `border-strong`, `brand`, `on-brand`, `accent`, `on-accent`, `accent-hover`, `on-accent-hover`, `link`, `focus`, `danger`).
+
+**Märke och handling är två roller** (2026-12-17). `brand` är solgult, logotypens färg: logopanelen, etiketter, taggar, infobar, stora fält och sektionen Principles. `accent` är handlingens färg, `peacock-800` med `linen-100`: primärknappen, i webben, portalen och mejlen. Under pekaren blir primärknappen `peacock-600` (`accent-hover`) med `ink-900` (`on-accent-hover`, 5.1:1), eftersom ett 600-steg bär bläck. Gult betyder alltså "Studio Midori", aldrig "klicka här". Klassnamnen `sm-section--accent` och `sm-chip--accent` är kvar sedan tidigare men målas med `brand`.
 
 ### Kontrast
 
 - **200–600 bär `ink-900`, 700–900 bär `linen-100`.** Det gäller i alla fyra familjer, minst 4.5:1.
-- `sun-300` (accent) är aldrig textfärg, linje eller ikon på linne (1.3:1). Gul text och gula ikoner på linne är `sun-700`.
+- `sun-300` (brand) är aldrig textfärg, linje eller ikon på linne (1.3:1). Gul text och gula ikoner på linne är `sun-700`.
 - Solgult skiljer sig från linnet främst i mättnad, inte ljushet. Ett solgult fält mot linne behöver ingen ram, men ska inte bära små detaljer som bara syns i kanten.
 - Fält som möts direkt ska skilja sig i ljushet (minst två steg) eller i temperatur. `carriage-500` mot `peacock-500` blir grumligt.
 - `stone-500` är för ramar, inte text.
@@ -221,7 +223,7 @@ Nyhetsbreven skickas genom Vandelay. Google Fonts fungerar i mejl bara i kliente
 ## Användning
 
 ```css
-.button-primary { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 18px 24px; font: 400 12px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.button-primary { background: var(--accent); color: var(--on-accent); /* peacock-800, linen-100; :hover accent-hover, on-accent-hover */ border-radius: var(--radius-sm); padding: 18px 24px; font: 400 12px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
 a { color: var(--text); }
 a:hover { color: var(--link); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

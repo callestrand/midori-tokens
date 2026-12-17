@@ -47,8 +47,12 @@
   --text-muted:var(--stone-700);
   --border:var(--linen-300);
   --border-strong:var(--stone-500);
-  --accent:var(--sun-300);
-  --on-accent:var(--ink-900);
+  --brand:var(--sun-300);
+  --on-brand:var(--ink-900);
+  --accent:var(--peacock-800);
+  --on-accent:var(--linen-100);
+  --accent-hover:var(--peacock-600);
+  --on-accent-hover:var(--ink-900);
   --link:var(--carriage-700);
   --focus:var(--carriage-700);
   --danger:var(--terracotta-700);
