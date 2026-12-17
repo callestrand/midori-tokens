@@ -53,7 +53,7 @@ Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd,
 
 ### Sektionstyper
 
-Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–12). Ingen av dem har maxbredd på texten. Rubriker är alltid centrerade, och en linje som avdelar följer kolumnerna under den. På mobil tar alla block full bredd, ett under ett annat i den ordning de står.
+Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–12). Ingen av dem har maxbredd på texten. Rubriker är alltid centrerade. En linje som avdelar ligger över rubriken, aldrig under den (ägarbeslut 2026-12-17), och följer kolumnerna. På mobil tar alla block full bredd, ett under ett annat i den ordning de står.
 
 1. **Helbild:** en bild kant till kant. Hero, bilder som bryter sidan och personernas hero på Off Season.
 2. **Standardsektion:** ett rubrikblock (rubriken centrerad och eventuell brödtext under den vänsterställd; står rubriken ensam är den vänsterställd på datorn, centrerad på mobilen) bredvid innehållet (text, bild eller formulär). Fyra varianter:
@@ -150,6 +150,7 @@ Regler som gäller alla komponenter:
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element, utom nyhetsbrevets fält på webben: där visar bara textmarkören var man skriver, ingen ring (2026-12-14).
 - Hover: på webben blir varje länk och uppmaning solgul, `sun-300` som logotypen, under pekaren (2026-12-14; `terracotta-400` en kort tid samma dag, och dessförinnan tonade den till 60 %). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`; primärknappen går till `accent-hover` (`carriage-700`), och konturknappen behåller bara ramen och går till `outline-hover` (`carriage-700`), inte till solgult.
 - Understrykningar ligger tätt under texten (`text-underline-offset` 1px; en egen linje under en länk har högst 1px mellanrum), som om en skrivmaskin hade skrivit dem.
+- **En avdelare ligger över en rubrik, aldrig under den** (ägarbeslut 2026-12-17): på en sida, i en sektion, i ett kort och i ett mejl.
 - **Avdelare är skrivmaskinsstreck** (2026-12-17), som på hemsidan: varje horisontell linje mellan rader, frågor, menylänkar och i sidfoten är heldragen, i textens färg (`text`, eller `currentColor` på en färgad yta) och lika kraftig som bokstäverna: `rule`, 1.26px, skrivmaskinens understreck (Martian Mono:s `_` är .105em tjockt vid 12px). Aldrig bleka hårlinjer i `border`, aldrig streckade, aldrig tonade. `border` är bara ramar och kanter.
 - Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (solgul, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
 
