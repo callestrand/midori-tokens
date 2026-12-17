@@ -94,7 +94,7 @@ a.sm-body-link,.sm-body a,.sm-accordion p a{color:var(--text);text-decoration:un
 .sm-menu[hidden]{display:none}
 .sm-menu__bar{display:flex;align-items:center;justify-content:space-between;height:var(--nav-height-mobile);flex:none}
 .sm-menu__links{display:flex;flex-direction:column;margin-top:var(--space-12);border-bottom:var(--rule) solid var(--text)}
-.sm-menu__links a{display:block;padding:26px 0;border-top:var(--rule) solid var(--text);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.sm-menu__links a{display:block;padding:26px 0;border-top:var(--rule) solid var(--text);font:400 var(--fs-menu)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text);text-decoration:none}
 .sm-menu__links a:hover{color:var(--link)}
 .sm-menu__foot{margin-top:auto;display:flex;flex-direction:column;gap:var(--space-3);font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
 

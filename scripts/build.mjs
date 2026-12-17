@@ -18,8 +18,8 @@ const MOTION = {
   overlay: ".45s",      // menus and overlays (with `ease`)
   slow: ".9s",          // parallax and larger movements (.5–.9s, with `ease`)
 }
-const UPPERCASE = new Set(["label", "quote", "index"])
-const FLUID = { display: "clamp(56px, 9vw, 128px)" }
+const UPPERCASE = new Set(["label", "quote", "index", "menu"])
+const FLUID = { display: "clamp(56px, 9vw, 128px)", menu: "clamp(16px, 2.4vw, 24px)" }
 // The same from 1920px (breakpoint-large), where display may reach its fontSizeLarge.
 const FLUID_LARGE = { display: "clamp(56px, 9vw, 150px)" }
 const EMAIL_FONTS_HREF = "https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&display=swap"

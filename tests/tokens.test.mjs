@@ -96,9 +96,19 @@ test("text is 11px under 1920px, phone and computer alike, and 13px from 1920px;
     assert.equal(TYPE[n].fontSizeMobile, undefined, n)
   }
   assert.match(css, /@media \(min-width:1920px\)\{:root\{[^}]*--fs-body:13px;/)
-  assert.doesNotMatch(css, /max-width:1023px/)
+  const mobile = css.slice(css.indexOf("@media (max-width:1023px)"))
+  assert.doesNotMatch(mobile.slice(0, mobile.indexOf("}}")), /--fs-(body|label|quote):/)
   assert.match(EMAIL_LARGE_CSS, /^@media only screen and \(min-width:1920px\)/)
   assert.ok(emailTy("body").includes("font-size:11px") && emailTy("body").includes("line-height:19px"))
   assert.ok(EMAIL_LARGE_CSS.includes('[style*="font-size:11px"]{font-size:13px!important}'))
   assert.ok(EMAIL_LARGE_CSS.includes('[style*="line-height:19px"]{line-height:23px!important}'))
+})
+
+test("the menu panel's links: fluid on a computer, 14px on a phone, capitals", async () => {
+  const { TYPE } = await import("../index.js")
+  const css = (await import("node:fs")).readFileSync(new URL("../tokens.css", import.meta.url), "utf8")
+  assert.equal(TYPE.menu.fontSize, "clamp(16px, 2.4vw, 24px)")
+  assert.equal(TYPE.menu.fontSizeMobile, "14px")
+  assert.equal(TYPE.menu.uppercase, true)
+  assert.match(css, /@media \(max-width:1023px\)\{:root\{\s*--fs-menu:14px;/)
 })

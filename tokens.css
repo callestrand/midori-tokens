@@ -130,13 +130,19 @@
   --lh-index:1.75;
   --ls-index:0;
   --fw-index:400;
+  --fs-menu:clamp(16px, 2.4vw, 24px);
+  --lh-menu:1.75;
+  --ls-menu:0.16em;
+  --fw-menu:400;
   --motion-ease:cubic-bezier(.2,.7,.2,1);
   --motion-hover:.25s;
   --motion-image:.6s;
   --motion-overlay:.45s;
   --motion-slow:.9s;
 }
-
+@media (max-width:1023px){:root{
+  --fs-menu:14px;
+}}
 @media (min-width:1920px){:root{
   --gutter:24px;
   --page-margin:64px;
