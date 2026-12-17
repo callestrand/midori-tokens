@@ -42,8 +42,8 @@ Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarg
 
 Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd, och foton behåller sina proportioner när sidan ändrar storlek.
 
-- **Sektion:** `padding: 140px 40px 160px`.
-- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story, Our story → Commissions och den sista personen → Order your own. Klassen `sm-section--joins` på den undre sektionen.
+- **Sektion:** `padding: 140px 40px 160px`; från 1440px `168px 64px 192px` (`section-top-large`, `section-bottom-large`, ägarbeslut 2026-12-17), på mobil 92px och 108px.
+- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, från 1440px 192px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story, Our story → Commissions och den sista personen → Order your own. Klassen `sm-section--joins` på den undre sektionen.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
 - **Två spalter:** text i två spalter har 36px emellan på desktop (2026-12-13; mer än rutnätets gutter, så att spalterna läses var för sig).

@@ -112,3 +112,9 @@ test("the menu panel's links: fluid on a computer, 14px on a phone, capitals", a
   assert.equal(TYPE.menu.uppercase, true)
   assert.match(css, /@media \(max-width:1023px\)\{:root\{\s*--fs-menu:14px;/)
 })
+
+test("sections keep 140/160px (92/108px on a phone) and open up to 168/192px from 1440px", () => {
+  const css = readFileSync(new URL("../tokens.css", import.meta.url), "utf8")
+  assert.match(css, /:root\{[^}]*--section-top:140px;[^}]*--section-bottom:160px;/)
+  assert.match(css, /@media \(min-width:1440px\)\{:root\{[^}]*--section-top:168px;[^}]*--section-bottom:192px;/)
+})
