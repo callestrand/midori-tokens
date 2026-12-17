@@ -147,7 +147,7 @@ Regler som gäller alla komponenter:
 - Använd klasserna och rollerna. Skriv inga råa hex-värden, utom i mejl där `var()` inte fungerar.
 - Hörn är 0 eller `radius-sm`. Inga skuggor, inga övertoningar.
 - Fokus: 2px `focus`-ring med 2px avstånd på alla interaktiva element, utom nyhetsbrevets fält på webben: där visar bara textmarkören var man skriver, ingen ring (2026-12-14).
-- Hover: på webben blir varje länk och uppmaning solgul, `sun-300` som logotypen, under pekaren (2026-12-14; `terracotta-400` en kort tid samma dag, och dessförinnan tonade den till 60 %). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`; primärknappen går till `accent-hover` (`peacock-600`), inte till solgult.
+- Hover: på webben blir varje länk och uppmaning solgul, `sun-300` som logotypen, under pekaren (2026-12-14; `terracotta-400` en kort tid samma dag, och dessförinnan tonade den till 60 %). Hover lägger aldrig till en understrykning, inte heller i menyerna; det som redan är understruket (länkar i text, uppmaningar, sidan man är på) förblir det. Knappar och rader byter bakgrund på `.25s`; primärknappen går till `accent-hover` (`carriage-700`), och konturknappen behåller bara ramen och går till `outline-hover` (`carriage-700`), inte till solgult.
 - Understrykningar ligger tätt under texten (`text-underline-offset` 1px; en egen linje under en länk har högst 1px mellanrum), som om en skrivmaskin hade skrivit dem.
 - **Avdelare är skrivmaskinsstreck** (2026-12-17), som på hemsidan: varje horisontell linje mellan rader, frågor, menylänkar och i sidfoten är heldragen, i textens färg (`text`, eller `currentColor` på en färgad yta) och lika kraftig som bokstäverna: `rule`, 1.26px, skrivmaskinens understreck (Martian Mono:s `_` är .105em tjockt vid 12px). Aldrig bleka hårlinjer i `border`, aldrig streckade, aldrig tonade. `border` är bara ramar och kanter.
 - Fält (`sm-input`, `sm-select`, `sm-textarea`) har en ram (`border-strong`) på sidans linne-bakgrund, där fältet nästan går i ett med ytan. På en färgad sektion (solgul, carriage, terrakotta, peacock, ink) har de ingen ram: färgskillnaden räcker. Felstatus behåller sin röda ram.
@@ -193,9 +193,9 @@ Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200
 
 Två varma och två kalla familjer, i två nästan komplementära par (solgul–kupéblå, terrakotta–påfågel). De varma är mer mättade än de kalla, och papperet är varmt: helheten är varm med svala inslag, med flit.
 
-Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`, `border`, `border-strong`, `brand`, `on-brand`, `accent`, `on-accent`, `accent-hover`, `on-accent-hover`, `link`, `focus`, `danger`).
+Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`, `border`, `border-strong`, `brand`, `on-brand`, `accent`, `on-accent`, `accent-hover`, `on-accent-hover`, `outline`, `outline-hover`, `link`, `focus`, `danger`).
 
-**Märke och handling är två roller** (2026-12-17). `brand` är solgult, logotypens färg: logopanelen, etiketter, taggar, infobar, stora fält och sektionen Principles. `accent` är handlingens färg, `carriage-900` med `linen-100` (10.7:1): primärknappen, i webben, portalen, mejlen och nyhetsbrevet (2026-12-17, efter en kort tid som `peacock-800` och sedan `ink-900` samma dag). Under pekaren blir primärknappen `carriage-700` (`accent-hover`) med `linen-100` (`on-accent-hover`, 5.0:1). **En mörk knapp har ljus text och en ljus knapp mörk text**, aldrig gul text på en knapp (ink-knappen hade solgul text till 2026-12-17; den är nu primärknappens färger). Gult betyder alltså "Studio Midori", aldrig "klicka här". Klassnamnen `sm-section--accent` och `sm-chip--accent` är kvar sedan tidigare men målas med `brand`.
+**Märke och handling är två roller** (2026-12-17). `brand` är solgult, logotypens färg: logopanelen, etiketter, taggar, infobar, stora fält och sektionen Principles. `accent` är handlingens färg, `carriage-900` med `linen-100` (10.7:1): primärknappen, i webben, portalen, mejlen och nyhetsbrevet (2026-12-17, efter en kort tid som `peacock-800` och sedan `ink-900` samma dag). Under pekaren blir primärknappen `carriage-700` (`accent-hover`) med `linen-100` (`on-accent-hover`, 5.0:1). **En mörk knapp har ljus text och en ljus knapp mörk text**, aldrig gul text på en knapp (ink-knappen hade solgul text till 2026-12-17; den är nu primärknappens färger). **Konturknappen** (`sm-btn--outline`), det andra valet bredvid en primärknapp, har text och ram i `outline` (`carriage-900`) och ingen fyllning; under pekaren är den fortfarande bara en ram, text och ram `outline-hover` (`carriage-700`) (2026-12-17; den fylldes tidigare solgul). Gult betyder alltså "Studio Midori", aldrig "klicka här". Klassnamnen `sm-section--accent` och `sm-chip--accent` är kvar sedan tidigare men målas med `brand`.
 
 ### Kontrast
 
@@ -225,6 +225,7 @@ Nyhetsbreven skickas genom Vandelay. Google Fonts fungerar i mejl bara i kliente
 
 ```css
 .button-primary { background: var(--accent); color: var(--on-accent); /* carriage-900, linen-100; :hover carriage-700, linen-100 */ border-radius: var(--radius-sm); padding: 18px 24px; font: 400 12px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.button-outline { background: transparent; color: var(--outline); border: var(--hairline) solid var(--outline); /* carriage-900; :hover carriage-700, still no fill */ }
 a { color: var(--text); }
 a:hover { color: var(--link); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

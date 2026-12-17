@@ -69,6 +69,8 @@
     "on-accent": "linen-100",
     "accent-hover": "carriage-700",
     "on-accent-hover": "linen-100",
+    "outline": "carriage-900",
+    "outline-hover": "carriage-700",
     "link": "carriage-700",
     "focus": "carriage-700",
     "danger": "terracotta-700"

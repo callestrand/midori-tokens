@@ -53,6 +53,8 @@
   --on-accent:var(--linen-100);
   --accent-hover:var(--carriage-700);
   --on-accent-hover:var(--linen-100);
+  --outline:var(--carriage-900);
+  --outline-hover:var(--carriage-700);
   --link:var(--carriage-700);
   --focus:var(--carriage-700);
   --danger:var(--terracotta-700);
