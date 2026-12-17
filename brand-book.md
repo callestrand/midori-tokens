@@ -195,7 +195,7 @@ Två varma och två kalla familjer, i två nästan komplementära par (solgul–
 
 Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`, `border`, `border-strong`, `brand`, `on-brand`, `accent`, `on-accent`, `accent-hover`, `on-accent-hover`, `link`, `focus`, `danger`).
 
-**Märke och handling är två roller** (2026-12-17). `brand` är solgult, logotypens färg: logopanelen, etiketter, taggar, infobar, stora fält och sektionen Principles. `accent` är handlingens färg, `ink-900` med `linen-100` (13.7:1): primärknappen, i webben, portalen, mejlen och nyhetsbrevet (ink sedan 2026-12-17; `peacock-800` en kort tid samma dag). Under pekaren blir primärknappen `carriage-800` (`accent-hover`) med `linen-100` (`on-accent-hover`, 7.8:1). **En mörk knapp har ljus text och en ljus knapp mörk text**, aldrig gul text på en knapp (ink-knappen hade solgul text till 2026-12-17; den är nu primärknappens färger). Gult betyder alltså "Studio Midori", aldrig "klicka här". Klassnamnen `sm-section--accent` och `sm-chip--accent` är kvar sedan tidigare men målas med `brand`.
+**Märke och handling är två roller** (2026-12-17). `brand` är solgult, logotypens färg: logopanelen, etiketter, taggar, infobar, stora fält och sektionen Principles. `accent` är handlingens färg, `carriage-900` med `linen-100` (10.7:1): primärknappen, i webben, portalen, mejlen och nyhetsbrevet (2026-12-17, efter en kort tid som `peacock-800` och sedan `ink-900` samma dag). Under pekaren blir primärknappen `carriage-700` (`accent-hover`) med `linen-100` (`on-accent-hover`, 5.0:1). **En mörk knapp har ljus text och en ljus knapp mörk text**, aldrig gul text på en knapp (ink-knappen hade solgul text till 2026-12-17; den är nu primärknappens färger). Gult betyder alltså "Studio Midori", aldrig "klicka här". Klassnamnen `sm-section--accent` och `sm-chip--accent` är kvar sedan tidigare men målas med `brand`.
 
 ### Kontrast
 
@@ -224,7 +224,7 @@ Nyhetsbreven skickas genom Vandelay. Google Fonts fungerar i mejl bara i kliente
 ## Användning
 
 ```css
-.button-primary { background: var(--accent); color: var(--on-accent); /* ink-900, linen-100; :hover carriage-800, linen-100 */ border-radius: var(--radius-sm); padding: 18px 24px; font: 400 12px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.button-primary { background: var(--accent); color: var(--on-accent); /* carriage-900, linen-100; :hover carriage-700, linen-100 */ border-radius: var(--radius-sm); padding: 18px 24px; font: 400 12px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
 a { color: var(--text); }
 a:hover { color: var(--link); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
