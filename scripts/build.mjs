@@ -20,7 +20,7 @@ const MOTION = {
 }
 const UPPERCASE = new Set(["label", "quote", "index", "menu"])
 const FLUID = { display: "clamp(56px, 9vw, 128px)", menu: "clamp(16px, 2.4vw, 24px)" }
-// The same from 1920px (breakpoint-large), where display may reach its fontSizeLarge.
+// The same from 1440px (breakpoint-large), where display may reach its fontSizeLarge.
 const FLUID_LARGE = { display: "clamp(56px, 9vw, 150px)" }
 const EMAIL_FONTS_HREF = "https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&display=swap"
 
@@ -72,8 +72,8 @@ export function generate() {
   const BREAKPOINT = layoutPx("breakpoint"), LARGE = layoutPx("breakpoint-large")
   const mobile = Object.values(style).filter(s => s.fontSizeMobile).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeMobile};`)
   const mobileBlock = mobile.length ? `@media (max-width:${BREAKPOINT - 1}px){:root{\n${mobile.join("\n")}\n}}` : ""
-  // Large screens (from breakpoint-large, 1920px, 2026-12-14): every layout token with a "-large" twin takes it (gutter, page margin,
-  // menu height), and every text style its fontSizeLarge, so lines stay about as long as at 1440px and the page reads as a larger copy.
+  // Large screens (from breakpoint-large, 1440px since 2026-12-17; 1920px before): every layout token with a "-large" twin takes it
+  // (gutter, page margin, menu height), and every text style its fontSizeLarge, so the page reads as a larger copy of itself.
   const largeLayout = tk.layout.tokens.filter(t => t.name.endsWith("-large") && t.name !== "breakpoint-large")
     .map(t => `  ${cssName(t.name.replace(/-large$/, ""))}:${t.value};`)
   const largeType = Object.values(style).filter(s => s.fontSizeLarge).map(s => `  ${cssName("fs-" + s.name)}:${FLUID_LARGE[s.name] || s.fontSizeLarge};`)
@@ -96,9 +96,9 @@ export function generate() {
     // Mail clients want fixed px sizes and a px line-height.
     typeEmail[name] = { ...base, lineHeight: `${Math.round(px(s.fontSize) * Number(s.lineHeight))}px` }
   }
-  // Mail from breakpoint-large (1920px): the same step up as the web. Mail clients keep only inline styles, so the rule finds a text
+  // Mail from breakpoint-large (1440px): the same step up as the web. Mail clients keep only inline styles, so the rule finds a text
   // style by its inline size (and its px line-height, which only that style has) and lifts both; a client that drops <style> or
-  // attribute selectors (Gmail) keeps the base size, which is the size under 1920px anyway.
+  // attribute selectors (Gmail) keeps the base size, which is the size under 1440px anyway.
   const emailLarge = Object.entries(style).filter(([name, s]) => s.fontSizeLarge && !FLUID[name]).flatMap(([name, s]) => {
     const lh = Number(s.lineHeight), at = `[style*="font-size:${s.fontSize}"]`
     return [`${at}{font-size:${s.fontSizeLarge}!important}`,
@@ -171,7 +171,7 @@ export const FAVICON = {
 export const TYPE = ${j(type)}
 /** The same styles with fixed px values, for mail. */
 export const EMAIL_TYPE = ${j(typeEmail)}
-/** Put in a mail's <style>: from 1920px every text style takes its large size, as tokens.css does on the web. */
+/** Put in a mail's <style>: from 1440px every text style takes its large size, as tokens.css does on the web. */
 export const EMAIL_LARGE_CSS = ${JSON.stringify(emailLargeCss)}
 
 /** A React style object for a text style: ty("label", { color: "var(--accent)" }). The size is var(--fs-…), so it follows the phone size in tokens.css. */
