@@ -38,9 +38,9 @@ test("the exports every consumer relies on", async () => {
   }
   assert.equal(t.COLOR.bg, "#f4ecdc")
   assert.equal(t.C.onAccent, "#f4ecdc")
-  assert.equal(t.C.accent, "#1a3648")
+  assert.equal(t.C.accent, "#2a1f1a")
   assert.equal(t.C.accentHover, "#3d6986")
-  assert.equal(t.C.outline, "#1a3648")
+  assert.equal(t.C.outline, "#2a1f1a")
   assert.equal(t.C.outlineHover, "#3d6986")
   assert.equal(t.C.onAccentHover, "#f4ecdc")
   assert.equal(t.C.brand, "#ffcb40")

@@ -49,11 +49,11 @@
   --border-strong:var(--stone-500);
   --brand:var(--sun-300);
   --on-brand:var(--ink-900);
-  --accent:var(--carriage-900);
+  --accent:var(--ink-900);
   --on-accent:var(--linen-100);
   --accent-hover:var(--carriage-700);
   --on-accent-hover:var(--linen-100);
-  --outline:var(--carriage-900);
+  --outline:var(--ink-900);
   --outline-hover:var(--carriage-700);
   --link:var(--carriage-700);
   --focus:var(--carriage-700);
