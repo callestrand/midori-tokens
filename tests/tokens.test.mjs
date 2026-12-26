@@ -62,9 +62,9 @@ test("mail output: single-quoted stack, px line-height, capitals only where the 
   const { emailTy, FONT } = await import("../index.js")
   assert.ok(!FONT.email.includes('"'))
   const label = emailTy("label")
-  assert.match(label, /font-size:11px/)
+  assert.match(label, /font-size:12px/)
   assert.match(label, /text-transform:uppercase/)
-  assert.match(emailTy("body"), /line-height:19px/)
+  assert.match(emailTy("body"), /line-height:21px/)
   assert.doesNotMatch(emailTy("body"), /text-transform/)
   assert.throws(() => emailTy("nope"))
 })
@@ -87,20 +87,20 @@ test("the favicon set exists and the svg carries no script", async () => {
   for (const f of [FAVICON.ico, FAVICON.appleTouch, ...Object.values(FAVICON.png)]) assert.ok(read(f).length > 100, f)
 })
 
-test("text is 11px under 1440px, phone and computer alike, and 13px from 1440px; mail takes the same step", async () => {
+test("text is 12px under 1440px, phone and computer alike, and 14px from 1440px; mail takes the same step", async () => {
   const { TYPE, EMAIL_LARGE_CSS, emailTy } = await import("../index.js")
   const css = (await import("node:fs")).readFileSync(new URL("../tokens.css", import.meta.url), "utf8")
   for (const n of ["body", "label", "quote"]) {
-    assert.equal(TYPE[n].fontSize, "11px", n)
-    assert.equal(TYPE[n].fontSizeLarge, "13px", n)
+    assert.equal(TYPE[n].fontSize, "12px", n)
+    assert.equal(TYPE[n].fontSizeLarge, "14px", n)
     assert.equal(TYPE[n].fontSizeMobile, undefined, n)
   }
-  assert.match(css, /@media \(min-width:1440px\)\{:root\{[^}]*--fs-body:13px;/)
+  assert.match(css, /@media \(min-width:1440px\)\{:root\{[^}]*--fs-body:14px;/)
   const mobile = css.slice(css.indexOf("@media (max-width:1023px)"))
   assert.doesNotMatch(mobile.slice(0, mobile.indexOf("}}")), /--fs-(body|label|quote):/)
   assert.match(EMAIL_LARGE_CSS, /^@media only screen and \(min-width:1440px\)/)
-  assert.ok(emailTy("body").includes("font-size:11px") && emailTy("body").includes("line-height:19px"))
-  assert.ok(EMAIL_LARGE_CSS.includes('[style*="font-size:11px"]{font-size:13px!important}'))
+  assert.ok(emailTy("body").includes("font-size:12px") && emailTy("body").includes("line-height:21px"))
+  assert.ok(EMAIL_LARGE_CSS.includes('[style*="font-size:12px"]{font-size:14px!important}'))
   assert.ok(EMAIL_LARGE_CSS.includes('[style*="line-height:19px"]{line-height:23px!important}'))
 })
 

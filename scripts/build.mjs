@@ -67,7 +67,7 @@ export function generate() {
   }
   for (const [k, v] of Object.entries(MOTION)) add("motion-" + k, v)
   const rootBlock = `:root{\n${vars.join("\n")}\n}`
-  // Under the breakpoint (1024px since 2026-12-14: phones and tablets) the text styles that have a fontSizeMobile take it (none since 2026-12-17: text is 11px there and on a computer alike).
+  // Under the breakpoint (1024px since 2026-12-14: phones and tablets) the text styles that have a fontSizeMobile take it (none since 2026-12-17: text is the same size there and on a computer).
   const layoutPx = (name) => px(tk.layout.tokens.find(t => t.name === name).value)
   const BREAKPOINT = layoutPx("breakpoint"), LARGE = layoutPx("breakpoint-large")
   const mobile = Object.values(style).filter(s => s.fontSizeMobile).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeMobile};`)
