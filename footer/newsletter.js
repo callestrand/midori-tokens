@@ -3,8 +3,8 @@ import { useState } from "react"
 // The newsletter signup, the same on every surface: the website's two forms (its section and the footer), the fabric book and the client portal.
 // Vandelay's /api/newsletter/subscribe is double opt-in: a successful call leaves the address *pending* and mails it a confirmation
 // link, so success copy says "check your inbox", never "you're on the list". The request carries no credentials.
-const TIMEOUT_MS = 20_000 // a stalled connection says so, instead of "Sending..." for as long as the browser waits
-const GENERIC = "Something went wrong. Please try again."
+export const TIMEOUT_MS = 20_000 // a stalled connection says so, instead of "Sending..." for as long as the browser waits
+export const GENERIC = "Something went wrong. Please try again."
 
 // The first and last name are greeted by in every email the subscriber gets ("Dear Anna,").
 // Vandelay requires a first name and accepts a name part only if it passes cleanNamePart() in its

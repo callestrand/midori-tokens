@@ -24,7 +24,9 @@
 .sm-footer a{color:var(--linen-100)}
 .sm-footer a:hover{color:var(--sun-300)}
 /* The focus ring (peacock 700) would not show on ink 900: linen instead. */
-.sm-footer :focus-visible{outline:2px solid var(--linen-100);outline-offset:4px}
+/* The ring is linen on the dark ground, also where the page around it has a rule of its own drawing var(--focus). */
+.sm-footer{--focus:var(--linen-100)}
+.sm-footer :focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .sm-footer__grid{border-top:0;padding-top:32px}
 
 /* On a computer: the logo at the top left, the contact at the foot of the same column, the newsletter on the right over both rows.
