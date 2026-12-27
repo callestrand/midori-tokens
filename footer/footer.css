@@ -1,0 +1,89 @@
+/* The footer of every public surface: the website, the fabric book and the client portal (Footer.jsx). Import it after tokens.css and
+   bundle.css, whose .sm-footer it completes. */
+.sm-footer{--tw-under-offset:.045em;--tw-under-thick:.105em}
+.sm-footer a{text-decoration:underline;text-underline-offset:var(--tw-under-offset);text-decoration-thickness:var(--tw-under-thick);transition:color .3s ease}
+.sm-footer__hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Two columns as Questions on the website: the right one starts on column 7's left edge like every other section's, the
+   64px between them come out of the left one (2026-12-14); one column on a phone. */
+.sm-footer__grid.sm-footer__cols{grid-template-columns:minmax(0,1fr) minmax(0,calc(50% - var(--gutter) / 2));column-gap:64px;align-items:start}
+.sm-footer__cols>*{grid-column:auto;min-width:0}
+@media (max-width:1023px){.sm-footer__grid.sm-footer__cols{grid-template-columns:minmax(0,1fr)}}
+.sm-footer__contact{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--gutter);row-gap:var(--space-4\.5);align-content:start}
+
+/* A phone: one column, each value under its label (8px apart, 30px to the next label); tighter tracking so the address fits. */
+@media (max-width:1023px){
+  .sm-footer__contact{grid-column:1 / -1;grid-template-columns:minmax(0,1fr);row-gap:8px;letter-spacing:.06em}
+  .sm-footer__label{margin-top:22px}
+  .sm-footer__label--first{margin-top:0}
+  .sm-footer__contact a{display:block;padding:15px 0;margin:-15px 0;overflow-wrap:anywhere}
+}
+
+/* The footer is ink 900, with linen words, and no line across its top. */
+.sm-footer{background:var(--ink-900);color:var(--linen-100)}
+.sm-footer a{color:var(--linen-100)}
+.sm-footer a:hover{color:var(--sun-300)}
+/* The focus ring (peacock 700) would not show on ink 900: linen instead. */
+.sm-footer :focus-visible{outline:2px solid var(--linen-100);outline-offset:4px}
+.sm-footer__grid{border-top:0;padding-top:32px}
+
+/* On a computer: the logo at the top left, the contact at the foot of the same column, the newsletter on the right over both rows.
+   On a phone: the logo band, the newsletter, the contact, one under another (the order in Footer.jsx). */
+.sm-footer__grid.sm-footer__cols{row-gap:48px}
+@media (min-width:1024px){
+  .sm-footer__grid.sm-footer__cols{grid-template-rows:auto 1fr}
+  .sm-footer__cols>.sm-footer__logo{grid-column:1;grid-row:1}
+  .sm-footer__cols>.sm-footer__contact{grid-column:1;grid-row:2;align-self:end}
+  .sm-footer__cols>.sm-footer__news{grid-column:2;grid-row:1 / span 2}
+}
+
+/* The newsletter: text straight on the footer's ink. The fields are bare lines (at the foot of this file). */
+.sm-footer__col.sm-footer__news{gap:24px}
+.sm-footer__news .sm-footer__news-heading{margin:0;justify-content:flex-start;text-align:left;color:inherit}
+.sm-footer__news-words{margin:0;text-transform:none;letter-spacing:.02em}
+.sm-footer__col.sm-footer__news .sm-footer__news-words a{display:inline;padding:0;margin:0} /* a link the studio writes runs in the line */
+.sm-footer__news-foot{display:flex;flex-direction:column;gap:24px}
+.sm-footer__news-form{display:grid;grid-template-columns:minmax(0,1fr);gap:24px var(--gutter);align-items:end;margin:12px 0}
+.sm-footer .sm-footer__news-submit{justify-self:start;margin:12px 0 0;padding:0}
+
+/* On a computer the names side by side and SUBSCRIBE on the e-mail's line. */
+@media (min-width:1024px){
+  .sm-footer__news-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sm-footer .sm-footer__news-submit{margin:0;padding:4px 0}
+}
+
+/* The logo, 51px high. On a phone it is centred on a sun-yellow band (the brand colour) as high as the logo across the whole
+   width at the very top of the footer (out over the page margins); the footer's own top padding goes, and the newsletter starts
+   96px under the band. The same 96px part the newsletter, the contact and the copyright line (2026-12-27; 72, 48 and 72px before). */
+.sm-footer__logo{display:block;height:51px;width:auto;align-self:start}
+@media (max-width:1023px){
+  .sm-footer,.sm-footer__grid{padding-top:0}
+  .sm-footer__logo{display:block;box-sizing:content-box;width:100%;height:51px;max-width:none;object-fit:contain;background:var(--brand);
+    padding:0 var(--page-margin-mobile);margin:0 calc(-1 * var(--page-margin-mobile))}
+  .sm-footer__grid.sm-footer__cols{row-gap:96px}
+}
+
+/* The bottom line: copyright and the privacy link, in a row; stacked on a phone. */
+.sm-footer__legal{margin-top:72px;display:flex;flex-wrap:wrap;column-gap:48px;row-gap:16px}
+@media (max-width:1023px){
+  .sm-footer__legal{flex-direction:column;margin-top:96px}
+  .sm-footer__privacy{display:block;padding:15px 0;margin:-15px 0}
+}
+
+/* A field: its name in capitals on a bare line, what is typed in lower case, no faded placeholder and no ring (the cursor says it).
+   SUBSCRIBE is underlined capitals, no button. A phone: 44px to tap, and the line where it was. */
+.sm-footer__line{display:block;min-width:0}
+.sm-footer .sm-footer__line input{display:block;width:100%;box-sizing:border-box;margin:0;padding:4px 0;border:0;border-bottom:var(--hairline,1px) solid currentColor;border-radius:0;
+  background:transparent;color:inherit;font:400 var(--fs-body)/var(--lh-body) var(--font-mono);letter-spacing:.04em;outline:0}
+.sm-footer .sm-footer__line input::placeholder{color:inherit;opacity:1;letter-spacing:.16em;text-transform:uppercase}
+.sm-footer .sm-footer__line input:-webkit-autofill{transition:background-color 99999s!important;-webkit-text-fill-color:currentColor}
+.sm-footer .sm-footer__news-submit{display:inline-block;border:0;border-radius:0;background:none;cursor:pointer;color:inherit;font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:underline;text-underline-offset:var(--tw-under-offset);text-decoration-thickness:var(--tw-under-thick);text-decoration-skip-ink:none;transition:color .3s ease}
+.sm-footer .sm-footer__news-submit:hover{color:var(--sun-300)}
+.sm-footer .sm-footer__news-submit:disabled{cursor:default}
+@media (hover:none){.sm-footer .sm-footer__news-submit:hover{color:inherit}} /* a tap would leave it yellow */
+@media (max-width:1023px){
+  .sm-footer .sm-footer__line input{min-height:44px;padding:20px 0 4px;margin-top:-16px}
+  .sm-footer .sm-footer__news-submit{position:relative}
+  .sm-footer .sm-footer__news-submit::after{content:"";position:absolute;inset:-12px 0}
+}

@@ -7,6 +7,7 @@ client portal and PDFs). It began in Claude Design, which mirrors this repo.
 |---|---|---|
 | `tokens.json`, `bundle.css`, `handoff.json`, `fonts/` | The values and component classes | Yes (below) |
 | `brand-book.md` | The brand book, in Swedish | Yes |
+| `footer/` | The one footer of the website, the fabric book and the client portal: `Footer.jsx` (React, from the consumer), `footer.css`, `studio.js` (address, number, copyright, standard words), `newsletter.js` (the signup form and its rules), `links.js` | Yes |
 | `base.css` | Page defaults (body, links, selection, focus) | Yes |
 | `scripts/build.mjs` | Generates `tokens.css` and `index.js`; also holds what the design keeps only in prose (motion, which styles are capitals, the fluid `display` size, the mail font link) | Yes |
 | `tokens.css`, `index.js` | Generated. Committed, so a submodule consumer needs no build step | No: run the script |
