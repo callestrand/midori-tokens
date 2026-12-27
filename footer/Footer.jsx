@@ -3,7 +3,7 @@ import { pieces } from "./links.js"
 import { COPYRIGHT, footerText, INFO_EMAIL, PHONE, PHONE_HREF, PRIVACY_URL, WEBSITE_URL } from "./studio.js"
 
 // The footer of every public surface (owner 2026-12-27): the website, the fabric book and the client portal draw this one, so a change
-// here reaches all three (bump the submodule in the website and in Vandelay). Its look is footer.css.
+// here reaches all three (bump the submodule in the website and in Vandelay). Its look is footer.css, its fields and SUBSCRIBE parts/parts.css.
 //
 // `text(id)` answers with the studio's words (studio.js has the ids; footerText() reads them from website_texts()).
 // `subscribe(values)` sends the newsletter form (newsletter.js subscribeToNewsletter with the surface's name).
@@ -53,12 +53,12 @@ function Newsletter({ text, subscribe, words, anchor }) {
       {!sent && (
         <form className="sm-footer__news-form" onSubmit={onSubmit}>
           {NEWSLETTER_FIELDS.map((name) => (
-            <label key={name} className="sm-footer__line">
+            <label key={name} className="sm-line">
               <span className="sm-footer__hidden">{field(name).placeholder}</span>
               <input {...field(name)} />
             </label>
           ))}
-          <button type="submit" className="sm-footer__news-submit" disabled={loading}>{loading ? "Submitting..." : "Subscribe"}</button>
+          <button type="submit" className="sm-cta sm-footer__news-submit" disabled={loading}>{loading ? "Submitting..." : "Subscribe"}</button>
         </form>
       )}
       {/* There from the start, so a screen reader reads what it comes to say. */}

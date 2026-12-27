@@ -5,11 +5,11 @@ import { footerText, FOOTER_TEXTS } from "../footer/studio.js"
 import { pieces } from "../footer/links.js"
 
 const read = f => readFileSync(new URL("../" + f, import.meta.url), "utf8")
-const css = read("footer/footer.css")
+const css = read("footer/footer.css"), parts = read("parts/parts.css")
 
 test("footer.css has no raw hex, and every variable it reads is defined", () => {
   assert.deepEqual(css.match(/#[0-9a-fA-F]{3,8}\b/g) || [], [])
-  const defined = new Set([...(read("tokens.css") + css).matchAll(/(--[A-Za-z0-9_\\.-]+)\s*:/g)].map(m => m[1].replace(/\\/g, "")))
+  const defined = new Set([...(read("tokens.css") + parts + css).matchAll(/(--[A-Za-z0-9_\\.-]+)\s*:/g)].map(m => m[1].replace(/\\/g, "")))
   const used = [...css.matchAll(/var\((--[A-Za-z0-9_\\.-]+)(,?)/g)].filter(m => !m[2]).map(m => m[1].replace(/\\/g, ""))
   assert.ok(used.length > 15)
   assert.deepEqual([...new Set(used)].filter(n => !defined.has(n)), [])
@@ -19,6 +19,13 @@ test("the footer is yellow only behind the logo, and on words under the pointer"
   const yellow = css.split("\n").filter(l => /--brand|--sun-/.test(l.replace(/:hover\{color:var\(--sun-300\)\}/, "")))
   assert.equal(yellow.length, 1)
   assert.match(yellow[0], /\.sm-footer__logo\{/)
+})
+
+test("the fields and SUBSCRIBE are the system's, not the footer's own", () => {
+  const jsx = read("footer/Footer.jsx")
+  assert.match(jsx, /<label key=\{name\} className="sm-line">/)
+  assert.match(jsx, /className="sm-cta sm-footer__news-submit"/)
+  assert.doesNotMatch(css, /border-bottom|text-transform:uppercase|::placeholder/)
 })
 
 test("every class the footer draws has a rule", () => {

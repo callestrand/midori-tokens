@@ -1,0 +1,127 @@
+/* The parts every public surface is built of (owner 2026-12-27): links and calls to action, form fields, the standard section and the menu, for the
+   website, the fabric book and the client portal. Import it after tokens.css and bundle.css, before the surface's own CSS and footer.css, which
+   uses the field and the call to action. What a surface needs beside these (where its menu lies, how it moves) is in its own CSS. */
+
+/* Underlines as a typewriter made them: the font's own underscore (Martian Mono's "_": its top .045em under the baseline, .105em thick,
+   measured), as heavy as the letters, running straight through the tails of g, j, p, q and y. Every underline reads these two. */
+:root{--tw-under-offset:.045em;--tw-under-thick:.105em}
+
+/* ---- Calls to action ---- */
+/* No buttons (2026-12-12): every call to action, a link or a <button>, is underlined capitals in the colour of the text around it, the same
+   label type as the eyebrows. One that cannot be used now has no underline. Not the system's .sm-btn. */
+.sm-cta{display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer;color:inherit;text-align:inherit;font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:underline;text-underline-offset:var(--tw-under-offset);text-decoration-thickness:var(--tw-under-thick);text-decoration-skip-ink:none;transition:color .3s ease}
+.sm-cta:is(:disabled,[aria-disabled="true"]){cursor:default;text-decoration:none} /* no faded text (2026-12-12) */
+.sm-cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media (hover:hover){.sm-cta:not(:disabled,[aria-disabled="true"]):hover{color:var(--sun-300)}} /* not on a touch screen: a tap would leave it yellow */
+/* 44px to tap, nothing moves. */
+@media (max-width:1023px),(pointer:coarse){.sm-cta{position:relative}.sm-cta::after{content:"";position:absolute;inset:-12px 0}}
+
+/* ---- Form fields ---- */
+.sm-form{display:flex;flex-direction:column;gap:32px;margin:0}
+.sm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px} /* two side by side, one on a phone */
+@media (max-width:1023px){.sm-pair{grid-template-columns:minmax(0,1fr)}}
+/* A field (a <label>): its name in capitals on a bare line, what is typed in lower case, no faded placeholder and no ring (the cursor says it, and in
+   a .sm-form the line, twice as thick). A phone: 44px to tap, and the line where it was.
+     .sm-line           the name is the placeholder (the newsletter, Request appointment)
+     .sm-line--named    the name stands over the line: a form that comes filled in (the portal) */
+.sm-line{display:block;min-width:0}
+.sm-line :is(input,textarea,select){display:block;width:100%;box-sizing:border-box;margin:0;padding:4px 0;border:0;border-bottom:var(--hairline,1px) solid currentColor;border-radius:0;
+  background:transparent;color:inherit;font:400 var(--fs-body)/var(--lh-body) var(--font-mono);letter-spacing:.04em;text-transform:none;outline:0}
+.sm-line :is(input,textarea,select):focus{outline:0}
+.sm-form .sm-line :is(input,textarea,select):focus{border-bottom-width:2px;padding-bottom:3px}
+.sm-line ::placeholder{color:inherit;opacity:1}
+.sm-line:not(.sm-line--named) ::placeholder{letter-spacing:.16em;text-transform:uppercase}
+.sm-line input:-webkit-autofill{transition:background-color 99999s!important;-webkit-text-fill-color:currentColor} /* the browser's own colour never comes, "reduce motion" or not */
+@media (max-width:1023px){.sm-line:not(.sm-line--named) input{min-height:44px;padding:20px 0 4px;margin-top:-16px}}
+.sm-line--named{font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+.sm-line--named :is(input,textarea,select){min-height:44px;padding:8px 0}
+.sm-line.sm-line--named :is(input,textarea,select):focus{border-bottom-width:2px;padding-bottom:7px}
+/* A typed box, [ ] and [x]: the sign (aria-hidden) and its words, in a <label> over a real checkbox or in a switch. */
+.sm-typed{position:relative;display:inline-flex;gap:1ch;margin:0;padding:4px 0;border:0;background:none;cursor:pointer;color:inherit;text-align:left;
+  font:400 var(--fs-body)/var(--lh-body) var(--font-mono);letter-spacing:.02em;text-transform:none;white-space:pre-wrap}
+.sm-typed>[aria-hidden]{flex:none;white-space:pre} /* the box is one sign, also beside a text of two lines */
+.sm-typed:is(:focus-visible,:has(:focus-visible)){outline:2px solid currentColor;outline-offset:4px}
+@media (max-width:1023px){.sm-typed{padding:13px 0}}
+
+/* ---- Titles ---- */
+/* A page's title: capitals spaced out as a typewriter marks one (title.js, with the plain words in aria-label). */
+.sm-title{margin:0;font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.02em;text-transform:uppercase;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---- The standard section ---- */
+/* In any 12-column grid (.sm-section, or a grid of its own with the page's gutter), two blocks side by side, no max widths: the heading block
+   (.sm-std__head: the heading, centred, and any body text under it, set left; a heading with no text under it is set left too) and the
+   content (.sm-std__body: text, a photo or a form).
+     standard                     heading 2-5, content 7-11      (heading on the left, narrow)
+     .sm-std--wide                heading 2-6, content 8-11      (heading on the left, wide)
+     .sm-std--right               content 2-6, heading 8-11      (heading on the right, narrow)
+     .sm-std--right.sm-std--wide  content 2-5, heading 7-11      (heading on the right, wide)
+     .sm-std--sticky              the narrow block stays put 40px under the menu bar (--nav-height) while the other scrolls by
+   On a phone both blocks are the whole width, one under the other in the order they come in the page. */
+@media (min-width:1024px){
+  .sm-std{align-items:start}
+  .sm-std>.sm-std__head,.sm-std>.sm-std__body{grid-row:1}
+  .sm-std>.sm-std__head{grid-column:2 / span 4}
+  .sm-std>.sm-std__body{grid-column:7 / span 5}
+  .sm-std--wide>.sm-std__head{grid-column:2 / span 5}
+  .sm-std--wide>.sm-std__body{grid-column:8 / span 4}
+  .sm-std--right>.sm-std__head{grid-column:8 / span 4}
+  .sm-std--right>.sm-std__body{grid-column:2 / span 5}
+  .sm-std--right.sm-std--wide>.sm-std__head{grid-column:7 / span 5}
+  .sm-std--right.sm-std--wide>.sm-std__body{grid-column:2 / span 4}
+  .sm-std--sticky:not(.sm-std--wide)>.sm-std__head,
+  .sm-std--sticky.sm-std--wide>.sm-std__body{position:sticky;top:calc(var(--nav-height) + 40px)}
+}
+.sm-std__head{display:flex;flex-direction:column;gap:24px}
+.sm-std__head>.sm-eyebrow{margin:0 0 24px;justify-content:center;text-align:center}
+@media (min-width:1024px){.sm-std__head>.sm-eyebrow:only-child{margin:0;justify-content:flex-start;text-align:left}} /* alone in its block (no text under it): set left on a computer, centred on a phone (2026-12-12) */
+.sm-std__head>p{margin:0}
+@media (max-width:1023px){.sm-std>.sm-std__head,.sm-std>.sm-std__body{grid-column:1 / -1}}
+/* Photos in the standard section run out to the window's edge (2026-12-14); everything else (text, forms, links) keeps to the
+   rules above. A photo is a direct child of either block: an img, a picture, a figure or anything marked .sm-std__media; a
+   picture that is not a photo (Calle's signature in Orders) is marked .sm-std__graphic and left alone. On a computer
+   it reaches past the outer column (1 or 12), its gutter and the page margin to the edge on its own side: a block that starts in
+   column 2 out to the left, one that ends in column 11 out to the right. It keeps its own proportions (aspect-ratio or height:auto),
+   so it grows taller with it. On a phone it runs from edge to edge. No round corners at the edge. */
+:root{--std-col:calc((100vw - 2 * var(--page-margin) - 11 * var(--gutter)) / 12);--std-bleed:calc(var(--std-col) + var(--gutter) + var(--page-margin))}
+/* The same for a photo in any other 12-column section (a story's cover): .sm-bleed-left on a photo whose columns start at 2, out to the
+   left edge; .sm-bleed-right on one that ends at 11, out to the right edge. On a phone both run from edge to edge. */
+@media (min-width:1024px){
+  .sm-bleed-left{box-sizing:border-box;width:calc(100% + var(--std-bleed));max-width:none;margin-left:calc(-1 * var(--std-bleed))}
+  .sm-bleed-right{box-sizing:border-box;width:calc(100% + var(--std-bleed));max-width:none;margin-right:calc(-1 * var(--std-bleed))}
+}
+@media (max-width:1023px){
+  .sm-bleed-left,.sm-bleed-right{box-sizing:border-box;width:calc(100% + 2 * var(--page-margin-mobile));max-width:none;margin-left:calc(-1 * var(--page-margin-mobile));margin-right:calc(-1 * var(--page-margin-mobile))}
+}
+.sm-std>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
+.sm-std>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){display:block;box-sizing:border-box;max-width:none;border-radius:0}
+@media (min-width:1024px){
+  /* left-hand blocks: the heading of the standard and the wide one, the content of the right-hand ones */
+  .sm-std:not(.sm-std--right)>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
+  .sm-std.sm-std--right>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + var(--std-bleed));margin-left:calc(-1 * var(--std-bleed))}
+  /* right-hand blocks: the content of the standard and the wide one, the heading of the right-hand ones */
+  .sm-std:not(.sm-std--right)>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
+  .sm-std.sm-std--right>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + var(--std-bleed));margin-right:calc(-1 * var(--std-bleed))}
+}
+@media (max-width:1023px){
+  .sm-std>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
+  .sm-std>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + 2 * var(--page-margin-mobile));margin-left:calc(-1 * var(--page-margin-mobile));margin-right:calc(-1 * var(--page-margin-mobile))}
+}
+
+/* ---- The menu ---- */
+/* From 1024px a bar of links across the top (.sm-bar); under it a hamburger in the corner (.sm-menubutton) that opens a panel of the same links over
+   the whole window (.sm-panel). No logo and no button in the bar. Where each lies and how it moves is the surface's. */
+.sm-bar{height:var(--nav-height);display:flex;align-items:center;justify-content:center;gap:clamp(12px,calc(6vw - 32px),48px)}
+/* A link in either: capitals, the page you are on underlined; the pointer only changes the colour. Large in the panel. */
+.sm-menulink{padding:6px 0;border:0;background:none;cursor:pointer;font:400 var(--fs-label)/var(--lh-label) var(--font-mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--text);text-decoration:none;transition:color .3s ease}
+.sm-menulink:is([aria-current="page"],:focus-visible){text-decoration:underline;text-underline-offset:var(--tw-under-offset);text-decoration-thickness:var(--tw-under-thick)}
+@media (hover:hover){.sm-menulink:hover{color:var(--sun-300)}}
+.sm-menulink--large{font-size:var(--fs-menu);min-height:44px;display:inline-flex;align-items:center}
+/* Three rows of "___" in the typewriter font, drawn tight (letter-spacing closes the gaps between the underscores), 6px apart; two crossed
+   lines when it closes. */
+.sm-menubutton{position:fixed;top:16px;right:16px;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.sm-menubutton span{display:block;height:6px;font:400 12px/6px var(--font-mono);letter-spacing:-.13em;margin-right:-.13em;white-space:pre;transform:translateY(-3px)}
+.sm-menubutton--close span{width:20px;height:1px;margin:0;background:currentColor}
+.sm-menubutton--close span:first-child{transform:rotate(45deg) translateY(.5px)}
+.sm-menubutton--close span:last-child{transform:rotate(-45deg) translateY(-.5px)}
+.sm-panel{position:fixed;inset:0;box-sizing:border-box;padding:104px var(--page-margin-mobile) 32px;background:var(--linen-100);color:var(--text);display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:56px;overflow-y:auto;text-align:center}
