@@ -72,6 +72,10 @@ export function generate() {
   const BREAKPOINT = layoutPx("breakpoint"), LARGE = layoutPx("breakpoint-large")
   const mobile = Object.values(style).filter(s => s.fontSizeMobile).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeMobile};`)
   const mobileBlock = mobile.length ? `@media (max-width:${BREAKPOINT - 1}px){:root{\n${mobile.join("\n")}\n}}` : ""
+  // A computer (from the breakpoint): the text styles that have a fontSizeDesktop take it (2026-12-27: 11px, 1px under the phone's 12px).
+  // Mail and cssVariables keep the base size.
+  const desktop = Object.values(style).filter(s => s.fontSizeDesktop).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeDesktop};`)
+  const desktopBlock = desktop.length ? `@media (min-width:${BREAKPOINT}px){:root{\n${desktop.join("\n")}\n}}` : ""
   // Large screens (from breakpoint-large, 1440px since 2026-12-17; 1920px before): every layout token with a "-large" twin takes it
   // (gutter, page margin, menu height), and every text style its fontSizeLarge, so the page reads as a larger copy of itself.
   const largeLayout = tk.layout.tokens.filter(t => t.name.endsWith("-large") && t.name !== "breakpoint-large")
@@ -81,7 +85,7 @@ export function generate() {
 
   const font = tk.type.fonts[0]
   const fontFace = `@font-face{font-family:${JSON.stringify(font.family)};src:url("./${font.file}") format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap}`
-  const tokensCss = `/* ${tk.name} — generated from tokens.json by scripts/build.mjs. Do not edit. */\n${fontFace}\n${rootBlock}\n${mobileBlock}\n${largeBlock}\n`
+  const tokensCss = `/* ${tk.name} — generated from tokens.json by scripts/build.mjs. Do not edit. */\n${fontFace}\n${rootBlock}\n${mobileBlock}\n${desktopBlock}\n${largeBlock}\n`
 
   const cColors = Object.fromEntries(Object.entries(colors).map(([k, v]) => [camel(k), v]))
   const spaceByStep = Object.fromEntries(tk.spacing.tokens.map(t => [t.name.replace(/^space-/, ""), t.value]))
@@ -92,7 +96,7 @@ export function generate() {
   const typeEmail = {}
   for (const [name, s] of Object.entries(style)) {
     const base = { fontSize: s.fontSize, lineHeight: s.lineHeight, fontWeight: s.fontWeight, letterSpacing: s.letterSpacing || "0", uppercase: UPPERCASE.has(name) }
-    type[name] = { ...base, fontSize: FLUID[name] || s.fontSize, ...(s.fontSizeMobile && { fontSizeMobile: s.fontSizeMobile }), ...(s.fontSizeLarge && { fontSizeLarge: s.fontSizeLarge }) }
+    type[name] = { ...base, fontSize: FLUID[name] || s.fontSize, ...(s.fontSizeMobile && { fontSizeMobile: s.fontSizeMobile }), ...(s.fontSizeDesktop && { fontSizeDesktop: s.fontSizeDesktop }), ...(s.fontSizeLarge && { fontSizeLarge: s.fontSizeLarge }) }
     // Mail clients want fixed px sizes and a px line-height.
     typeEmail[name] = { ...base, lineHeight: `${Math.round(px(s.fontSize) * Number(s.lineHeight))}px` }
   }

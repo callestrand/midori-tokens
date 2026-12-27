@@ -145,6 +145,12 @@
 @media (max-width:1023px){:root{
   --fs-menu:14px;
 }}
+@media (min-width:1024px){:root{
+  --fs-body:11px;
+  --fs-label:11px;
+  --fs-quote:11px;
+  --fs-index:10px;
+}}
 @media (min-width:1440px){:root{
   --gutter:24px;
   --page-margin:64px;
@@ -152,8 +158,8 @@
   --section-top:168px;
   --section-bottom:192px;
   --fs-display:clamp(56px, 9vw, 150px);
-  --fs-body:14px;
-  --fs-label:14px;
-  --fs-quote:14px;
-  --fs-index:13px;
+  --fs-body:13px;
+  --fs-label:13px;
+  --fs-quote:13px;
+  --fs-index:12px;
 }}

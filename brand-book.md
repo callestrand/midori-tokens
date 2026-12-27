@@ -7,7 +7,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 ## Principer
 
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
-- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är 12px VERSALER med 0.16em spärrning, och längre löptext är 12px med normala gemener. All text är 12px under 1440px, på mobil som på dator, och 14px på stora skärmar (från 1440px; 1px större sedan 2026-12-26). Mejl och nyhetsbrev följer samma storlekar. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
+- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är VERSALER med 0.16em spärrning, och längre löptext är i samma storlek med normala gemener. All text är 12px på mobil och surfplatta, 11px på dator (från 1024px) och 13px på stora skärmar (från 1440px; 2026-12-27). Mejl och nyhetsbrev är 12px, från 1440px 13px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
 - **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px, också på mobil, där bildtexter har en yttre marginal på 12px.
@@ -19,10 +19,10 @@ Typsnitt: **Martian Mono** (Google Fonts, OFL), variabel vikt 100–800. Filen l
 | Stil | Storlek / rad / spärrning | Används till |
 |---|---|---|
 | `display` | 128px / 1 / 0.02em (clamp 56–128px, `9vw`) | Stora tal, till exempel klockan i Stockholm och Bangkok |
-| `body` | 12px (från 1440px 14px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
-| `label` | 12px (från 1440px 14px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
-| `quote` | 12px (från 1440px 14px) / 1.75 / 0.16em | Citat och luftiga stycken |
-| `index` | 11px (från 1440px 13px) / 1.75 / 0 | Siffror i tidslinjer och arkiv |
+| `body` | 12px (från 1024px 11px, från 1440px 13px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
+| `label` | 12px (från 1024px 11px, från 1440px 13px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
+| `quote` | 12px (från 1024px 11px, från 1440px 13px) / 1.75 / 0.16em | Citat och luftiga stycken |
+| `index` | 11px (från 1024px 10px, från 1440px 12px) / 1.75 / 0 | Siffror i tidslinjer och arkiv |
 | `menu` | clamp 16–24px (mobil 14px) / 1.75 / 0.16em | Länkarna i den öppnade menypanelen. Versaler |
 
 Regler som tokens inte kan uttrycka:
@@ -76,8 +76,8 @@ Hemsidans sektioner följer en av dessa typer (desktop, kolumnerna räknade 1–
 6. **Fotorutnät:** fyra kolumner från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; texterna i det står kvar på sidmarginalen. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
 7. **Två spalter över hela rutnätet:** två spalter, 64px emellan, där mellanrummet tas från den vänstra: den högra börjar på kolumn 7:s vänsterkant som i alla andra sektioner, den vänstra slutar 64px före (2026-12-14; två lika breda halvor tidigare); en spalt på mobil. Questions.
 
-   **Sidfoten** (2026-12-14) har samma två spalter som Questions, den högra från kolumn 7:s vänsterkant, på `ink-900` med text i `linen-100`. På datorn står nyhetsbrevet först (2026-12-24), som ett svarskort i `linen-100` med text i `ink-900` över hela rutnätet (kolumn 1–12), med en lodrät linje i mitten som på ett vykort. Vänster halva: rubriken NEWSLETTER centrerad, "Sign up to our newsletter and we will be in touch when we have something worth sharing." och längst ned samtyckestexten. Höger halva: ett frimärke uppe till höger (72px, `carriage-800` med SM i `linen-100`), förnamn, efternamn och e-post under varandra, 24px emellan, och SUBSCRIBE under dem. Fälten är som i nyhetsbrevssektionen: nakna linjer i kortets färg med en linje i `ink-900` under, fältnamnet i versaler som platshållare. Under kortet står den primära logotypen (51px hög) ensam på en rad, och 48px (`heading-gap`) under den om-texten till vänster och e-post och telefon till höger (etikett och värde på samma rad, ingen rubrik). På mobil: överst ett solgult band (`accent`) kant i kant med logotypen centrerad, sedan om-texten 48px under, nyhetsbrevets kort i en spalt, lika brett som texten och utan linjen (rubrik, text, samtyckestext, fält, SUBSCRIBE), med frimärket (56px) i kortets övre högra hörn, 12px in, och rubriken 24px under det, och sist kontakten.
-8. **Nyhetsbrevet, tre linjer:** en egen sektion på startsidan över Questions, i `carriage-800` med text, linjer och Subscribe i `linen-100` (tillbaka 2026-12-14, efter en kort tid som lightbox). Rubriken och texten centrerade i kolumn 4–9, texten 48px (`heading-gap`) under rubriken. Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad. Länken i öppningsbrevet (`#newsletter`) går hit. Sidfoten har också formuläret (punkt 7, smal variant).
+   **Sidfoten** (2026-12-27) står på `ink-900` med text i `linen-100`, i samma två spalter som Questions: den högra börjar vid kolumn 7:s vänsterkant. Till vänster den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad) längst ned, i höjd med högerspaltens fot. Till höger nyhetsbrevet som ren text på samma mörka botten, utan kort eller fält: rubriken NEWSLETTER vänsterställd, texten, förnamn och efternamn sida vid sida, e-posten under med SUBSCRIBE på samma rad, och samtyckestexten sist. Fälten är nakna linjer med fältnamnet i versaler som platshållare. Ingen om-text. På mobil en spalt.
+8. **Nyhetsbrevet, tre linjer:** en egen sektion på startsidan och på About us (där över Questions), i `carriage-800` med text, linjer och Subscribe i `linen-100` (tillbaka 2026-12-14, efter en kort tid som lightbox). Rubriken och texten centrerade i kolumn 4–9, texten 48px (`heading-gap`) under rubriken. Under dem, i kolumn 2–11, förnamn, efternamn och e-post som tre nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler) och Subscribe på samma rad; e-posten dubbelt så bred som namnen. Samtyckestexten centrerad i 4–9 under. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad. Länken i öppningsbrevet (`#newsletter`) går hit. Sidfoten har också formuläret, som ren text (punkt 7).
    **Gotland-öppningen** (startsidan och Off Season, 2026-12-14): från underrubriken "The Gotland Capsule Collection 2026" till texten under 120px på datorn, lika på båda sidorna.
 
 **Lightbox** (2026-12-14): sajtens enda lightbox, för alla foton som öppnas stort.
@@ -111,7 +111,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under den gäller mobilreglerna, för mobil och surfplatta (en stående iPad får mobilläget, en liggande datorläget). Reglerna gäller sedan 2026-12-13.
 
-- **Text:** all text är 12px, samma storlek som på datorn (11px före 2026-12-26), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
+- **Text:** all text är 12px, 1px större än på datorn (2026-12-27), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
 - **Två marginaler:**
   - 40px (`page-margin-mobile`) för all text utom bildtexter: stycken, rubriker, formulärfält och Subscribe, listor (de fem, Questions), menyn och sidfoten; och för foton som har marginal (gruppfotot på Off Season, Gotland-fotot på startsidan).
   - 12px (`edge-mobile`) för bildtexter.
@@ -129,7 +129,7 @@ Reglerna ligger i `components/bundle.css`. Media queries kan inte läsa variable
 
 Från 1440px (`breakpoint-large`; 1440px 2026-12-14 till 2026-12-17) blir sidan en större kopia av sig själv, så att raderna inte blir glesa på en bred skärm:
 
-- **Text:** 14px (`fontSizeLarge` i `body`, `label` och `quote`; 13px före 2026-12-26), `index` 13px, `display` upp till 150px. Mejl tar samma steg genom `EMAIL_LARGE_CSS` i mejlets `<style>` (en mejlklient som stryker den, till exempel Gmail, visar 12px).
+- **Text:** 13px (`fontSizeLarge` i `body`, `label` och `quote`; 14px en dag, 2026-12-26), `index` 12px, `display` upp till 150px. Mejl tar samma steg genom `EMAIL_LARGE_CSS` i mejlets `<style>` (en mejlklient som stryker den, till exempel Gmail, visar 12px).
 - **Sidmarginal** 64px (`page-margin-large`), **kolumngap** 24px (`gutter-large`), **menyhöjd** 56px (`nav-height-large`).
 - Inget annat ändras: samma rutnät, samma sektioner. Det finns ingen maxbredd.
 

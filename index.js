@@ -315,7 +315,8 @@ export const TYPE = {
     "fontWeight": 400,
     "letterSpacing": "0.02em",
     "uppercase": false,
-    "fontSizeLarge": "14px"
+    "fontSizeDesktop": "11px",
+    "fontSizeLarge": "13px"
   },
   "label": {
     "fontSize": "12px",
@@ -323,7 +324,8 @@ export const TYPE = {
     "fontWeight": 400,
     "letterSpacing": "0.16em",
     "uppercase": true,
-    "fontSizeLarge": "14px"
+    "fontSizeDesktop": "11px",
+    "fontSizeLarge": "13px"
   },
   "quote": {
     "fontSize": "12px",
@@ -331,7 +333,8 @@ export const TYPE = {
     "fontWeight": 400,
     "letterSpacing": "0.16em",
     "uppercase": true,
-    "fontSizeLarge": "14px"
+    "fontSizeDesktop": "11px",
+    "fontSizeLarge": "13px"
   },
   "index": {
     "fontSize": "11px",
@@ -339,7 +342,8 @@ export const TYPE = {
     "fontWeight": 400,
     "letterSpacing": "0",
     "uppercase": true,
-    "fontSizeLarge": "13px"
+    "fontSizeDesktop": "10px",
+    "fontSizeLarge": "12px"
   },
   "menu": {
     "fontSize": "clamp(16px, 2.4vw, 24px)",
@@ -396,7 +400,7 @@ export const EMAIL_TYPE = {
   }
 }
 /** Put in a mail's <style>: from 1440px every text style takes its large size, as tokens.css does on the web. */
-export const EMAIL_LARGE_CSS = "@media only screen and (min-width:1440px){[style*=\"font-size:12px\"]{font-size:14px!important}[style*=\"font-size:12px\"][style*=\"line-height:21px\"]{line-height:25px!important}[style*=\"font-size:11px\"]{font-size:13px!important}[style*=\"font-size:11px\"][style*=\"line-height:19px\"]{line-height:23px!important}}"
+export const EMAIL_LARGE_CSS = "@media only screen and (min-width:1440px){[style*=\"font-size:12px\"]{font-size:13px!important}[style*=\"font-size:12px\"][style*=\"line-height:21px\"]{line-height:23px!important}[style*=\"font-size:11px\"]{font-size:12px!important}[style*=\"font-size:11px\"][style*=\"line-height:19px\"]{line-height:21px!important}}"
 
 /** A React style object for a text style: ty("label", { color: "var(--accent)" }). The size is var(--fs-…), so it follows the phone size in tokens.css. */
 export function ty(name, extra = {}) {

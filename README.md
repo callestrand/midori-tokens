@@ -44,7 +44,7 @@ is kept the same as this repo. Nothing does that by itself: it is part of every 
    Read the artifact first: **if something was changed there since the last sync, bring it into this repo before publishing**,
    so neither side overwrites the other.
 
-Last synced: 2026-12-24, Claude Design version 1798107275-b8f0.
+Last synced: 2026-12-27, Claude Design version 1798357370-1722.
 
 ## Palette v3 (2026-12-10): moving a consumer
 
