@@ -42,6 +42,7 @@
 /* The newsletter: text straight on the footer's ink. */
 .sm-footer__col.sm-footer__news{gap:24px}
 .sm-footer__news .sm-footer__news-heading{margin:0;justify-content:flex-start;text-align:left;color:inherit}
+@media (max-width:1023px){.sm-footer__news .sm-footer__news-heading{justify-content:center;text-align:center}} /* a phone: centred, as every heading (2026-12-28) */
 .sm-footer__news-words{margin:0;text-transform:none;letter-spacing:.02em}
 .sm-footer__col.sm-footer__news .sm-footer__news-words a{display:inline;padding:0;margin:0} /* a link the studio writes runs in the line */
 .sm-footer__news-foot{display:flex;flex-direction:column;gap:24px}

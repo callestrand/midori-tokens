@@ -82,12 +82,14 @@ export function measureDesign({ colours, logo, skip }) {
  * middle, 4-9, never in 1 or 12; a text set left starts on column 2 or 7; a form's fields count as text; a photo starts or ends at the
  * window's edge, in the middle or in columns 3 and 10; a caption keeps to its photo. Measured where the words stand, not their boxes.
  * For a page on the 12-column grid with the page's margins. Self-contained, as measureDesign.
+ * Under 1024px the phone's rules (2026-12-28, brand-book.md "Mobil"): text over all four columns, headings centred and the rest set left; a photo
+ * from edge to edge, two across, or as wide as the text; never one alone in a half; a caption 12px in from its photo's left edge.
  * `graphics`: pictures that are not photos. `strip`: words on a graphic, held to 2-11 only. `skip`: what stands outside the grid (the menu).
- * @param {{ graphics?: string, strip?: string, skip?: string }} options @returns {string[]} */
-export function measureColumns({ graphics, strip, skip }) {
+ * `titles`: lines that belong to a page's title and are centred with it on a phone.
+ * @param {{ graphics?: string, strip?: string, skip?: string, titles?: string }} options @returns {string[]} */
+export function measureColumns({ graphics, strip, skip, titles }) {
   const wrong = new Set()
   const wide = document.documentElement.clientWidth
-  if (wide < 1024) return []
   const root = getComputedStyle(document.documentElement)
   const margin = parseFloat(root.getPropertyValue("--page-margin")), gutter = parseFloat(root.getPropertyValue("--gutter"))
   const step = (wide - 2 * margin + gutter) / 12
@@ -114,6 +116,35 @@ export function measureColumns({ graphics, strip, skip }) {
     for (const r of range.getClientRects()) if (r.width > 1) reach(e.closest("figcaption, p, h1, h2, h3, li, summary, legend") || e.closest("label, a, button") || e, r)
   }
   for (const e of document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=hidden]), textarea, select")) if (!out(e)) reach(e, e.getBoundingClientRect())
+
+  if (wide < 1024) {
+    const m = parseFloat(root.getPropertyValue("--page-margin-mobile")), edge = parseFloat(root.getPropertyValue("--edge-mobile")), half = wide / 2
+    const px = (/** @type {{ left: number, right: number }} */ r) => `${Math.round(r.left)}px from the left, ${Math.round(wide - r.right)}px from the right`
+    const beside = (/** @type {Element} */ e, /** @type {Element} */ o) => { const a = e.getBoundingClientRect(), b = o.getBoundingClientRect(); return b.top < a.bottom - 1 && b.bottom > a.top + 1 }
+    for (const [e, r] of blocks) {
+      const figure = e.closest("figure")
+      if (e.closest("figcaption") && figure) {
+        const f = figure.getBoundingClientRect()
+        if (!near(r.left, f.left + edge) || r.right > f.right + 1.5) wrong.add(`a caption not ${edge}px in from its photo: ${name(e)}`)
+        continue
+      }
+      if (r.left < m - 1.5 || r.right > wide - m + 1.5) { wrong.add(`text outside the margins, ${px(r)}: ${name(e)}`); continue }
+      if (strip && e.closest(strip)) continue
+      if (e.matches("h1, h2, h3") || (titles && e.closest(titles))) {
+        if (Math.abs(r.left - (wide - r.right)) > 4) wrong.add(`a heading not centred, ${px(r)}: ${name(e)}`)
+      } else if (/^(center|right|end)$/.test(getComputedStyle(e).textAlign) && e.tagName !== "BUTTON") wrong.add(`text not set left: ${name(e)}`)
+      else if (!near(r.left, m) && ![...blocks].some(([o, b]) => o !== e && b.right <= r.left && beside(e, o))) wrong.add(`text that does not start on the margin, ${px(r)}: ${name(e)}`)
+    }
+    const photos = [...document.querySelectorAll("img, video")].filter((e) => !out(e) && !(graphics && e.closest(graphics)) && e.getBoundingClientRect().width > 1)
+    for (const e of photos) {
+      const r = e.getBoundingClientRect(), left = r.left <= 1.5, right = r.right >= wide - 1.5
+      if ((left && right) || (near(r.left, m) && near(r.right, wide - m))) continue
+      if ((left && r.right <= half && r.right > half - 12) || (right && r.left >= half && r.left < half + 12)) {
+        if (!photos.some((o) => o !== e && beside(e, o))) wrong.add(`a photo alone in one half: ${name(e)}`)
+      } else wrong.add(`a photo ${px(r)}: ${name(e)}`)
+    }
+    return [...wrong]
+  }
 
   /** Where the words set left in each half of a section start. @type {Map<Element | null, { left?: [number, Element], right?: [number, Element] }>} */
   const starts = new Map()

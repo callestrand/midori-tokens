@@ -61,9 +61,9 @@ Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd,
 5. En bild börjar eller slutar alltid vid fönstrets kant, i sidans mitt eller i kolumn 3 och 10.
 6. En bildtext följer sin bilds kolumner.
 
-Ett formulär räknas som text. Den gula remsan och logotypen är grafik och följer inte textreglerna, men orden i heroremsan står i kolumn 2–11. En text som står ensam i en halva, utan något bredvid sig, följer regel 3 eller 4 efter den sida den står på. Mobilen får egna regler senare; tills dess tar alla block full bredd, ett under ett annat i den ordning de står.
+Ett formulär räknas som text. Den gula remsan och logotypen är grafik och följer inte textreglerna, men orden i heroremsan står i kolumn 2–11. En text som står ensam i en halva, utan något bredvid sig, följer regel 3 eller 4 efter den sida den står på. Mobilen har egna regler (se Mobil).
 
-Ingen text har maxbredd: den tar sin bredd från kolumnerna. Rubriker är centrerade över sin text; en rubrik som står ensam i sitt block är vänsterställd på datorn och centrerad på mobilen. En linje som avdelar ligger över rubriken, aldrig under den (ägarbeslut 2026-12-17), och följer kolumnerna.
+Ingen text har maxbredd: den tar sin bredd från kolumnerna. Rubriker är centrerade över sin text, på datorn med undantag för avsnittsrubrikerna i integritetstexten och NEWSLETTER i sidfoten, som är vänsterställda; en rubrik som står ensam i sitt block är vänsterställd på datorn och centrerad på mobilen. En linje som avdelar ligger över rubriken, aldrig under den (ägarbeslut 2026-12-17), och följer kolumnerna.
 
 Hemsidans sektioner följer en av dessa typer:
 
@@ -74,10 +74,10 @@ Hemsidans sektioner följer en av dessa typer:
 3. **Centrerad spalt:** texten i 4–9, bilden i 3–10. Off Season på hemsidan och öppningarna på Off Season, About us och Request appointment.
 4. **Text i två spalter:** 2–5 och 7–11, som standardsektionen. De fem (texten till vänster, listan till höger), Order, personernas mertext, Questions (rubriken i 4–9) och sidfoten.
 5. **Bilder två i bredd:** 3–6 och 7–10, stående i 2:3 (2026-12-13), rubriken i 4–9. På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står 12px in, den vänstra från skärmkanten och den högra från sin bild. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
-6. **Fotorutnät:** fyra lika breda rutor från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; en text i det står i 2–5 eller 7–11 efter sin sida. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna. Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
+6. **Fotorutnät:** fyra lika breda rutor från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; en text i det står i 2–5 eller 7–11 efter sin sida. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna; en stående bild som blir ensam i en halva tar hela bredden (2026-12-28). Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
 7. **Nyhetsbrevet:** en egen sektion på startsidan och på About us (där över Questions), i `carriage-800` med text, linjer och Subscribe i `linen-100`. Allt står i 4–9: rubriken och texten centrerade, texten 48px (`heading-gap`) under rubriken; under dem förnamn och efternamn sida vid sida, e-posten under med Subscribe på samma rad, alla nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler); samtyckestexten centrerad sist. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad. Länken i öppningsbrevet (`#newsletter`) går hit.
 
-**Sidfoten** (2026-12-27) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad) längst ned, i höjd med högerspaltens fot; copyright och Privacy under, också från kolumn 2. I kolumn 7–11 nyhetsbrevet som ren text på samma mörka botten, utan kort eller fält: rubriken NEWSLETTER vänsterställd, texten, förnamn och efternamn sida vid sida, e-posten under med SUBSCRIBE på samma rad, och samtyckestexten sist. Ingen om-text. På mobil en spalt.
+**Sidfoten** (2026-12-27) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad) längst ned, i höjd med högerspaltens fot; copyright och Privacy under, också från kolumn 2. I kolumn 7–11 nyhetsbrevet som ren text på samma mörka botten, utan kort eller fält: rubriken NEWSLETTER vänsterställd, texten, förnamn och efternamn sida vid sida, e-posten under med SUBSCRIBE på samma rad, och samtyckestexten sist. Ingen om-text. På mobil en spalt, med rubriken centrerad.
 
 **Gotland-öppningen** (startsidan och Off Season, 2026-12-14): från underrubriken "The Gotland Capsule Collection 2026" till texten under 120px på datorn, lika på båda sidorna.
 
@@ -113,6 +113,13 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under den gäller mobilreglerna, för mobil och surfplatta (en stående iPad får mobilläget, en liggande datorläget). Reglerna gäller sedan 2026-12-13.
 
 - **Text:** all text är 12px, 1px större än på datorn (2026-12-27), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
+- **Kolumnregler på mobil** (ägarbeslut 2026-12-28; under 1024px, också surfplattan; `npm run design` mäter dem):
+  1. Text går över alla fyra kolumnerna, aldrig i en del av dem.
+  2. Rubriker är centrerade, med raden som hör till en sidtitel. All annan text och alla länkar är vänsterställda.
+  3. Ett foto går kant i kant, två i bredd med 12px emellan, eller, som gruppfotot från Gotland, med 40px marginal (textens bredd). Inget annat.
+  4. Ett foto står aldrig ensamt i en halva: då tar det hela bredden.
+  5. En bildtext börjar 12px in från sitt fotos vänsterkant.
+  6. Gula remsan, logotypen och signaturen är grafik.
 - **Två marginaler:**
   - 40px (`page-margin-mobile`) för all text utom bildtexter: stycken, rubriker, formulärfält och Subscribe, listor (de fem, Questions), menyn och sidfoten; och för foton som har marginal (gruppfotot på Off Season, Gotland-fotot på startsidan).
   - 12px (`edge-mobile`) för bildtexter.
@@ -120,7 +127,6 @@ Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under de
 - **Foton:** två i bredd står i 2:3, går ut till skärmens kanter och har 12px mellan sig. Bildtexten står 12px in, den vänstra från skärmkanten och den högra från sin bild. Ett foto ensamt i en sektion går kant i kant (Our story, 4:5).
 - **Rutnät:** 4 kolumner med 12px gap. Alla sektionsbarn tar full bredd i en kolumn, ett under ett annat i den ordning de står. Förskjutningar i höjd (marginal över kort) nollas.
 - **Sektionspadding:** 92px över och 108px under.
-- **Rubriker** står centrerade som på datorn. Texten under dem är vänsterställd (nyhetsbrevet, Off Season-introt).
 - **Menyn** är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i `linen-100` med text i `ink-900` (`MobileMenu`; mörk, `ink-900`, en kort tid 2026-12-14) med länkarna som rader i textstilen `menu`: 14px på mobil (2026-12-17; tidigare samma storlek som all annan text), på dator `clamp(16px, 2.4vw, 24px)`. En samling står under ordet Collections, utan streck och utan nummer: `Off Season` (2026-12-14; `- Off Season -` tidigare). Längst ned den primära logotypen, med bokstäverna lika höga som menyns versaler (46px hög), 24px över e-post och telefon.
 - Infobar, nyhetsfält och listrader staplas. Sidfotens kolumner staplas.
 
