@@ -1,10 +1,8 @@
 /* The footer of every public surface: the website, the fabric book and the client portal (Footer.jsx). Import it after tokens.css,
    bundle.css (whose .sm-footer it completes) and parts/parts.css. */
 .sm-footer a{text-decoration:underline;text-underline-offset:var(--tw-under-offset);text-decoration-thickness:var(--tw-under-thick);transition:color .3s ease}
-.sm-footer__hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* The page's 12 columns: the logo and the contact in 2-5, the newsletter in 7-11, the bottom line from column 2 (the column rules,
-   2026-12-28; two columns across the whole width before); one column on a phone. */
+/* The page's 12 columns: the logo, the contact and the bottom line from column 2 (the column rules, 2026-12-28); one column on a phone. */
 .sm-footer__grid.sm-footer__cols{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
 .sm-footer__cols>*{grid-column:auto;min-width:0}
 @media (max-width:1023px){.sm-footer__grid.sm-footer__cols{grid-template-columns:minmax(0,1fr)}}
@@ -28,41 +26,19 @@
 .sm-footer :focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .sm-footer__grid{border-top:0;padding-top:32px}
 
-/* On a computer: the logo at the top left, the contact at the foot of the same column, the newsletter on the right over both rows.
-   On a phone: the logo band, the newsletter, the contact, one under another (the order in Footer.jsx). */
+/* The logo and the contact under it. */
 .sm-footer__grid.sm-footer__cols{row-gap:48px}
 @media (min-width:1024px){
-  .sm-footer__grid.sm-footer__cols{grid-template-rows:auto 1fr}
   .sm-footer__cols>.sm-footer__logo{grid-column:2 / span 4;grid-row:1}
-  .sm-footer__cols>.sm-footer__contact{grid-column:2 / span 4;grid-row:2;align-self:end}
-  .sm-footer__cols>.sm-footer__news{grid-column:7 / span 5;grid-row:1 / span 2}
+  .sm-footer__cols>.sm-footer__contact{grid-column:2 / span 4;grid-row:2}
   .sm-footer__legal{padding-left:calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))}
 }
 
-/* The newsletter: text straight on the footer's ink. */
-.sm-footer__col.sm-footer__news{gap:24px}
-.sm-footer__news .sm-footer__news-heading{margin:0;justify-content:flex-start;text-align:left;color:inherit}
-@media (max-width:1023px){.sm-footer__news .sm-footer__news-heading{justify-content:center;text-align:center}} /* a phone: centred, as every heading (2026-12-28) */
-.sm-footer__news-words{margin:0;text-transform:none;letter-spacing:.02em}
-.sm-footer__col.sm-footer__news .sm-footer__news-words a{display:inline;padding:0;margin:0} /* a link the studio writes runs in the line */
-.sm-footer__news-foot{display:flex;flex-direction:column;gap:24px}
-.sm-footer__news-form{display:grid;grid-template-columns:minmax(0,1fr);gap:24px var(--gutter);align-items:end;margin:12px 0}
-.sm-footer .sm-footer__news-submit{justify-self:start;margin:12px 0 0;padding:0}
-
-/* On a computer the names side by side and SUBSCRIBE on the e-mail's line. */
-@media (min-width:1024px){
-  .sm-footer__news-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .sm-footer .sm-footer__news-submit{margin:0;padding:4px 0}
-}
-
-/* The logo, 51px high. On a phone it is centred on a sun-yellow band (the brand colour) as high as the logo across the whole
-   width at the very top of the footer (out over the page margins); the footer's own top padding goes, and the newsletter starts
-   96px under the band. The same 96px part the newsletter, the contact and the copyright line (2026-12-27; 72, 48 and 72px before). */
-.sm-footer__logo{display:block;height:51px;width:auto;align-self:start}
+/* The logo, 51px high, the same on a phone (2026-12-28; there it was a sun-yellow band across the whole width before). On a phone 96px
+   part the logo, the contact and the copyright line. */
+.sm-footer__logo{display:block;height:51px;width:auto;max-width:none;justify-self:start}
 @media (max-width:1023px){
-  .sm-footer,.sm-footer__grid{padding-top:0}
-  .sm-footer__logo{display:block;box-sizing:content-box;width:100%;height:51px;max-width:none;object-fit:contain;background:var(--brand);
-    padding:0 var(--page-margin-mobile);margin:0 calc(-1 * var(--page-margin-mobile))}
+  .sm-footer__grid{padding-top:0}
   .sm-footer__grid.sm-footer__cols{row-gap:96px}
 }
 
@@ -72,6 +48,3 @@
   .sm-footer__legal{flex-direction:column;margin-top:96px}
   .sm-footer__privacy{display:block;padding:15px 0;margin:-15px 0}
 }
-
-/* The fields are the system's .sm-line and SUBSCRIBE its .sm-cta (parts/parts.css); the ring drawn above is not for a field. */
-.sm-footer .sm-line input{outline:0}

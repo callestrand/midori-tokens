@@ -63,7 +63,7 @@ Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd,
 
 Ett formulär räknas som text. Den gula remsan och logotypen är grafik och följer inte textreglerna, men orden i heroremsan står i kolumn 2–11. En text som står ensam i en halva, utan något bredvid sig, följer regel 3 eller 4 efter den sida den står på. Mobilen har egna regler (se Mobil).
 
-Ingen text har maxbredd: den tar sin bredd från kolumnerna. Rubriker är centrerade över sin text, på datorn med undantag för avsnittsrubrikerna i integritetstexten och NEWSLETTER i sidfoten, som är vänsterställda; en rubrik som står ensam i sitt block är vänsterställd på datorn och centrerad på mobilen. En linje som avdelar ligger över rubriken, aldrig under den (ägarbeslut 2026-12-17), och följer kolumnerna.
+Ingen text har maxbredd: den tar sin bredd från kolumnerna. Rubriker är centrerade över sin text, på datorn med undantag för avsnittsrubrikerna i integritetstexten, som är vänsterställda; en rubrik som står ensam i sitt block är vänsterställd på datorn och centrerad på mobilen. En länk som avslutar en sektion står en tomrad under texten, som två returer på skrivmaskinen: samma 24px som mellan stycken (2026-12-28). En linje som avdelar ligger över rubriken, aldrig under den (ägarbeslut 2026-12-17), och följer kolumnerna.
 
 Hemsidans sektioner följer en av dessa typer:
 
@@ -73,11 +73,11 @@ Hemsidans sektioner följer en av dessa typer:
    Ett foto i standardsektionen börjar i sidans mitt och går ut till fönstrets kant på sin sida; på mobil kant i kant. En bild som inte är ett foto (en signatur, en logotyp) behåller sin egen storlek och märks `.sm-std__graphic`.
 3. **Centrerad spalt:** texten i 4–9, bilden i 3–10. Off Season på hemsidan och öppningarna på Off Season, About us och Request appointment.
 4. **Text i två spalter:** 2–5 och 7–11, som standardsektionen. De fem (texten till vänster, listan till höger), Order, personernas mertext, Questions (rubriken i 4–9) och sidfoten.
-5. **Bilder två i bredd:** 3–6 och 7–10, stående i 2:3 (2026-12-13), rubriken i 4–9. På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står 12px in, den vänstra från skärmkanten och den högra från sin bild. Visar bara hela par: ett udda sista foto väntar bakom More, under den sista hela raden. Selected commissions.
+5. **Bilder två i bredd:** 3–6 och 7–10, stående i 2:3 (2026-12-13), rubriken i 4–9. På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står 12px in, den vänstra från skärmkanten och den högra från sin bild. Visar bara hela par: ett udda sista foto visas först när det får ett par (2026-12-28; ingen More). Selected commissions.
 6. **Fotorutnät:** fyra lika breda rutor från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; en text i det står i 2–5 eller 7–11 efter sin sida. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna; en stående bild som blir ensam i en halva tar hela bredden (2026-12-28). Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
 7. **Nyhetsbrevet:** en egen sektion på startsidan och på About us (där över Questions), i `carriage-800` med text, linjer och Subscribe i `linen-100`. Allt står i 4–9: rubriken och texten centrerade, texten 48px (`heading-gap`) under rubriken; under dem förnamn och efternamn sida vid sida, e-posten under med Subscribe på samma rad, alla nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler); samtyckestexten centrerad sist. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad. Länken i öppningsbrevet (`#newsletter`) går hit.
 
-**Sidfoten** (2026-12-27) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad) längst ned, i höjd med högerspaltens fot; copyright och Privacy under, också från kolumn 2. I kolumn 7–11 nyhetsbrevet som ren text på samma mörka botten, utan kort eller fält: rubriken NEWSLETTER vänsterställd, texten, förnamn och efternamn sida vid sida, e-posten under med SUBSCRIBE på samma rad, och samtyckestexten sist. Ingen om-text. På mobil en spalt, med rubriken centrerad.
+**Sidfoten** (2026-12-27; utan nyhetsbrev sedan 2026-12-28) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad) under den; copyright och Privacy sist, också från kolumn 2. Ingen om-text. På mobil samma ordning i en spalt, vänsterställd, med logotypen lika stor som på datorn och utan gult band.
 
 **Gotland-öppningen** (startsidan och Off Season, 2026-12-14): från underrubriken "The Gotland Capsule Collection 2026" till texten under 120px på datorn, lika på båda sidorna.
 
@@ -87,7 +87,7 @@ Hemsidans sektioner följer en av dessa typer:
 - Ett klick på fotot öppnar själva bildfilen i en ny flik (2026-12-14).
 - Ett skrivet X (inte understruket) uppe till höger på sidmarginalen stänger den. Escape och ett klick utanför fotot stänger den också; piltangenterna och, på pekskärm, ett svep i sidled bläddrar.
 - På mobil går fotot kant i kant, och bildtexten och sedan räknaren står under det på sidmarginalen.
-- Nyhetsbrevet har ingen lightbox; det är en sektion på startsidan och står i sidfoten.
+- Nyhetsbrevet har ingen lightbox; det är en sektion på startsidan och på About us.
 
 **Skärmhöga sektioner** (2026-12-14): ett foto som delar sidan (i full bredd, ligger stilla medan sidan rullar, rubriken centrerad under) och en sektion som fyller skärmen (Orders) är lika höga som skärmen, men högst 1000px på dator (768px tidigare). På mobil fyller de hela skärmen. Hemsidans hero och Off Seasons personfoton fyller skärmen utan tak. Off Seasons öppning fyller den första skärmen med ink utom de nedersta 120px, där toppen av fotot med alla fem syns.
 
