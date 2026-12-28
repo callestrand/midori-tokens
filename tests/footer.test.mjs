@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { footerText, FOOTER_TEXTS } from "../footer/studio.js"
+import { contactOf, CONTACT_TEXTS, footerText, FOOTER_TEXTS, phoneHref, withContact } from "../footer/studio.js"
 import { pieces } from "../footer/links.js"
 
 const read = f => readFileSync(new URL("../" + f, import.meta.url), "utf8")
@@ -45,4 +45,18 @@ test("a link in the words goes only where a link may", () => {
 test("the focus ring is linen through --focus, so a page with a rule of its own (the client portal) draws it linen too", () => {
   assert.match(css, /\.sm-footer\{[^}]*--focus:var\(--linen-100\)\}/)
   assert.match(css, /\.sm-footer :focus-visible\{outline:2px solid var\(--focus\)/)
+})
+
+test("the address and the number are the studio's, else the standard, and never something that is neither", () => {
+  assert.deepEqual(contactOf({ "site.contact.email": " post@studio.test ", "site.contact.phone": "08-123 45 67" }),
+    { email: "post@studio.test", phone: "08-123 45 67", phoneHref: "tel:+4681234567" })
+  const standard = { email: CONTACT_TEXTS["site.contact.email"], phone: CONTACT_TEXTS["site.contact.phone"], phoneHref: "tel:+46739855353" }
+  for (const wrong of [null, "x", {}, { "site.contact.email": "", "site.contact.phone": "" }, { "site.contact.email": "a@b.se?bcc=x@y.se, z", "site.contact.phone": "call us" }]) assert.deepEqual(contactOf(wrong), standard)
+  assert.equal(phoneHref("+46 (0)739-85 53 53".replace("(0)", "")), "tel:+46739855353")
+  assert.equal(phoneHref("0046 739 855353"), "tel:+46739855353")
+})
+
+test("{{studioEmail}} and {{studioPhone}} are filled in, also inside a link", () => {
+  assert.equal(withContact("[mail](mailto:{{studioEmail}}?subject=x) [{{studioPhone}}](tel:{{studioPhone}}) {{other}}", { email: "a@b.se", phone: "08-1", phoneHref: "tel:+4681" }),
+    "[mail](mailto:a@b.se?subject=x) [08-1](tel:+4681) {{other}}")
 })

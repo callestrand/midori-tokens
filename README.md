@@ -7,8 +7,9 @@ client portal and PDFs). It began in Claude Design, which mirrors this repo.
 |---|---|---|
 | `tokens.json`, `bundle.css`, `handoff.json`, `fonts/` | The values and component classes | Yes (below) |
 | `brand-book.md` | The brand book, in Swedish | Yes |
-| `footer/` | The one footer of the website, the fabric book and the client portal: `Footer.jsx` (React, from the consumer), `footer.css`, `studio.js` (address, number, copyright, standard words), `newsletter.js` (the rules of the signup form, which the website draws in its own section; not in the footer since 2026-12-28), `links.js` | Yes |
+| `footer/` | The one footer of the website, the fabric book and the client portal: `Footer.jsx` (React, from the consumer), `footer.css`, `studio.js` (the studio's address and number as Vandelay hands them out, copyright, standard words), `newsletter.js` (the rules of the signup form, which the website draws in its own section; not in the footer since 2026-12-28), `links.js` | Yes |
 | `parts/` | What every public surface is built of: `parts.css` (`.sm-cta`, `.sm-line` and the form around it, `.sm-typed`, `.sm-title`, the standard section `.sm-std`, the menu's `.sm-bar`, `.sm-menulink`, `.sm-menubutton`, `.sm-panel`) and `title.js` (the spaced-out title). Import it after `bundle.css`, before `footer.css` | Yes |
+| `shared/` | Rules the website and Vandelay both follow, plain JavaScript without imports: `listRows.js` (filtering and sorting the materials) and `personName.js` (what a name may be) | Yes |
 | `measure.js` | The rules a machine can check (overflow, colours, typeface, faded text, round corners, yellow, photos, 44px to tap), run in a real page: the website's `npm run design` and Vandelay's `e2e/portal-design.spec.js` | Yes |
 | `base.css` | Page defaults (body, links, selection, focus) | Yes |
 | `scripts/build.mjs` | Generates `tokens.css` and `index.js`; also holds what the design keeps only in prose (motion, which styles are capitals, the fluid `display` size, the mail font link) | Yes |
