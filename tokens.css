@@ -96,8 +96,8 @@
   --gutter-large:24px;
   --page-margin-large:64px;
   --nav-height-large:56px;
-  --section-top-large:168px;
-  --section-bottom-large:192px;
+  --section-top-large:208px;
+  --section-bottom-large:240px;
   --columns-mobile:4;
   --gutter-mobile:12px;
   --page-margin-mobile:40px;
@@ -155,8 +155,8 @@
   --gutter:24px;
   --page-margin:64px;
   --nav-height:56px;
-  --section-top:168px;
-  --section-bottom:192px;
+  --section-top:208px;
+  --section-bottom:240px;
   --fs-display:clamp(56px, 9vw, 150px);
   --fs-body:13px;
   --fs-label:13px;
