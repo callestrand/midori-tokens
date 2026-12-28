@@ -1,50 +1,34 @@
 /* The footer of every public surface: the website, the fabric book and the client portal (Footer.jsx). Import it after tokens.css,
    bundle.css (whose .sm-footer it completes) and parts/parts.css. */
-.sm-footer a{text-decoration:underline;text-underline-offset:var(--tw-under-offset);text-decoration-thickness:var(--tw-under-thick);transition:color .3s ease}
 
-/* The page's 12 columns: the logo, the contact and the bottom line from column 2 (the column rules, 2026-12-28); one column on a phone. */
-.sm-footer__grid.sm-footer__cols{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
-.sm-footer__cols>*{grid-column:auto;min-width:0}
-@media (max-width:1023px){.sm-footer__grid.sm-footer__cols{grid-template-columns:minmax(0,1fr)}}
-.sm-footer__contact{display:grid;grid-template-columns:minmax(max-content,2fr) minmax(max-content,3fr);column-gap:var(--gutter);row-gap:var(--space-4\.5);align-content:start}
-
-/* A phone: one column, each value under its label (8px apart, 30px to the next label); tighter tracking so the address fits. */
-@media (max-width:1023px){
-  .sm-footer__contact{grid-column:1 / -1;grid-template-columns:minmax(0,1fr);row-gap:8px;letter-spacing:.06em}
-  .sm-footer__label{margin-top:22px}
-  .sm-footer__label--first{margin-top:0}
-  .sm-footer__contact a{display:block;padding:15px 0;margin:-15px 0;overflow-wrap:anywhere}
-}
-
-/* The footer is ink 900, with linen words, and no line across its top. */
-.sm-footer{background:var(--ink-900);color:var(--linen-100)}
-.sm-footer a{color:var(--linen-100)}
+/* Ink 900 with linen words, no line across its top. The focus ring (peacock 700) would not show on it: linen instead, also where the
+   page around it draws a ring of its own from var(--focus). */
+.sm-footer{background:var(--ink-900);color:var(--linen-100);--focus:var(--linen-100)}
+.sm-footer a{color:var(--linen-100);text-decoration:underline;text-underline-offset:var(--tw-under-offset);text-decoration-thickness:var(--tw-under-thick);transition:color .3s ease}
 .sm-footer a:hover{color:var(--sun-300)}
-/* The focus ring (peacock 700) would not show on ink 900: linen instead. */
-/* The ring is linen on the dark ground, also where the page around it has a rule of its own drawing var(--focus). */
-.sm-footer{--focus:var(--linen-100)}
 .sm-footer :focus-visible{outline:2px solid var(--focus);outline-offset:4px}
-.sm-footer__grid{border-top:0;padding-top:32px}
 
-/* The logo and the contact under it. */
-.sm-footer__grid.sm-footer__cols{row-gap:48px}
-@media (min-width:1024px){
-  .sm-footer__cols>.sm-footer__logo{grid-column:2 / span 4;grid-row:1}
-  .sm-footer__cols>.sm-footer__contact{grid-column:2 / span 4;grid-row:2}
-  .sm-footer__legal{padding-left:calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))}
-}
-
-/* The logo, 51px high, the same on a phone (2026-12-28; there it was a sun-yellow band across the whole width before). On a phone 96px
-   part the logo, the contact and the copyright line. */
+/* The logo, 51px high at every width (2026-12-28; a sun-yellow band across a phone before), the contact under it, then the bottom line. */
 .sm-footer__logo{display:block;height:51px;width:auto;max-width:none;justify-self:start}
-@media (max-width:1023px){
-  .sm-footer__grid{padding-top:0}
-  .sm-footer__grid.sm-footer__cols{row-gap:96px}
+.sm-footer__contact{display:grid;align-content:start}
+.sm-footer__legal{display:flex;flex-wrap:wrap;column-gap:48px;row-gap:16px}
+.sm-footer__grid.sm-footer__cols{border-top:0;align-items:start}
+.sm-footer__cols>*{min-width:0}
+
+/* A computer: everything from column 2 of the page's 12 (the column rules, 2026-12-28), each label on its value's row. */
+@media (min-width:1024px){
+  .sm-footer__grid.sm-footer__cols{padding-top:32px;row-gap:48px}
+  .sm-footer__cols>:is(.sm-footer__logo,.sm-footer__contact){grid-column:2 / span 4}
+  .sm-footer__contact{grid-template-columns:minmax(max-content,2fr) minmax(max-content,3fr);column-gap:var(--gutter);row-gap:var(--space-4\.5)}
+  .sm-footer__legal{margin-top:72px;padding-left:calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))}
 }
 
-/* The bottom line: copyright and the privacy link, in a row; stacked on a phone. */
-.sm-footer__legal{margin-top:72px;display:flex;flex-wrap:wrap;column-gap:48px;row-gap:16px}
+/* A phone: one column, 96px between the logo, the contact and the bottom line; each value under its label (8px apart, 30px to the next
+   label), 44px to tap. */
 @media (max-width:1023px){
+  .sm-footer__grid.sm-footer__cols{grid-template-columns:minmax(0,1fr);padding-top:0;row-gap:96px}
+  .sm-footer__contact{row-gap:8px}
+  .sm-footer__label+a+.sm-footer__label{margin-top:22px}
   .sm-footer__legal{flex-direction:column;margin-top:96px}
-  .sm-footer__privacy{display:block;padding:15px 0;margin:-15px 0}
+  .sm-footer__contact a,.sm-footer__privacy{display:block;padding:15px 0;margin:-15px 0;overflow-wrap:anywhere}
 }

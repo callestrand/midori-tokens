@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-// The newsletter signup, the same on every surface: the website's two forms (its section and the footer), the fabric book and the client portal.
+// The newsletter signup: the website's one form (its newsletter section; the shared footer has none since 2026-12-28).
 // Vandelay's /api/newsletter/subscribe is double opt-in: a successful call leaves the address *pending* and mails it a confirmation
 // link, so success copy says "check your inbox", never "you're on the list". The request carries no credentials.
 export const TIMEOUT_MS = 20_000 // a stalled connection says so, instead of "Sending..." for as long as the browser waits
@@ -22,8 +22,8 @@ export function isValidName(v) {
 export const NAME_MAX_LENGTH = NAME_MAX
 export const NAME_ERROR = "Please enter your first and last name using letters only."
 
-// GDPR art. 13: tell the visitor what is stored and why at the point of collection, under both
-// forms. Vandelay's confirm page shows its own consent wording and records it on the subscriber.
+// GDPR art. 13: tell the visitor what is stored and why at the point of collection, under the
+// form. Vandelay's confirm page shows its own consent wording and records it on the subscriber.
 export const CONSENT_NOTE = "By subscribing, you agree that we store your name and email to send you the newsletter."
 
 /**

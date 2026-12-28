@@ -15,7 +15,7 @@ export default function Footer({ text = footerText(null), logo = "/images/studio
         <img className="sm-footer__logo" src={logo} alt="Studio Midori" width="421" height="100" />
         {/* Each label on the same row as its value; on a phone each value under its label. */}
         <div className="sm-footer__contact">
-          <span className="sm-footer__label sm-footer__label--first">{text("site.footer.email")}</span>
+          <span className="sm-footer__label">{text("site.footer.email")}</span>
           <a href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>
           <span className="sm-footer__label">{text("site.footer.phone")}</span>
           <a href={PHONE_HREF}>{PHONE}</a>

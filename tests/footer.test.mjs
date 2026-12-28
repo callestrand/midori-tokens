@@ -43,6 +43,6 @@ test("a link in the words goes only where a link may", () => {
 })
 
 test("the focus ring is linen through --focus, so a page with a rule of its own (the client portal) draws it linen too", () => {
-  assert.match(css, /\.sm-footer\{--focus:var\(--linen-100\)\}/)
+  assert.match(css, /\.sm-footer\{[^}]*--focus:var\(--linen-100\)\}/)
   assert.match(css, /\.sm-footer :focus-visible\{outline:2px solid var\(--focus\)/)
 })
