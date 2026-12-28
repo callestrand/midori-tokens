@@ -190,7 +190,7 @@ Logotypen är namnet i versaler (Martian Mono, 0.16em spärrning) på en rektang
 
 ## Paletten
 
-Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i åtta steg (200–900), på **samma ljushetsstege**: ett steg har samma ljushet i alla familjer (OKLCH 200 .92 · 300 .865 · 400 .80 · 500 .74 · 600 .645 · 700 .50 · 800 .40 · 900 .32). Därför betyder ett stegnummer samma sak överallt.
+Se färgrutnätet och `tokens.json`. Fyra kulörer, var och en i nio steg (200–1000), på **samma ljushetsstege**: ett steg har samma ljushet i alla familjer (OKLCH 200 .92 · 300 .865 · 400 .80 · 500 .74 · 600 .645 · 700 .50 · 800 .40 · 900 .32 · 1000 .25). Därför betyder ett stegnummer samma sak överallt.
 
 | Familj | Roll | Nyckelton |
 |---|---|---|
@@ -208,10 +208,11 @@ Bygg alltid mot rollerna (`bg`, `surface`, `surface-muted`, `text`, `text-muted`
 
 ### Kontrast
 
-- **200–600 bär `ink-900`, 700–900 bär `linen-100`.** Det gäller i alla fyra familjer, minst 4.5:1.
+- **200–600 bär `ink-900`, 700–1000 bär `linen-100`.** Det gäller i alla fyra familjer, minst 4.5:1.
 - `sun-300` (brand) är aldrig textfärg, linje eller ikon på linne (1.3:1). Gul text och gula ikoner på linne är `sun-700`.
 - Solgult skiljer sig från linnet främst i mättnad, inte ljushet. Ett solgult fält mot linne behöver ingen ram, men ska inte bära små detaljer som bara syns i kanten.
 - Fält som möts direkt ska skilja sig i ljushet (minst två steg) eller i temperatur. `carriage-500` mot `peacock-500` blir grumligt.
+- **1000-stegen är lika mörka som `ink-900`** (2026-12-28) och skiljer sig från det bara i kulör. Använd dem som stora fält med `linen-100`, aldrig intill `ink-900` eller varandra, och aldrig som ersättning för bläck i text.
 - `stone-500` är för ramar, inte text.
 
 ### Statusfärger (portal)

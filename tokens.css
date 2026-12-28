@@ -16,6 +16,7 @@
   --sun-700:#875806;
   --sun-800:#633f01;
   --sun-900:#472c04;
+  --sun-1000:#311d01;
   --carriage-200:#d5e8f4;
   --carriage-300:#b6d8ee;
   --carriage-400:#97c5e2;
@@ -24,6 +25,7 @@
   --carriage-700:#3d6986;
   --carriage-800:#284c63;
   --carriage-900:#1a3648;
+  --carriage-1000:#0f2432;
   --peacock-200:#d0ebea;
   --peacock-300:#aedddb;
   --peacock-400:#89ccca;
@@ -32,6 +34,7 @@
   --peacock-700:#2c6e6c;
   --peacock-800:#135251;
   --peacock-900:#093b3a;
+  --peacock-1000:#032827;
   --terracotta-200:#ffdcce;
   --terracotta-300:#ffc3ac;
   --terracotta-400:#fba586;
@@ -40,6 +43,7 @@
   --terracotta-700:#9a472f;
   --terracotta-800:#73301f;
   --terracotta-900:#542113;
+  --terracotta-1000:#3a140a;
   --bg:var(--linen-100);
   --surface:var(--linen-50);
   --surface-muted:var(--linen-200);

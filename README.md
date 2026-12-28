@@ -48,7 +48,7 @@ is kept the same as this repo. Nothing does that by itself: it is part of every 
    Read the artifact first: **if something was changed there since the last sync, bring it into this repo before publishing**,
    so neither side overwrites the other.
 
-Last synced: 2026-12-28, Claude Design version 1798478351-1f9b.
+Last synced: 2026-12-28, Claude Design version 1798479940-1e61.
 
 ## Palette v3 (2026-12-10): moving a consumer
 
@@ -79,6 +79,9 @@ Code that names a palette token must be checked, because **some old names now ho
 `.sm-section--peacock` `peacock-700` and `.sm-section--peacock-deep` `peacock-800`. `TEXT_ON` lists every token by name
 (the `all-300` key is gone). `--accent` is never a text, line or icon colour on linen (1.3:1): use `sun-700`.
 Logo variants: `primary` (sun), `carriage`, `peacock`, `terracotta` (now `terracotta-700`), `linen`, `ink`.
+
+A ninth step, `1000`, was added to the four families on 2026-12-28 (OKLCH lightness .25, the same as `ink-900`; `linen-100` text).
+No role uses it, so no consumer changes.
 
 ## History
 
