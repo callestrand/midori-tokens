@@ -32,3 +32,9 @@ test("on a phone everything to tap is 44px", () => {
 test("a title is spaced out, and breaks only between its words", () => {
   assert.equal(typewriter(" Our  story "), "O\u00a0U\u00a0R   S\u00a0T\u00a0O\u00a0R\u00a0Y")
 })
+
+test("text beside a photo follows it down, on a computer only", () => {
+  const rule = css.indexOf(".sm-std:has(>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic))>.sm-std__head{position:sticky")
+  assert.ok(rule > 0)
+  assert.match(css.slice(css.lastIndexOf("@media", rule), rule), /^@media \(min-width:1024px\)/)
+})

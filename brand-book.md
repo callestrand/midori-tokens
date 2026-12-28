@@ -68,7 +68,7 @@ Ingen text har maxbredd: den tar sin bredd från kolumnerna. Rubriker är centre
 Hemsidans sektioner följer en av dessa typer:
 
 1. **Helbild:** en bild kant till kant. Hero, bilder som bryter sidan och personernas hero på Off Season.
-2. **Standardsektion:** två block bredvid varandra, det vänstra i 2–5 och det högra i 7–11. Rubrikblocket (rubriken och eventuell brödtext under den, vänsterställd) kan stå på vilken sida som helst; innehållet (text, bild eller formulär) tar den andra. Det ena blocket kan vara sticky, 40px under menyn, medan det andra rullar förbi. Opening soon, About us, Our Story, Become a client, Request appointment, personernas namn och intro, och integritetssidan.
+2. **Standardsektion:** två block bredvid varandra, det vänstra i 2–5 och det högra i 7–11. Rubrikblocket (rubriken och eventuell brödtext under den, vänsterställd) kan stå på vilken sida som helst; innehållet (text, bild eller formulär) tar den andra. Text bredvid ett foto är alltid sticky på datorn (2026-12-28): den följer med fotot ned, 40px under menyn, och stannar i höjd med fotots nederkant. Opening soon, About us, Our Story, Become a client, Request appointment, personernas namn och intro, och integritetssidan.
 
    Ett foto i standardsektionen börjar i sidans mitt och går ut till fönstrets kant på sin sida; på mobil kant i kant. En bild som inte är ett foto (en signatur, en logotyp) behåller sin egen storlek och märks `.sm-std__graphic`.
 3. **Centrerad spalt:** texten i 4–9, bilden i 3–10. Off Season på hemsidan och öppningarna på Off Season, About us och Request appointment.

@@ -55,6 +55,7 @@
      standard          heading 2-5, content 7-11      (heading on the left)
      .sm-std--right    content 2-5, heading 7-11      (heading on the right)
      .sm-std--sticky   the heading block stays put 40px under the menu bar (--nav-height) while the other scrolls by
+   Text beside a photo always does (2026-12-28): it follows the photo down and stops level with its foot. No class needed.
    Whatever stands on the left is in 2-5 and on the right in 7-11 (the column rules, 2026-12-28; until then there were wide and narrow variants).
    On a phone both blocks are the whole width, one under the other in the order they come in the page. */
 @media (min-width:1024px){
@@ -64,7 +65,8 @@
   .sm-std>.sm-std__body{grid-column:7 / span 5}
   .sm-std--right>.sm-std__head{grid-column:7 / span 5}
   .sm-std--right>.sm-std__body{grid-column:2 / span 4}
-  .sm-std--sticky>.sm-std__head{position:sticky;top:calc(var(--nav-height) + 40px)}
+  .sm-std--sticky>.sm-std__head,
+  .sm-std:has(>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic))>.sm-std__head{position:sticky;top:calc(var(--nav-height) + 40px)}
 }
 .sm-std__head{display:flex;flex-direction:column;gap:24px}
 .sm-std__head>.sm-eyebrow{margin:0 0 24px;justify-content:center;text-align:center}
