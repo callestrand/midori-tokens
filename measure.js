@@ -1,5 +1,6 @@
 // The design rules a machine can check, measured in a real page: run in the browser with `page.evaluate(measureDesign, { colours })`, once for each
 // page and width (Vandelay's e2e/portal-design.spec.js, the website's `npm run design`). Answers with what is wrong, one line each; [] is right.
+// measureColumns, under it, holds the column rules.
 // It holds the owner's standing rules: nothing wider than the window, only the system's colours and its one typeface, no faded text, no round
 // corners, yellow only on the logo, no broken photo or one without a text for screen readers, and 44px to tap under 1024px.
 // `colours`: every colour allowed, as hex (COLOR in index.js). `logo`: a selector for what may be yellow beside
@@ -73,6 +74,77 @@ export function measureDesign({ colours, logo, skip }) {
     const beside = taps.filter(o => o !== t && o.left < t.right && o.right > t.left)
     const rows = beside.some(o => o.top <= t.bottom + 1 && o.bottom >= t.top - 1)
     if (!rows || t.bottom - t.top < 32) wrong.add(`${Math.round(t.bottom - t.top)}px to tap: ${name(t.e)}`)
+  }
+  return [...wrong]
+}
+
+/** The column rules (owner 2026-12-28, brand-book.md "Kolumnregler"), on a computer only: text in columns 2-5, 7-11 or, across the page's
+ * middle, 4-9, never in 1 or 12; a text set left starts on column 2 or 7; a form's fields count as text; a photo starts or ends at the
+ * window's edge, in the middle or in columns 3 and 10; a caption keeps to its photo. Measured where the words stand, not their boxes.
+ * For a page on the 12-column grid with the page's margins. Self-contained, as measureDesign.
+ * `graphics`: pictures that are not photos. `strip`: words on a graphic, held to 2-11 only. `skip`: what stands outside the grid (the menu).
+ * @param {{ graphics?: string, strip?: string, skip?: string }} options @returns {string[]} */
+export function measureColumns({ graphics, strip, skip }) {
+  const wrong = new Set()
+  const wide = document.documentElement.clientWidth
+  if (wide < 1024) return []
+  const root = getComputedStyle(document.documentElement)
+  const margin = parseFloat(root.getPropertyValue("--page-margin")), gutter = parseFloat(root.getPropertyValue("--gutter"))
+  const step = (wide - 2 * margin + gutter) / 12
+  const from = (/** @type {number} */ c) => margin + (c - 1) * step // a column's left edge
+  const to = (/** @type {number} */ c) => margin + c * step - gutter // its right edge
+  const near = (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) <= 1.5
+  const within = (/** @type {{ left: number, right: number }} */ r, /** @type {number} */ a, /** @type {number} */ b) => r.left >= from(a) - 1.5 && r.right <= to(b) + 1.5
+  const at = (/** @type {{ left: number, right: number }} */ r) => `${((r.left - margin) / step + 1).toFixed(1)} to ${((r.right - margin + gutter) / step).toFixed(1)}`
+  const name = (/** @type {Element} */ e) => (e.textContent || e.getAttribute("placeholder") || e.getAttribute("alt") || "").trim().replace(/\s+/g, " ").slice(0, 40)
+  const out = (/** @type {Element} */ e) => !e.checkVisibility({ visibilityProperty: true }) || !!e.closest("[class*=sr-only], [class*=__hidden]") || !!(skip && e.closest(skip))
+
+  /** Each block of words, or field, and how far its words reach. @type {Map<Element, { left: number, right: number }>} */
+  const blocks = new Map()
+  const reach = (/** @type {Element} */ e, /** @type {DOMRect} */ r) => {
+    const b = blocks.get(e)
+    blocks.set(e, b ? { left: Math.min(b.left, r.left), right: Math.max(b.right, r.right) } : { left: r.left, right: r.right })
+  }
+  const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  for (let n = words.nextNode(); n; n = words.nextNode()) {
+    const e = n.parentElement
+    if (!e || !(n.textContent || "").trim() || e.closest("script, style, noscript, option") || out(e)) continue
+    const range = document.createRange()
+    range.selectNodeContents(n)
+    for (const r of range.getClientRects()) if (r.width > 1) reach(e.closest("figcaption, p, h1, h2, h3, li, summary, legend") || e.closest("label, a, button") || e, r)
+  }
+  for (const e of document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=hidden]), textarea, select")) if (!out(e)) reach(e, e.getBoundingClientRect())
+
+  /** Where the words set left in each half of a section start. @type {Map<Element | null, { left?: [number, Element], right?: [number, Element] }>} */
+  const starts = new Map()
+  for (const [e, r] of blocks) {
+    const figure = e.closest("figure")
+    if (e.closest("figcaption") && figure) {
+      const f = figure.getBoundingClientRect()
+      if (r.left < f.left - 1.5 || r.right > f.right + 1.5) wrong.add(`a caption outside its photo, columns ${at(r)}: ${name(e)}`)
+      continue
+    }
+    if (!within(r, 2, 11)) { wrong.add(`text in column 1 or 12, columns ${at(r)}: ${name(e)}`); continue }
+    if (strip && e.closest(strip)) continue
+    const side = within(r, 2, 5) ? "left" : within(r, 7, 11) ? "right" : null
+    if (!side) { if (!within(r, 4, 9)) wrong.add(`text outside 2-5, 7-11 and 4-9, columns ${at(r)}: ${name(e)}`); continue }
+    if (/center/.test(getComputedStyle(e).textAlign) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) continue
+    const section = e.closest("section, footer"), s = starts.get(section) || {}, first = s[side]
+    if (!first || r.left < first[0]) s[side] = [r.left, e]
+    starts.set(section, s)
+  }
+  for (const { left, right } of starts.values()) {
+    if (left && !near(left[0], from(2))) wrong.add(`a text on the left that does not start on column 2: ${name(left[1])}`)
+    if (right && !near(right[0], from(7))) wrong.add(`a text on the right that does not start on column 7: ${name(right[1])}`)
+  }
+
+  for (const e of document.querySelectorAll("img, video")) {
+    if (out(e) || (graphics && e.closest(graphics))) continue
+    const r = e.getBoundingClientRect()
+    if (r.width <= 1) continue
+    // In the middle: on column 7's left edge, column 6's right edge or the line between them.
+    const middle = [r.left, r.right].some((x) => x >= to(6) - 1.5 && x <= from(7) + 1.5)
+    if (!(r.left <= 1.5 || r.right >= wide - 1.5 || middle || near(r.left, from(3)) || near(r.right, to(10)))) wrong.add(`a photo in columns ${at(r)}: ${name(e)}`)
   }
   return [...wrong]
 }

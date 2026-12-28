@@ -52,25 +52,19 @@
 /* In any 12-column grid (.sm-section, or a grid of its own with the page's gutter), two blocks side by side, no max widths: the heading block
    (.sm-std__head: the heading, centred, and any body text under it, set left; a heading with no text under it is set left too) and the
    content (.sm-std__body: text, a photo or a form).
-     standard                     heading 2-5, content 7-11      (heading on the left, narrow)
-     .sm-std--wide                heading 2-6, content 8-11      (heading on the left, wide)
-     .sm-std--right               content 2-6, heading 8-11      (heading on the right, narrow)
-     .sm-std--right.sm-std--wide  content 2-5, heading 7-11      (heading on the right, wide)
-     .sm-std--sticky              the narrow block stays put 40px under the menu bar (--nav-height) while the other scrolls by
+     standard          heading 2-5, content 7-11      (heading on the left)
+     .sm-std--right    content 2-5, heading 7-11      (heading on the right)
+     .sm-std--sticky   the heading block stays put 40px under the menu bar (--nav-height) while the other scrolls by
+   Whatever stands on the left is in 2-5 and on the right in 7-11 (the column rules, 2026-12-28; until then there were wide and narrow variants).
    On a phone both blocks are the whole width, one under the other in the order they come in the page. */
 @media (min-width:1024px){
   .sm-std{align-items:start}
   .sm-std>.sm-std__head,.sm-std>.sm-std__body{grid-row:1}
   .sm-std>.sm-std__head{grid-column:2 / span 4}
   .sm-std>.sm-std__body{grid-column:7 / span 5}
-  .sm-std--wide>.sm-std__head{grid-column:2 / span 5}
-  .sm-std--wide>.sm-std__body{grid-column:8 / span 4}
-  .sm-std--right>.sm-std__head{grid-column:8 / span 4}
-  .sm-std--right>.sm-std__body{grid-column:2 / span 5}
-  .sm-std--right.sm-std--wide>.sm-std__head{grid-column:7 / span 5}
-  .sm-std--right.sm-std--wide>.sm-std__body{grid-column:2 / span 4}
-  .sm-std--sticky:not(.sm-std--wide)>.sm-std__head,
-  .sm-std--sticky.sm-std--wide>.sm-std__body{position:sticky;top:calc(var(--nav-height) + 40px)}
+  .sm-std--right>.sm-std__head{grid-column:7 / span 5}
+  .sm-std--right>.sm-std__body{grid-column:2 / span 4}
+  .sm-std--sticky>.sm-std__head{position:sticky;top:calc(var(--nav-height) + 40px)}
 }
 .sm-std__head{display:flex;flex-direction:column;gap:24px}
 .sm-std__head>.sm-eyebrow{margin:0 0 24px;justify-content:center;text-align:center}
@@ -96,10 +90,10 @@
 .sm-std>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
 .sm-std>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){display:block;box-sizing:border-box;max-width:none;border-radius:0}
 @media (min-width:1024px){
-  /* left-hand blocks: the heading of the standard and the wide one, the content of the right-hand ones */
+  /* left-hand blocks: the heading of the standard one, the content of the right-hand one */
   .sm-std:not(.sm-std--right)>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
   .sm-std.sm-std--right>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + var(--std-bleed));margin-left:calc(-1 * var(--std-bleed))}
-  /* right-hand blocks: the content of the standard and the wide one, the heading of the right-hand ones */
+  /* right-hand blocks: the content of the standard one, the heading of the right-hand one */
   .sm-std:not(.sm-std--right)>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
   .sm-std.sm-std--right>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + var(--std-bleed));margin-right:calc(-1 * var(--std-bleed))}
 }

@@ -15,8 +15,8 @@ import { COPYRIGHT, footerText, INFO_EMAIL, PHONE, PHONE_HREF, PRIVACY_URL, WEBS
 export default function Footer({ text = footerText(null), subscribe, logo = "/images/studio-midori-logo.svg", privacy, words, anchor = false, style }) {
   return (
     <footer id="contact" data-part="site.footer" className="sm-footer" style={style}>
-      {/* On a computer two columns: on the left the logo, and the contact at the foot, level with the last line of the newsletter, which
-          starts on column 7. On a phone one column: the logo band, the newsletter, the contact. */}
+      {/* On a computer two columns: in columns 2-5 the logo, and the contact at the foot, level with the last line of the newsletter, which
+          stands in 7-11. On a phone one column: the logo band, the newsletter, the contact. */}
       <div className="sm-footer__grid sm-footer__cols">
         {/* On a phone the logo is centred on a sun-yellow band across the whole width at the very top of the footer. */}
         <img className="sm-footer__logo" src={logo} alt="Studio Midori" width="421" height="100" />
