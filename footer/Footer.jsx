@@ -17,10 +17,9 @@ export default function Footer({ text = footerText(null), contact = contactOf(nu
   return (
     <footer id="contact" data-part="site.footer" className="sm-footer" style={style}>
       {/* On a computer the logo in columns 2-5 and the contact at the foot of them, the newsletter in 7-11 beside both. On a phone one
-          column: the logo, the newsletter, the contact. */}
+          column: the logo in the middle, the contact, the newsletter (2026-12-29). */}
       <div className="sm-footer__grid sm-footer__cols">
         <img className="sm-footer__logo" src={logo} alt="Studio Midori" width="421" height="100" />
-        {subscribe && text("home.newsletter.show") && <Newsletter text={text} subscribe={subscribe} words={words} />}
         {/* Each label on the same row as its value; on a phone each value under its label. */}
         <div className="sm-footer__contact">
           <span className="sm-footer__label">{text("site.footer.email")}</span>
@@ -28,6 +27,7 @@ export default function Footer({ text = footerText(null), contact = contactOf(nu
           <span className="sm-footer__label">{text("site.footer.phone")}</span>
           <span className="sm-footer__phone"><a href={contact.phoneHref}>{contact.phone}</a> ({PHONE_NAME})</span>
         </div>
+        {subscribe && text("home.newsletter.show") && <Newsletter text={text} subscribe={subscribe} words={words} />}
       </div>
       <div className="sm-footer__legal">
         <span>{COPYRIGHT}</span>

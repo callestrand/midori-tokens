@@ -39,10 +39,12 @@
   .sm-footer__legal{margin-top:72px;padding-left:calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))}
 }
 
-/* A phone: one column, 96px between the logo, the newsletter (its heading centred, as every heading), the contact and the bottom line; each value under its label (8px apart, 30px to the next
+/* A phone: one column, 96px between the logo (centred, 2026-12-29), the contact, the newsletter (its heading centred, as every heading) and
+   the bottom line; each value under its label (8px apart, 30px to the next
    label), 44px to tap. */
 @media (max-width:1023px){
   .sm-footer__grid.sm-footer__cols{grid-template-columns:minmax(0,1fr);padding-top:0;row-gap:96px}
+  .sm-footer__logo{justify-self:center}
   .sm-footer__contact{row-gap:8px}
   .sm-footer__label+a+.sm-footer__label{margin-top:22px}
   .sm-footer__news-heading{justify-content:center;text-align:center}

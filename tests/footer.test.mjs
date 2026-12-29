@@ -27,6 +27,13 @@ test("the newsletter is only where the surface hands it `subscribe`, its fields 
   assert.doesNotMatch(css, /border-bottom|text-transform:uppercase|::placeholder/)
 })
 
+test("on a phone the logo is centred, the contact under it and the newsletter under the contact", () => {
+  const jsx = read("footer/Footer.jsx")
+  const at = ['className="sm-footer__logo"', 'className="sm-footer__contact"', "<Newsletter "].map(s => jsx.indexOf(s))
+  assert.ok(at[0] > 0 && at[0] < at[1] && at[1] < at[2], "the order in Footer.jsx is the order on a phone")
+  assert.match(css.slice(css.indexOf("@media (max-width:1023px)")), /\.sm-footer__logo\{justify-self:center\}/)
+})
+
 test("every class the footer draws has a rule", () => {
   const drawn = new Set([...read("footer/Footer.jsx").matchAll(/className="([^"]+)"/g)].flatMap(m => m[1].split(" ")).filter(c => c.startsWith("sm-footer")))
   assert.ok(drawn.size > 10)
