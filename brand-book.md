@@ -10,7 +10,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 - **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är VERSALER med 0.16em spärrning, och längre löptext är i samma storlek med normala gemener. All text är 12px på mobil och surfplatta, 11px på dator (från 1024px) och 13px på stora skärmar (från 1440px; 2026-12-27). Mejl och nyhetsbrev är 12px, från 1440px 13px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
-- **Luft.** Sektioner har 140px över och 160px under (92 och 108px på mobil; 20px mer sedan 2026-12-13). Sidmarginalen är 40px, också på mobil, där bildtexter har en yttre marginal på 12px.
+- **Luft.** Sektioner har 140px över och 160px under (120 och 140px på mobil sedan 2026-12-29). Sidmarginalen är 40px, också på mobil, där bildtexter har en yttre marginal på 12px.
 
 ## Typografi
 
@@ -42,8 +42,8 @@ Alla sektioner bygger på ett 12-kolumnsrutnät med 16px gutter och 40px sidmarg
 
 Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd, och foton behåller sina proportioner när sidan ändrar storlek.
 
-- **Sektion:** `padding: 140px 40px 160px`; från 1440px `208px 64px 240px` (`section-top-large`, `section-bottom-large`, ägarbeslut 2026-12-28; 168/192px från 2026-12-17), på mobil 92px och 108px.
-- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, från 1440px 240px, mobil 108px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story, Our story → Commissions och den sista personen → Order your own. Klassen `sm-section--joins` på den undre sektionen.
+- **Sektion:** `padding: 140px 40px 160px`; från 1440px `272px 64px 312px` (`section-top-large`, `section-bottom-large`, ägarbeslut 2026-12-29; 208/240px 2026-12-28), på mobil 120px och 140px (92/108px till 2026-12-29).
+- **Samma färg efter varandra** (2026-12-13): står två sektioner med samma bakgrundsfärg efter varandra är avståndet mellan dem en sektionsbotten (160px, från 1440px 312px, mobil 140px), inte en botten plus en topp. Den övre slutar vid sitt innehåll och den undre börjar en sektionsbotten under det. Botten är lite längre än toppen, så det syns ändå att en ny sektion börjar. Byter färgen har varje sektion sin egen topp och botten. Gäller Gotland → Our story, Our story → Commissions och den sista personen → Order your own. Klassen `sm-section--joins` på den undre sektionen.
 - **Radgap:** 56, 72 eller 96px mellan block i en sektion.
 - **Textbredd:** ingen maxbredd. Text tar sin bredd från kolumnerna i den sektionstyp den står i (se Sektionstyper).
 - **Bildformat:** `ratio-portrait` 3/4 är standard. Se `ratio` i tokens.
@@ -126,7 +126,7 @@ Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under de
   - **Fotoregeln på mobil** (2026-12-14, som på datorn): ett foto går antingen kant i kant eller håller textens bredd (40px marginal), aldrig något däremellan. Tidigare hade foton med marginal 12px.
 - **Foton:** två i bredd står i 2:3, går ut till skärmens kanter och har 12px mellan sig. Bildtexten står 12px in, den vänstra från skärmkanten och den högra från sin bild. Ett foto ensamt i en sektion går kant i kant (Our story, 4:5).
 - **Rutnät:** 4 kolumner med 12px gap. Alla sektionsbarn tar full bredd i en kolumn, ett under ett annat i den ordning de står. Förskjutningar i höjd (marginal över kort) nollas.
-- **Sektionspadding:** 92px över och 108px under.
+- **Sektionspadding:** 120px över och 140px under.
 - **Menyn** är 64px hög. Länkarna döljs och en `Menu`-länk visas. Länken öppnar en helskärmspanel i `linen-100` med text i `ink-900` (`MobileMenu`; mörk, `ink-900`, en kort tid 2026-12-14) med länkarna som rader i textstilen `menu`: 14px på mobil (2026-12-17; tidigare samma storlek som all annan text), på dator `clamp(16px, 2.4vw, 24px)`. Samlingen är en länk som de andra, efter About us: `The Gotland Collection` (2026-12-28; ordet Collections stod ovanför tidigare). Längst ned den primära logotypen, med bokstäverna lika höga som menyns versaler (46px hög), 24px över e-post och telefon.
 - Infobar, nyhetsfält och listrader staplas. Sidfotens kolumner staplas.
 
