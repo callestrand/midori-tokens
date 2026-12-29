@@ -7,7 +7,7 @@ Systemet är **utläst ur hemsidekonceptet (v2)** och färgpaletten. Typsnitt, a
 ## Principer
 
 - **Papper först.** Det mesta av ytan är `linen-100` med `ink-900`-text. Färg är ett medvetet val, inte en tapet.
-- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är VERSALER med 0.16em spärrning, och längre löptext är i samma storlek med normala gemener. All text är 12px på mobil och surfplatta, 11px på dator (från 1024px) och 13px på stora skärmar (från 1440px; 2026-12-27). Mejl och nyhetsbrev är 12px, från 1440px 13px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
+- **Ett typsnitt.** Allt är Martian Mono i 400. Menyer, knappar och etiketter är VERSALER med 0.16em spärrning, och längre löptext är i samma storlek med normala gemener. All text är 11px på mobil, surfplatta och dator (mobil och surfplatta sedan 2026-12-29, 12px före) och 13px på stora skärmar (från 1440px; 2026-12-27). Mejl och nyhetsbrev är 12px, från 1440px 13px. Hierarkin skapas av yta, avstånd och färgfält, inte av vikt.
 - **Stora, platta fält.** Hela sektioner i en färg, bilder utan kant. Inga övertoningar, inga skuggor, hörn 0 eller 2px.
 - **Solgul leder.** `sun-300` är märkets igenkänningsfärg. `carriage` och `peacock` är följeslagare. Terrakotta är egen sektionsfärg. Aldrig flera färgfält i samma vy.
 - **Luft.** Sektioner har 140px över och 160px under (120 och 140px på mobil sedan 2026-12-29). Sidmarginalen är 40px, också på mobil, där bildtexter har en yttre marginal på 12px.
@@ -19,10 +19,10 @@ Typsnitt: **Martian Mono** (Google Fonts, OFL), variabel vikt 100–800. Filen l
 | Stil | Storlek / rad / spärrning | Används till |
 |---|---|---|
 | `display` | 128px / 1 / 0.02em (clamp 56–128px, `9vw`) | Stora tal, till exempel klockan i Stockholm och Bangkok |
-| `body` | 12px (från 1024px 11px, från 1440px 13px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
-| `label` | 12px (från 1024px 11px, från 1440px 13px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
-| `quote` | 12px (från 1024px 11px, från 1440px 13px) / 1.75 / 0.16em | Citat och luftiga stycken |
-| `index` | 11px (från 1024px 10px, från 1440px 12px) / 1.75 / 0 | Siffror i tidslinjer och arkiv |
+| `body` | 11px (från 1440px 13px, i mejl 12px) / 1.75 / 0.02em | All löptext: stycken, FAQ, villkor, portal, nyhetsbrev. Gemener, marginaljusterad |
+| `label` | 11px (från 1440px 13px, i mejl 12px) / 1.75 / 0.16em | Meny, knappar, etiketter, korta texter, bildtexter. Versaler |
+| `quote` | 11px (från 1440px 13px, i mejl 12px) / 1.75 / 0.16em | Citat och luftiga stycken |
+| `index` | 10px (från 1440px 12px, i mejl 11px) / 1.75 / 0 | Siffror i tidslinjer och arkiv |
 | `menu` | clamp 16–24px (mobil 14px) / 1.75 / 0.16em | Länkarna i den öppnade menypanelen. Versaler |
 
 Regler som tokens inte kan uttrycka:
@@ -112,7 +112,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 Brytpunkten `breakpoint` är 1024px (sedan 2026-12-14, 768px tidigare): under den gäller mobilreglerna, för mobil och surfplatta (en stående iPad får mobilläget, en liggande datorläget). Reglerna gäller sedan 2026-12-13.
 
-- **Text:** all text är 12px, 1px större än på datorn (2026-12-27), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
+- **Text:** all text är 11px, samma storlek som på datorn (2026-12-29; 12px före), med samma radavstånd 1.75. Bara `display` skalar annorlunda, via `clamp` ner till 56px.
 - **Kolumnregler på mobil** (ägarbeslut 2026-12-28; under 1024px, också surfplattan; `npm run design` mäter dem):
   1. Text går över alla fyra kolumnerna, aldrig i en del av dem.
   2. Rubriker är centrerade, med raden som hör till en sidtitel. All annan text och alla länkar är vänsterställda.

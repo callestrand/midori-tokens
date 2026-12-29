@@ -147,6 +147,10 @@
   --motion-slow:.9s;
 }
 @media (max-width:1023px){:root{
+  --fs-body:11px;
+  --fs-label:11px;
+  --fs-quote:11px;
+  --fs-index:10px;
   --fs-menu:14px;
 }}
 @media (min-width:1024px){:root{

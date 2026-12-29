@@ -15,7 +15,7 @@
 .sm-cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media (hover:hover){.sm-cta:not(:disabled,[aria-disabled="true"]):hover{color:var(--sun-300)}} /* not on a touch screen: a tap would leave it yellow */
 /* 44px to tap, nothing moves. */
-@media (max-width:1023px),(pointer:coarse){.sm-cta{position:relative}.sm-cta::after{content:"";position:absolute;inset:-12px 0}}
+@media (max-width:1023px),(pointer:coarse){.sm-cta{position:relative}.sm-cta::after{content:"";position:absolute;inset:-13px 0}}
 
 /* ---- Form fields ---- */
 .sm-form{display:flex;flex-direction:column;gap:32px;margin:0}

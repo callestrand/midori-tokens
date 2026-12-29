@@ -22,7 +22,7 @@ test("yellow is only on words under a real pointer, and nothing is filled, boxed
 })
 
 test("on a phone everything to tap is 44px", () => {
-  assert.match(css, /@media \(max-width:1023px\),\(pointer:coarse\)\{\.sm-cta\{position:relative\}\.sm-cta::after\{content:"";position:absolute;inset:-12px 0\}\}/)
+  assert.match(css, /@media \(max-width:1023px\),\(pointer:coarse\)\{\.sm-cta\{position:relative\}\.sm-cta::after\{content:"";position:absolute;inset:-13px 0\}\}/)
   assert.match(css, /\.sm-line:not\(\.sm-line--named\) input\{min-height:44px/)
   assert.match(css, /\.sm-line--named :is\(input,textarea,select\)\{min-height:44px/)
   assert.match(css, /@media \(max-width:1023px\)\{\.sm-typed\{padding:13px 0\}\}/)

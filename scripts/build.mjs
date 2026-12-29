@@ -67,12 +67,12 @@ export function generate() {
   }
   for (const [k, v] of Object.entries(MOTION)) add("motion-" + k, v)
   const rootBlock = `:root{\n${vars.join("\n")}\n}`
-  // Under the breakpoint (1024px since 2026-12-14: phones and tablets) the text styles that have a fontSizeMobile take it (none since 2026-12-17: text is the same size there and on a computer).
+  // Under the breakpoint (1024px since 2026-12-14: phones and tablets) the text styles that have a fontSizeMobile take it (2026-12-29: 11px, as on a computer; the menu 14px).
   const layoutPx = (name) => px(tk.layout.tokens.find(t => t.name === name).value)
   const BREAKPOINT = layoutPx("breakpoint"), LARGE = layoutPx("breakpoint-large")
   const mobile = Object.values(style).filter(s => s.fontSizeMobile).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeMobile};`)
   const mobileBlock = mobile.length ? `@media (max-width:${BREAKPOINT - 1}px){:root{\n${mobile.join("\n")}\n}}` : ""
-  // A computer (from the breakpoint): the text styles that have a fontSizeDesktop take it (2026-12-27: 11px, 1px under the phone's 12px).
+  // A computer (from the breakpoint): the text styles that have a fontSizeDesktop take it (2026-12-27: 11px).
   // Mail and cssVariables keep the base size.
   const desktop = Object.values(style).filter(s => s.fontSizeDesktop).map(s => `  ${cssName("fs-" + s.name)}:${s.fontSizeDesktop};`)
   const desktopBlock = desktop.length ? `@media (min-width:${BREAKPOINT}px){:root{\n${desktop.join("\n")}\n}}` : ""

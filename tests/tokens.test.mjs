@@ -87,20 +87,20 @@ test("the favicon set exists and the svg carries no script", async () => {
   for (const f of [FAVICON.ico, FAVICON.appleTouch, ...Object.values(FAVICON.png)]) assert.ok(read(f).length > 100, f)
 })
 
-test("text is 12px on a phone and in mail, 11px on a computer, 13px from 1440px; mail takes the last step", async () => {
+test("text is 11px on a phone and a computer, 12px in mail, 13px from 1440px; mail takes the last step", async () => {
   const { TYPE, EMAIL_LARGE_CSS, emailTy } = await import("../index.js")
   const css = (await import("node:fs")).readFileSync(new URL("../tokens.css", import.meta.url), "utf8")
   for (const n of ["body", "label", "quote"]) {
     assert.equal(TYPE[n].fontSize, "12px", n)
     assert.equal(TYPE[n].fontSizeLarge, "13px", n)
     assert.equal(TYPE[n].fontSizeDesktop, "11px", n)
-    assert.equal(TYPE[n].fontSizeMobile, undefined, n)
+    assert.equal(TYPE[n].fontSizeMobile, "11px", n)
   }
   assert.match(css, /@media \(min-width:1440px\)\{:root\{[^}]*--fs-body:13px;/)
   assert.match(css, /@media \(min-width:1024px\)\{:root\{[^}]*--fs-body:11px;/)
   assert.ok(css.indexOf("@media (min-width:1024px)") < css.indexOf("@media (min-width:1440px)"), "the large size must win")
   const mobile = css.slice(css.indexOf("@media (max-width:1023px)"))
-  assert.doesNotMatch(mobile.slice(0, mobile.indexOf("}}")), /--fs-(body|label|quote):/)
+  for (const n of ["body", "label", "quote"]) assert.ok(mobile.slice(0, mobile.indexOf("}}")).includes(`--fs-${n}:11px;`), n)
   assert.match(EMAIL_LARGE_CSS, /^@media only screen and \(min-width:1440px\)/)
   assert.ok(emailTy("body").includes("font-size:12px") && emailTy("body").includes("line-height:21px"))
   assert.ok(EMAIL_LARGE_CSS.includes('[style*="font-size:12px"]{font-size:13px!important}'))
@@ -113,7 +113,7 @@ test("the menu panel's links: fluid on a computer, 14px on a phone, capitals", a
   assert.equal(TYPE.menu.fontSize, "clamp(16px, 2.4vw, 24px)")
   assert.equal(TYPE.menu.fontSizeMobile, "14px")
   assert.equal(TYPE.menu.uppercase, true)
-  assert.match(css, /@media \(max-width:1023px\)\{:root\{\s*--fs-menu:14px;/)
+  assert.match(css, /@media \(max-width:1023px\)\{:root\{[^}]*--fs-menu:14px;/)
 })
 
 test("sections keep 140/160px (120/140px on a phone) and open up to 272/312px from 1440px", () => {
