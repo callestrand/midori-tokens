@@ -15,20 +15,39 @@
 .sm-footer__grid.sm-footer__cols{border-top:0;align-items:start}
 .sm-footer__cols>*{min-width:0}
 
-/* A computer: everything from column 2 of the page's 12 (the column rules, 2026-12-28), each label on its value's row. */
+/* The newsletter: text straight on the footer's ink, its fields the system's .sm-line and SUBSCRIBE its .sm-cta (parts/parts.css). */
+.sm-footer__news{display:flex;flex-direction:column;gap:24px}
+.sm-footer__news .sm-footer__news-heading{margin:0;color:inherit}
+.sm-footer__news-words{display:flex;flex-direction:column;gap:24px;text-transform:none;letter-spacing:.02em}
+.sm-footer__news-words p{margin:0}
+.sm-footer__news-form{display:grid;grid-template-columns:minmax(0,1fr);gap:24px var(--gutter);align-items:end;margin:12px 0}
+.sm-footer__news-submit{justify-self:start}
+.sm-footer .sm-line input{outline:0} /* the ring drawn above is not for a field */
+.sm-footer__hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* A computer: the logo in columns 2-5 with the contact at the foot of them, each label on its value's row, the newsletter in 7-11 beside
+   both (the column rules, 2026-12-28); the bottom line from column 2. */
 @media (min-width:1024px){
-  .sm-footer__grid.sm-footer__cols{padding-top:32px;row-gap:48px}
-  .sm-footer__cols>:is(.sm-footer__logo,.sm-footer__contact){grid-column:2 / span 4}
+  .sm-footer__grid.sm-footer__cols{padding-top:32px;row-gap:48px;grid-template-rows:auto 1fr}
+  .sm-footer__cols>.sm-footer__logo{grid-column:2 / span 4;grid-row:1}
+  .sm-footer__cols>.sm-footer__contact{grid-column:2 / span 4;grid-row:2;align-self:end}
+  .sm-footer__cols>.sm-footer__news{grid-column:7 / span 5;grid-row:1 / span 2}
+  .sm-footer__news-heading{justify-content:flex-start;text-align:left}
+  .sm-footer__news-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sm-footer .sm-footer__news-submit{padding:4px 0}
   .sm-footer__contact{grid-template-columns:minmax(max-content,2fr) minmax(max-content,3fr);column-gap:var(--gutter);row-gap:var(--space-4\.5)}
   .sm-footer__legal{margin-top:72px;padding-left:calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))}
 }
 
-/* A phone: one column, 96px between the logo, the contact and the bottom line; each value under its label (8px apart, 30px to the next
+/* A phone: one column, 96px between the logo, the newsletter (its heading centred, as every heading), the contact and the bottom line; each value under its label (8px apart, 30px to the next
    label), 44px to tap. */
 @media (max-width:1023px){
   .sm-footer__grid.sm-footer__cols{grid-template-columns:minmax(0,1fr);padding-top:0;row-gap:96px}
   .sm-footer__contact{row-gap:8px}
   .sm-footer__label+a+.sm-footer__label{margin-top:22px}
+  .sm-footer__news-heading{justify-content:center;text-align:center}
+  .sm-footer__news-submit{margin-top:12px}
   .sm-footer__legal{flex-direction:column;margin-top:96px}
   .sm-footer__contact a,.sm-footer__privacy{display:block;padding:15px 0;margin:-15px 0;overflow-wrap:anywhere}
+  .sm-footer__contact .sm-footer__phone a{display:inline-block} /* the name stays beside the number */
 }

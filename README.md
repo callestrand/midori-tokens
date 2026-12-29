@@ -7,7 +7,7 @@ client portal and PDFs). It began in Claude Design, which mirrors this repo.
 |---|---|---|
 | `tokens.json`, `bundle.css`, `handoff.json`, `fonts/` | The values and component classes | Yes (below) |
 | `brand-book.md` | The brand book, in Swedish | Yes |
-| `footer/` | The one footer of the website, the fabric book and the client portal: `Footer.jsx` (React, from the consumer), `footer.css`, `studio.js` (the studio's address and number as Vandelay hands them out, copyright, standard words), `newsletter.js` (the rules of the signup form, which the website draws in its own section; not in the footer since 2026-12-28), `links.js` | Yes |
+| `footer/` | The one footer of the website, the fabric book and the client portal: `Footer.jsx` (React, from the consumer), `footer.css`, `studio.js` (the studio's address and number as Vandelay hands them out, copyright, standard words), `newsletter.js` (the rules of the signup form, drawn in the footer where the surface hands it `subscribe`; back 2026-12-29), `links.js` | Yes |
 | `parts/` | What every public surface is built of: `parts.css` (`.sm-cta`, `.sm-line` and the form around it, `.sm-typed`, `.sm-title`, the standard section `.sm-std`, the menu's `.sm-bar`, `.sm-menulink`, `.sm-menubutton`, `.sm-panel`) and `title.js` (the spaced-out title). Import it after `bundle.css`, before `footer.css` | Yes |
 | `shared/` | Rules the website and Vandelay both follow, plain JavaScript without imports: `listRows.js` (filtering and sorting the materials) and `personName.js` (what a name may be) | Yes |
 | `measure.js` | The rules a machine can check (overflow, colours, typeface, faded text, round corners, yellow, photos, 44px to tap), run in a real page: the website's `npm run design` and Vandelay's `e2e/portal-design.spec.js` | Yes |
@@ -48,7 +48,7 @@ is kept the same as this repo. Nothing does that by itself: it is part of every 
    Read the artifact first: **if something was changed there since the last sync, bring it into this repo before publishing**,
    so neither side overwrites the other.
 
-Last synced: 2026-12-29, Claude Design version 1798535866-cfd0.
+Last synced: 2026-12-29, Claude Design version 1798537058-0f53.
 
 ## Palette v3 (2026-12-10): moving a consumer
 

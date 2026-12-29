@@ -75,9 +75,9 @@ Hemsidans sektioner följer en av dessa typer:
 4. **Text i två spalter:** 2–5 och 7–11, som standardsektionen. De fem (texten till vänster, listan till höger), Order, personernas mertext, Questions (rubriken i 4–9) och sidfoten.
 5. **Bilder två i bredd:** 3–6 och 7–10, stående i 2:3 (2026-12-13), rubriken i 4–9. På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står 12px in, den vänstra från skärmkanten och den högra från sin bild. Visar bara hela par: ett udda sista foto visas först när det får ett par (2026-12-28; ingen More). Selected commissions.
 6. **Fotorutnät:** fyra lika breda rutor från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; en text i det står i 2–5 eller 7–11 efter sin sida. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna; en stående bild som blir ensam i en halva tar hela bredden (2026-12-28). Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
-7. **Nyhetsbrevet:** en egen sektion på startsidan och på About us (där över Questions), i `carriage-800` med text, linjer och Subscribe i `linen-100`. Allt står i 4–9: rubriken och texten centrerade, texten 48px (`heading-gap`) under rubriken; under dem förnamn och efternamn sida vid sida, e-posten under med Subscribe på samma rad, alla nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler); samtyckestexten centrerad sist. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad. Länken i öppningsbrevet (`#newsletter`) går hit.
+7. **Nyhetsbrevet** (sektionen dold sedan 2026-12-29: formuläret står i sidfoten, och länken `#newsletter` går dit): en egen sektion i `carriage-800` med text, linjer och Subscribe i `linen-100`. Allt står i 4–9: rubriken och texten centrerade, texten 48px (`heading-gap`) under rubriken; under dem förnamn och efternamn sida vid sida, e-posten under med Subscribe på samma rad, alla nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler); samtyckestexten centrerad sist. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad.
 
-**Sidfoten** (2026-12-27; utan nyhetsbrev sedan 2026-12-28) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad) under den; copyright och Privacy sist, också från kolumn 2. Ingen om-text. På mobil samma ordning i en spalt, vänsterställd, med logotypen lika stor som på datorn och utan gult band.
+**Sidfoten** (2026-12-27; nyhetsbrevet tillbaka 2026-12-29) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad; numret följt av `(Calle)`) vid spaltens fot. I 7–11 nyhetsbrevet direkt på bläcket: rubriken, texten, förnamn och efternamn sida vid sida, e-posten med Subscribe på samma rad, samtyckestexten; inte i kundportalen. Copyright och Privacy sist, från kolumn 2. Ingen om-text. På mobil en spalt: logotypen, nyhetsbrevet (rubriken centrerad), kontakten, vänsterställt, med logotypen lika stor som på datorn och utan gult band.
 
 **Gotland-öppningen** (startsidan och Off Season, 2026-12-14): från underrubriken "The Gotland Capsule Collection 2026" till texten under 120px på datorn, lika på båda sidorna.
 
@@ -97,7 +97,7 @@ Sektioner utan färg ligger på `bg`. Färgsektioner:
 
 | Sektion | Bakgrund | Textfärg |
 |---|---|---|
-| Newsletter | `carriage-800` | `linen-100` |
+| Newsletter (dold sedan 2026-12-29) | `carriage-800` | `linen-100` |
 | Quote | `carriage-500` | `ink-900` |
 | Glossary | `carriage-500` | `ink-900` |
 | Timeline | `peacock-800` | `linen-100` |

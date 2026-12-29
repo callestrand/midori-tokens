@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { isValidName, NAME_MAX } from "../shared/personName.js"
 
-// The newsletter signup: the website's one form (its newsletter section; the shared footer has none since 2026-12-28).
+// The newsletter signup: the form in the footer (Footer.jsx, where the surface hands it `subscribe`; back 2026-12-29).
 // Vandelay's /api/newsletter/subscribe is double opt-in: a successful call leaves the address *pending* and mails it a confirmation
 // link, so success copy says "check your inbox", never "you're on the list". The request carries no credentials.
 export const TIMEOUT_MS = 20_000 // a stalled connection says so, instead of "Sending..." for as long as the browser waits

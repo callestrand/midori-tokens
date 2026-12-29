@@ -19,14 +19,17 @@ test("the footer is yellow only on words under the pointer: the logo's own yello
   assert.deepEqual(css.split("\n").filter(l => /--brand|--sun-/.test(l.replace(/:hover\{color:var\(--sun-300\)\}/, ""))), [])
 })
 
-test("the footer has no newsletter form", () => {
-  assert.doesNotMatch(read("footer/Footer.jsx"), /<form|<input|Subscribe/)
-  assert.doesNotMatch(css, /news|border-bottom|text-transform:uppercase|::placeholder/)
+test("the newsletter is only where the surface hands it `subscribe`, its fields and SUBSCRIBE the system's", () => {
+  const jsx = read("footer/Footer.jsx")
+  assert.match(jsx, /\{subscribe && text\("home\.newsletter\.show"\) && <Newsletter /)
+  assert.match(jsx, /<label key=\{name\} className="sm-line">/)
+  assert.match(jsx, /className="sm-cta sm-footer__news-submit"/)
+  assert.doesNotMatch(css, /border-bottom|text-transform:uppercase|::placeholder/)
 })
 
 test("every class the footer draws has a rule", () => {
   const drawn = new Set([...read("footer/Footer.jsx").matchAll(/className="([^"]+)"/g)].flatMap(m => m[1].split(" ")).filter(c => c.startsWith("sm-footer")))
-  assert.ok(drawn.size > 7)
+  assert.ok(drawn.size > 10)
   assert.deepEqual([...drawn].filter(c => !(css + read("bundle.css")).includes("." + c)), [])
 })
 

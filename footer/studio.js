@@ -2,6 +2,8 @@
 // notice, which every footer links to (e-commerce act 8 §).
 export const WEBSITE_URL = "https://www.studiomidori.com"
 export const PRIVACY_URL = `${WEBSITE_URL}/privacy`
+// Whose number it is, in brackets after it in the footer (2026-12-29).
+export const PHONE_NAME = "Calle"
 export const COPYRIGHT = "(c) 2026 Studio Midori"
 
 // The studio's address and number: changed in Vandelay (Settings -> Company -> Contact details), which hands them out with the texts
