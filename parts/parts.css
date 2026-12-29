@@ -52,18 +52,18 @@
 /* In any 12-column grid (.sm-section, or a grid of its own with the page's gutter), two blocks side by side, no max widths: the heading block
    (.sm-std__head: the heading, centred, and any body text under it, set left; a heading with no text under it is set left too) and the
    content (.sm-std__body: text, a photo or a form).
-     standard          heading 2-5, content 7-11      (heading on the left)
-     .sm-std--right    content 2-5, heading 7-11      (heading on the right)
+     standard          heading 2-5, content 8-11      (heading on the left)
+     .sm-std--right    content 2-5, heading 8-11      (heading on the right)
      .sm-std--sticky   the heading block stays put 40px under the menu bar (--nav-height) while the other scrolls by
    Text beside a photo always does (2026-12-28): it follows the photo down and stops level with its foot. No class needed.
-   Whatever stands on the left is in 2-5 and on the right in 7-11 (the column rules, 2026-12-28; until then there were wide and narrow variants).
+   Whatever stands on the left is in 2-5 and on the right in 8-11, both four wide (the column rules, 2026-12-29; 7-11 on the right before).
    On a phone both blocks are the whole width, one under the other in the order they come in the page. */
 @media (min-width:1024px){
   .sm-std{align-items:start}
   .sm-std>.sm-std__head,.sm-std>.sm-std__body{grid-row:1}
   .sm-std>.sm-std__head{grid-column:2 / span 4}
-  .sm-std>.sm-std__body{grid-column:7 / span 5}
-  .sm-std--right>.sm-std__head{grid-column:7 / span 5}
+  .sm-std>.sm-std__body{grid-column:8 / span 4}
+  .sm-std--right>.sm-std__head{grid-column:8 / span 4}
   .sm-std--right>.sm-std__body{grid-column:2 / span 4}
   .sm-std--sticky>.sm-std__head,
   .sm-std:has(>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic))>.sm-std__head{position:sticky;top:calc(var(--nav-height) + 40px)}
@@ -77,9 +77,10 @@
    rules above. A photo is a direct child of either block: an img, a picture, a figure or anything marked .sm-std__media; a
    picture that is not a photo (Calle's signature in Orders) is marked .sm-std__graphic and left alone. On a computer
    it reaches past the outer column (1 or 12), its gutter and the page margin to the edge on its own side: a block that starts in
-   column 2 out to the left, one that ends in column 11 out to the right. It keeps its own proportions (aspect-ratio or height:auto),
+   column 2 out to the left, one that ends in column 11 out to the right. A photo on the right starts in the middle of the page, on column 7,
+   one column before the words that stand there. It keeps its own proportions (aspect-ratio or height:auto),
    so it grows taller with it. On a phone it runs from edge to edge. No round corners at the edge. */
-:root{--std-col:calc((100vw - 2 * var(--page-margin) - 11 * var(--gutter)) / 12);--std-bleed:calc(var(--std-col) + var(--gutter) + var(--page-margin))}
+:root{--std-col:calc((100vw - 2 * var(--page-margin) - 11 * var(--gutter)) / 12);--std-step:calc(var(--std-col) + var(--gutter));--std-bleed:calc(var(--std-step) + var(--page-margin))}
 /* The same for a photo in any other 12-column section (a story's cover): .sm-bleed-left on a photo whose columns start at 2, out to the
    left edge; .sm-bleed-right on one that ends at 11, out to the right edge. On a phone both run from edge to edge. */
 @media (min-width:1024px){
@@ -97,7 +98,7 @@
   .sm-std.sm-std--right>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + var(--std-bleed));margin-left:calc(-1 * var(--std-bleed))}
   /* right-hand blocks: the content of the standard one, the heading of the right-hand one */
   .sm-std:not(.sm-std--right)>.sm-std__body>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),
-  .sm-std.sm-std--right>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + var(--std-bleed));margin-right:calc(-1 * var(--std-bleed))}
+  .sm-std.sm-std--right>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic){width:calc(100% + var(--std-step) + var(--std-bleed));margin-left:calc(-1 * var(--std-step));margin-right:calc(-1 * var(--std-bleed))}
 }
 @media (max-width:1023px){
   .sm-std>.sm-std__head>:is(img,picture,figure,.sm-std__media):not(.sm-std__graphic),

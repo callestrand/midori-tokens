@@ -52,12 +52,12 @@ Det finns ingen maxbredd (sedan 2026-12-14): rutnätet följer fönstrets bredd,
 
 ### Sektionstyper
 
-**Kolumnregler** (ägarbeslut 2026-12-28; datorn, från 1024px, kolumnerna räknade 1–12). De gäller varje sektion på hemsidan, också sidfoten:
+**Kolumnregler** (ägarbeslut 2026-12-28, höger text 2026-12-29; datorn, från 1024px, kolumnerna räknade 1–12). De gäller varje sektion på hemsidan, också sidfoten:
 
 1. Text står aldrig i kolumn 1 eller 12.
 2. Text som är centrerad på sidan står i kolumn 4–9.
 3. Text och rubriker till vänster om en bild eller annan text står i kolumn 2–5.
-4. Text och rubriker till höger om en bild eller annan text står i kolumn 7–11.
+4. Text och rubriker till höger om en bild eller annan text står i kolumn 8–11, lika bred som den till vänster (7–11 till 2026-12-29).
 5. En bild börjar eller slutar alltid vid fönstrets kant, i sidans mitt eller i kolumn 3 och 10.
 6. En bildtext följer sin bilds kolumner.
 
@@ -68,16 +68,16 @@ Ingen text har maxbredd: den tar sin bredd från kolumnerna. Rubriker är centre
 Hemsidans sektioner följer en av dessa typer:
 
 1. **Helbild:** en bild kant till kant. Hero, bilder som bryter sidan och personernas hero på Off Season.
-2. **Standardsektion:** två block bredvid varandra, det vänstra i 2–5 och det högra i 7–11. Rubrikblocket (rubriken och eventuell brödtext under den, vänsterställd) kan stå på vilken sida som helst; innehållet (text, bild eller formulär) tar den andra. Text bredvid ett foto är alltid sticky på datorn (2026-12-28): den följer med fotot ned, 40px under menyn, och stannar i höjd med fotots nederkant. Opening soon, About us, Our Story, Become a client, Request appointment, personernas namn och intro, och integritetssidan.
+2. **Standardsektion:** två block bredvid varandra, det vänstra i 2–5 och det högra i 8–11. Rubrikblocket (rubriken och eventuell brödtext under den, vänsterställd) kan stå på vilken sida som helst; innehållet (text, bild eller formulär) tar den andra. Text bredvid ett foto är alltid sticky på datorn (2026-12-28): den följer med fotot ned, 40px under menyn, och stannar i höjd med fotots nederkant. Opening soon, About us, Our Story, Become a client, Request appointment, personernas namn och intro, och integritetssidan.
 
    Ett foto i standardsektionen börjar i sidans mitt och går ut till fönstrets kant på sin sida; på mobil kant i kant. En bild som inte är ett foto (en signatur, en logotyp) behåller sin egen storlek och märks `.sm-std__graphic`.
 3. **Centrerad spalt:** texten i 4–9, bilden i 3–10. Off Season på hemsidan och öppningarna på Off Season, About us och Request appointment.
-4. **Text i två spalter:** 2–5 och 7–11, som standardsektionen. De fem (texten till vänster, listan till höger), Order, personernas mertext, Questions (rubriken i 4–9) och sidfoten.
+4. **Text i två spalter:** 2–5 och 8–11, lika breda, som standardsektionen. De fem (texten till vänster, listan till höger), Order, personernas mertext, Questions (rubriken i 4–9) och sidfoten.
 5. **Bilder två i bredd:** 3–6 och 7–10, stående i 2:3 (2026-12-13), rubriken i 4–9. På mobil går bilderna ut till skärmens kanter, med 12px mellan; bildtexterna står 12px in, den vänstra från skärmkanten och den högra från sin bild. Visar bara hela par: ett udda sista foto visas först när det får ett par (2026-12-28; ingen More). Selected commissions.
-6. **Fotorutnät:** fyra lika breda rutor från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; en text i det står i 2–5 eller 7–11 efter sin sida. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna; en stående bild som blir ensam i en halva tar hela bredden (2026-12-28). Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
+6. **Fotorutnät:** fyra lika breda rutor från skärmkant till skärmkant (2026-12-13), celler i 3/4, rutnätets gutter emellan; en text i det står i 2–5 eller 8–11 efter sin sida. På mobil två i bredd i 2:3, också kant i kant, med 12px emellan i sidled (som Commissions) och 16px mellan raderna; en stående bild som blir ensam i en halva tar hela bredden (2026-12-28). Stora ramar (2×2) tar bara stående bilder, och en liggande bild tar två celler i samma rad. Varannan person är spegelvänd. Personerna på Off Season. En person har sektionernas mått (2026-12-13): namnet står `section-top` under helskärmsfotot (140px, mobil 92px), som en rubrik under ett foto; texten `heading-gap` (48px) under namnet och fotona 48px under texten; `section-bottom` (160px, mobil 108px) före nästa persons foto.
 7. **Nyhetsbrevet** (sektionen dold sedan 2026-12-29: formuläret står i sidfoten, och länken `#newsletter` går dit): en egen sektion i `carriage-800` med text, linjer och Subscribe i `linen-100`. Allt står i 4–9: rubriken och texten centrerade, texten 48px (`heading-gap`) under rubriken; under dem förnamn och efternamn sida vid sida, e-posten under med Subscribe på samma rad, alla nakna linjer (bara en understrykning, fältnamnet som platshållare i versaler); samtyckestexten centrerad sist. På mobilen staplas allt och texten är vänsterställd; rubriken står centrerad.
 
-**Sidfoten** (2026-12-27; nyhetsbrevet tillbaka 2026-12-29) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad; numret följt av `(Calle)`) vid spaltens fot. I 7–11 nyhetsbrevet direkt på bläcket: rubriken, texten, förnamn och efternamn sida vid sida, e-posten med Subscribe på samma rad, samtyckestexten; inte i kundportalen. Copyright och Privacy sist, från kolumn 2. Ingen om-text. På mobil en spalt (2026-12-29): logotypen centrerad, kontakten, nyhetsbrevet (rubriken centrerad), texten vänsterställd, med logotypen lika stor som på datorn och utan gult band.
+**Sidfoten** (2026-12-27; nyhetsbrevet tillbaka 2026-12-29) står på `ink-900` med text i `linen-100`. I kolumn 2–5 den primära logotypen överst och kontakten (e-post och telefon, etikett och värde på samma rad; numret följt av `(Calle)`) vid spaltens fot. I 8–11 nyhetsbrevet direkt på bläcket: rubriken, texten, förnamn och efternamn sida vid sida, e-posten med Subscribe på samma rad, samtyckestexten; inte i kundportalen. Copyright och Privacy sist, från kolumn 2. Ingen om-text. På mobil en spalt (2026-12-29): logotypen centrerad, kontakten, nyhetsbrevet (rubriken centrerad), texten vänsterställd, med logotypen lika stor som på datorn och utan gult band.
 
 **Gotland-öppningen** (startsidan och Off Season, 2026-12-14): från underrubriken "The Gotland Capsule Collection 2026" till texten under 120px på datorn, lika på båda sidorna.
 

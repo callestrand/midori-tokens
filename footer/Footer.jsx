@@ -16,7 +16,7 @@ import { contactOf, COPYRIGHT, footerText, PHONE_NAME, PRIVACY_URL, WEBSITE_URL 
 export default function Footer({ text = footerText(null), contact = contactOf(null), logo = "/images/studio-midori-logo.svg", privacy, subscribe, words, style }) {
   return (
     <footer id="contact" data-part="site.footer" className="sm-footer" style={style}>
-      {/* On a computer the logo in columns 2-5 and the contact at the foot of them, the newsletter in 7-11 beside both. On a phone one
+      {/* On a computer the logo in columns 2-5 and the contact at the foot of them, the newsletter in 8-11 beside both. On a phone one
           column: the logo in the middle, the contact, the newsletter (2026-12-29). */}
       <div className="sm-footer__grid sm-footer__cols">
         <img className="sm-footer__logo" src={logo} alt="Studio Midori" width="421" height="100" />

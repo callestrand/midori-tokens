@@ -57,6 +57,19 @@ export function measureDesign({ colours, logo, skip }) {
     }
     if (!hidden && parseFloat(s.borderTopLeftRadius) > 2) wrong.add(`round corners: ${name(e)}`)
 
+    // A field's name, its placeholder, is cut at the field's edge without a trace in any width the page can be asked for: set it and see.
+    if (!hidden && e instanceof HTMLInputElement && e.placeholder) {
+      const p = getComputedStyle(e, "::placeholder"), probe = document.createElement("span")
+      probe.textContent = e.placeholder
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre"
+      for (const k of ["font", "letterSpacing", "textTransform"]) probe.style[k] = p[k]
+      document.body.append(probe)
+      // The space after the last letter may fall outside.
+      const need = probe.getBoundingClientRect().width - (parseFloat(p.letterSpacing) || 0)
+      probe.remove()
+      if (need > e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1) wrong.add(`a field too narrow for its name, ${Math.round(need)}px in ${e.clientWidth}px: ${e.placeholder}`)
+    }
+
     if (e instanceof HTMLImageElement) {
       if (e.complete && e.currentSrc && !e.naturalWidth) wrong.add(`broken photo: ${name(e)}`)
       if (!e.hasAttribute("alt")) wrong.add(`a photo without alt: ${name(e)}`)
@@ -78,8 +91,8 @@ export function measureDesign({ colours, logo, skip }) {
   return [...wrong]
 }
 
-/** The column rules (owner 2026-12-28, brand-book.md "Kolumnregler"), on a computer only: text in columns 2-5, 7-11 or, across the page's
- * middle, 4-9, never in 1 or 12; a text set left starts on column 2 or 7; a form's fields count as text; a photo starts or ends at the
+/** The column rules (owner 2026-12-29, brand-book.md "Kolumnregler"), on a computer only: text in columns 2-5, 8-11 or, across the page's
+ * middle, 4-9, never in 1 or 12; a text set left starts on column 2 or 8; a form's fields count as text; a photo starts or ends at the
  * window's edge, in the middle or in columns 3 and 10; a caption keeps to its photo. Measured where the words stand, not their boxes.
  * For a page on the 12-column grid with the page's margins. Self-contained, as measureDesign.
  * Under 1024px the phone's rules (2026-12-28, brand-book.md "Mobil"): text over all four columns, headings centred and the rest set left; a photo
@@ -157,8 +170,8 @@ export function measureColumns({ graphics, strip, skip, titles }) {
     }
     if (!within(r, 2, 11)) { wrong.add(`text in column 1 or 12, columns ${at(r)}: ${name(e)}`); continue }
     if (strip && e.closest(strip)) continue
-    const side = within(r, 2, 5) ? "left" : within(r, 7, 11) ? "right" : null
-    if (!side) { if (!within(r, 4, 9)) wrong.add(`text outside 2-5, 7-11 and 4-9, columns ${at(r)}: ${name(e)}`); continue }
+    const side = within(r, 2, 5) ? "left" : within(r, 8, 11) ? "right" : null
+    if (!side) { if (!within(r, 4, 9)) wrong.add(`text outside 2-5, 8-11 and 4-9, columns ${at(r)}: ${name(e)}`); continue }
     if (/center/.test(getComputedStyle(e).textAlign) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) continue
     const section = e.closest("section, footer"), s = starts.get(section) || {}, first = s[side]
     if (!first || r.left < first[0]) s[side] = [r.left, e]
@@ -166,7 +179,7 @@ export function measureColumns({ graphics, strip, skip, titles }) {
   }
   for (const { left, right } of starts.values()) {
     if (left && !near(left[0], from(2))) wrong.add(`a text on the left that does not start on column 2: ${name(left[1])}`)
-    if (right && !near(right[0], from(7))) wrong.add(`a text on the right that does not start on column 7: ${name(right[1])}`)
+    if (right && !near(right[0], from(8))) wrong.add(`a text on the right that does not start on column 8: ${name(right[1])}`)
   }
 
   for (const e of document.querySelectorAll("img, video")) {
